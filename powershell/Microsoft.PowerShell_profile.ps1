@@ -19,9 +19,8 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
 # Initialize Starship prompt (needed immediately for prompt display)
 Invoke-Expression (&starship init powershell)
 $ENV:STARSHIP_CONFIG = "$HOME\dotfiles\starship\starship.toml"
-
 $env:YAZI_FILE_ONE = "C:\Program Files\Git\usr\bin\file.exe"
-
+$env:EDITOR = "nvim"
 # Basic PSReadLine options (fast to set)
 Set-PSReadLineOption -PredictionSource History
 Set-PSReadLineOption -PredictionViewStyle ListView
