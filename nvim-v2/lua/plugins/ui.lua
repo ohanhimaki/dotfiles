@@ -8,10 +8,10 @@ local repo_actions = require("config.repo_actions")
 local function dashboard_file(item, ctx)
   local cwd = vim.fn.getcwd()
   local absolute = vim.fn.fnamemodify(item.file, ":p")
-  local cwd_normalized = cwd:lower():gsub("\\", "/"):gsub("/?$", "/")
-  local absolute_normalized = absolute:lower():gsub("\\", "/")
-  local in_cwd = vim.startswith(absolute_normalized, cwd_normalized)
-  local filename = in_cwd and absolute:sub(#cwd + 2):gsub("\\", "/") or vim.fn.fnamemodify(absolute, ":~")
+  local relative = vim.fs.relpath(cwd, absolute)
+  local in_cwd = relative ~= nil
+  local filename = in_cwd and relative or vim.fn.fnamemodify(absolute, ":~")
+  filename = filename:gsub("\\", "/")
 
   if ctx.width and #filename > ctx.width then
     filename = vim.fn.pathshorten(filename)
