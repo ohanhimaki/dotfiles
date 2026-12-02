@@ -1,5 +1,5 @@
 [user]
-	email = ohanhimaki@gmail.fi
+	email = ohanhimaki@gmail.com
 	name = Olli Hanhimäki
 [alias]
 	co = checkout
@@ -9,10 +9,3 @@
 	safecrlf = false
 	autocrlf = true
 	editor = vim
-
-[credential "https://github.com"]
-	helper = 
-	helper = !/usr/bin/gh auth git-credential
-[credential "https://gist.github.com"]
-	helper = 
-	helper = !/usr/bin/gh auth git-credential

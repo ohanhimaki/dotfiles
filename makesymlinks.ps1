@@ -1,6 +1,17 @@
 # NOTE: To create symlinks WITHOUT Administrator rights, enable Developer Mode:
 # Settings > Privacy & security > For developers > Developer Mode: On
 
+param (
+    [Alias("work")]
+    [switch]$WorkProfile,
+    [Alias("home")]
+    [switch]$HomeProfile
+)
+
+if ([int]$WorkProfile.IsPresent + [int]$HomeProfile.IsPresent -ne 1) {
+    throw "Choose exactly one profile: -work or -home."
+}
+
 # Muuttujat (varmista että nämä vastaavat ympäristöäsi)
 $dotfilesRoot = "$HOME\dotfiles"
 
@@ -88,7 +99,8 @@ function Create-JunctionSafe {
 Write-Host "--- MUODOSTETAAN SYMLINKIT ---" -ForegroundColor Yellow
 
 
-Create-SymlinkSafe "git/.gitconfig" "{HOME}/.gitconfig"
+$gitConfig = if ($WorkProfile) { "git/.gitconfig" } else { "git/.gitconfig_personal" }
+Create-SymlinkSafe $gitConfig "{HOME}/.gitconfig"
 
 # PowerShell Profile
 Create-SymlinkSafe "powershell/Microsoft.PowerShell_profile.ps1" "{HOME}/Documents/PowerShell/Microsoft.PowerShell_profile.ps1"
