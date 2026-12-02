@@ -57,6 +57,36 @@ local mason_servers = {
   "ts_ls",
 }
 
+local function restart_lsp_client(client_name)
+  vim.notify("Restarting LSP client: " .. client_name)
+  vim.api.nvim_cmd({ cmd = "lsp", args = { "restart", client_name } }, {})
+end
+
+local function select_lsp_client(bufnr)
+  local client_names = {}
+  local seen = {}
+
+  for _, client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
+    if not seen[client.name] then
+      seen[client.name] = true
+      table.insert(client_names, client.name)
+    end
+  end
+
+  table.sort(client_names)
+
+  if #client_names == 0 then
+    vim.notify("No LSP clients attached to this buffer", vim.log.levels.WARN)
+    return
+  end
+
+  vim.ui.select(client_names, { prompt = "Restart LSP client:" }, function(client_name)
+    if client_name then
+      restart_lsp_client(client_name)
+    end
+  end)
+end
+
 return {
   {
     "neovim/nvim-lspconfig",
@@ -118,7 +148,6 @@ return {
       vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup("nvim_v2_lsp_attach", { clear = true }),
         callback = function(args)
-          local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
           local function map(keys, func, desc)
             vim.keymap.set("n", keys, func, { buffer = args.buf, desc = "LSP: " .. desc })
           end
@@ -148,8 +177,7 @@ return {
             Snacks.picker.lsp_workspace_symbols()
           end, "Workspace symbols")
           map("<leader>lsr", function()
-            vim.notify("Restarting LSP client: " .. client.name)
-            vim.cmd("LspRestart " .. client.name)
+            select_lsp_client(args.buf)
           end, "Restart")
         end,
       })
