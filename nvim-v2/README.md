@@ -1,7 +1,7 @@
 # Neovim v2
 
 Pääkonfiguraation rinnalla kehitettävä pienempi oma konfiguraatio.
-Käyttää Neovim 0.12:ta, lazy.nvim:iä, Tokyo Nightia, Snacksia, Mini-moduuleja,
+Käyttää Neovim 0.12:ta, lazy.nvim:iä, Tokyo Nightia, Snacksia, Seekeria, Mini-moduuleja,
 Treesitteriä, Blink-täydennystä, Conformia ja Mason/LSP:tä.
 .NET-pino on roslyn.nvim, nvim-dap, netcoredbg ja nvim-dap-view.
 EasyDotnet ja Sidekick eivät kuulu tähän konfiguraatioon; AI-CLI toimii erillisessä ikkunassa.
@@ -29,6 +29,20 @@ state- ja cache-hakemistot pääkonfiguraatiosta.
 Yleiset asetukset ja omat viitetoiminnot: `lua/config/`.
 Pluginien asetukset: `lua/plugins/`. Laajat projektiesimerkit kuuluvat
 [profiilirepoon](https://github.com/ohanhimaki/ohanhimaki).
+
+## Progressiivinen haku
+
+Seeker vaihtaa tiedosto- ja sisältöhaun välillä säilyttäen edellisen vaiheen
+rajauksen.
+
+| Mapping | Toiminto |
+| --- | --- |
+| `<leader>fa` | Aloita kaikista tiedostoista |
+| `<leader>ff` | Aloita Gitin seuraamista tiedostoista |
+| `<leader>fw` | Aloita sisältöhaku; visual-tilassa hae valittua tekstiä |
+| `<C-e>` | Vaihda avoimessa Seeker-pickerissä tiedosto- ja sisältöhaun välillä |
+| `<Tab>` | Valitse seuraavaan vaiheeseen siirrettävät tiedostot |
+| `<C-x>` | Vaihda hakutilaa jättäen valitut tiedostot pois |
 
 ## Debuggaus
 

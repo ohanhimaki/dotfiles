@@ -70,7 +70,7 @@ return {
           { section = "startup" },
         },
         preset = {
-      header = [[
+          header = [[
     ███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗
     ████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║
     ██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║
@@ -113,25 +113,11 @@ return {
         desc = "Buffers",
       },
       {
-        "<leader>fa",
-        function()
-          Snacks.picker.files()
-        end,
-        desc = "Files",
-      },
-      {
         "<leader>fA",
         function()
           Snacks.picker.files({ ignored = true })
         end,
         desc = "Files (ignored)",
-      },
-      {
-        "<leader>ff",
-        function()
-          Snacks.picker.git_files()
-        end,
-        desc = "Git files",
       },
       {
         "<leader>f?",
@@ -140,21 +126,12 @@ return {
         end,
         desc = "All pickers",
       },
-        { "<leader><space>", function() Snacks.picker.smart({ on_show = stop_insert }) end, desc = "Smart Find Files" },
       {
-        "<leader>fw",
+        "<leader><space>",
         function()
-          Snacks.picker.grep()
+          Snacks.picker.smart({ on_show = stop_insert })
         end,
-        desc = "Grep",
-      },
-      {
-        "<leader>fw",
-        function()
-          Snacks.picker.grep_word()
-        end,
-        mode = "x",
-        desc = "Grep selection",
+        desc = "Smart Find Files",
       },
       {
         "<leader>fh",
@@ -339,6 +316,20 @@ return {
         end,
         desc = "Delete other buffers",
       },
+    },
+  },
+  {
+    "2kabhishek/seeker.nvim",
+    dependencies = { "folke/snacks.nvim" },
+    cmd = { "Seeker" },
+    opts = {
+      picker_provider = "snacks",
+    },
+    keys = {
+      { "<leader>fa", "<cmd>Seeker files<cr>", desc = "Files (Seeker)" },
+      { "<leader>ff", "<cmd>Seeker git_files<cr>", desc = "Git files (Seeker)" },
+      { "<leader>fw", "<cmd>Seeker grep<cr>", desc = "Grep (Seeker)" },
+      { "<leader>fw", ":Seeker grep_word<cr>", mode = "x", desc = "Grep selection (Seeker)" },
     },
   },
   {
