@@ -80,8 +80,9 @@ Muokkaa asetuksia niiden omissa hakemistoissa. Linkitetyn asetuksen muutos
 sovelluksessa näkyy myös tässä repossa. `nvim/` on pääkonfiguraatio;
 [nvim-v2/](nvim-v2/README.md) on erillinen kokeilu.
 
-Yhteiset AI-ohjeet ovat [ai-hommat/shared-instructions.md](ai-hommat/shared-instructions.md).
-Linkitysskriptit käyttävät samaa tiedostoa Codexin `~/.codex/AGENTS.md`-,
+Yhteiset AI-ohjeet ja henkilökohtaiset skillit on kuvattu
+[ai-hommat/README.md](ai-hommat/README.md)-tiedostossa.
+Linkitysskriptit käyttävät `ai-hommat/shared-instructions.md`-tiedostoa Codexin `~/.codex/AGENTS.md`-,
 Copilot CLI:n `~/.copilot/copilot-instructions.md`- ja Claude Coden
 `~/.claude/CLAUDE.md`-poluissa. Tarkista varmuuskopioista säilytettävät omat ohjeet.
 Ohjeiden lataus eri työkaluissa on erillinen [tarkistuskohde](BACKLOG.md).

@@ -27,6 +27,9 @@ Material decisions affect scope, users, behavior, architecture, data, security,
 operations, validation, cost, or reversibility. Do not prolong the interview with
 trivia that can be chosen safely during implementation.
 
+When an existing artifact is the accepted baseline, treat it as settled. Grill only
+requested deviations and decisions that a faithful adaptation cannot resolve.
+
 ## Work in rounds
 
 For each round:

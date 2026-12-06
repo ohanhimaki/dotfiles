@@ -1,0 +1,5 @@
+interface:
+  display_name: "Retro Ohan"
+  short_description: "Conduct a retrospective on coding sessions."
+policy:
+  allow_implicit_invocation: false
