@@ -133,6 +133,13 @@ vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right win
 vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
 vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
+if vim.fn.has("nvim-0.13") == 1 then
+	vim.keymap.set("n", "<leader>qr", function()
+		local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+		vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+	end, { desc = "Clear multicursors" })
+end
+
 -- Markdown checkbox toggle
 vim.keymap.set("n", "<leader>mc", function()
 	local line = vim.api.nvim_get_current_line()

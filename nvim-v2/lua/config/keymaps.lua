@@ -21,6 +21,13 @@ map("n", "<C-j>", "<C-w><C-j>", { desc = "Focus lower window" })
 map("n", "<C-k>", "<C-w><C-k>", { desc = "Focus upper window" })
 map("n", "<C-l>", "<C-w><C-l>", { desc = "Focus right window" })
 
+if vim.fn.has("nvim-0.13") == 1 then
+  map("n", "<leader>qr", function()
+    local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+  end, { desc = "Clear multicursors" })
+end
+
 -- Keep resizing until explicitly leaving the mode. No temporary mappings needed.
 map("n", "<C-w>r", function()
 	local actions = {
