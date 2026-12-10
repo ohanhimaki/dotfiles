@@ -49,7 +49,7 @@ zz() {
 }
 
 # --- FZF Configuration ---
-# Set fzf default options for better UX
+# Default layout and Tokyo Night (night) colors.
 export FZF_DEFAULT_OPTS="
   --height=40%
   --layout=reverse
@@ -57,9 +57,9 @@ export FZF_DEFAULT_OPTS="
   --inline-info
   --preview-window=right:50%:wrap
   --bind='ctrl-/:toggle-preview'
-  --color=bg+:#3c3836,bg:#282828,border:#504945,spinner:#fb4934,hl:#83a598
-  --color=fg:#ebdbb2,header:#83a598,info:#fabd2f,pointer:#fb4934
-  --color=marker:#fb4934,fg+:#ebdbb2,prompt:#fb4934,hl+:#83a598"
+  --color=bg+:#283457,bg:#1a1b26,border:#414868,spinner:#7dcfff,hl:#7aa2f7
+  --color=fg:#c0caf5,header:#7aa2f7,info:#e0af68,pointer:#bb9af7
+  --color=marker:#9ece6a,fg+:#c0caf5,prompt:#bb9af7,hl+:#7dcfff"
 
 # Mint/Debian calls fd "fdfind"; also support machines using config links only.
 _fzf_fd_command=

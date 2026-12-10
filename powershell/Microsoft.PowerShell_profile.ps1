@@ -28,7 +28,15 @@ Set-PSReadLineOption -EditMode Windows
 Set-PSReadLineKeyHandler -Key Ctrl+LeftArrow -Function BackwardWord
 Set-PSReadLineKeyHandler -Key Ctrl+RightArrow -Function NextWord
 Set-PSReadLineKeyHandler -Key Ctrl+Backspace -Function BackwardKillWord
-# Vaihda Windows-moodista Vi-moodiin
+# Windows mode already cycles with Tab/Shift+Tab and reuses the last argument with Alt+.
+Set-PSReadLineKeyHandler -Chord 'Alt+?' -Function PossibleCompletions
+
+# Tokyo Night (night) colors for fzf and PSFzf.
+$env:FZF_DEFAULT_OPTS = @'
+--color=bg+:#283457,bg:#1a1b26,border:#414868,spinner:#7dcfff,hl:#7aa2f7
+--color=fg:#c0caf5,header:#7aa2f7,info:#e0af68,pointer:#bb9af7
+--color=marker:#9ece6a,fg+:#c0caf5,prompt:#bb9af7,hl+:#7dcfff
+'@
 
 # Fix directory colors for better contrast
 Set-PSReadLineOption -Colors @{
@@ -58,20 +66,12 @@ function Import-PoshGitOnce {
     }
 }
 
-# Lazy load PSFzf (only when you use Ctrl+t or Ctrl+r)
+# Lazy load PSFzf on the first fuzzy finder shortcut.
 $Global:PSFzfLoaded = $false
-# function Import-PSFzfOnce {
-#     if (-not $Global:PSFzfLoaded) {
-#         Import-Module PSFzf -ErrorAction SilentlyContinue
-#         Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
-#         $Global:PSFzfLoaded = $true
-#     }
-# }
 function Import-PSFzfOnce {
     if (-not $Global:PSFzfLoaded) {
-        Import-Module PSFzf -ErrorAction SilentlyContinue
-        # Asetetaan optiot vasta kun moduuli on varmasti ladattu
-        Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
+        Import-Module PSFzf -Global -ErrorAction Stop
+        Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r' -PSReadlineChordSetLocation 'Alt+c'
         $Global:PSFzfLoaded = $true
     }
 }
@@ -82,28 +82,19 @@ $ExecutionContext.InvokeCommand.LocationChangedAction = {
     }
 }
 
-# # Trigger PSFzf load on first keybinding use
-# Set-PSReadLineKeyHandler -Key Ctrl+t -ScriptBlock {
-#     Import-PSFzfOnce
-#     [Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()
-# }
-#
-# Set-PSReadLineKeyHandler -Key Ctrl+r -ScriptBlock {
-#     Import-PSFzfOnce
-#     [Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()
-# }
-# PSFzf Lazy Load Keyhandlers
-Set-PSReadLineKeyHandler -Key Ctrl+t -ScriptBlock {
+Set-PSReadLineKeyHandler -Key Ctrl+t -BriefDescription FzfFiles -ScriptBlock {
     Import-PSFzfOnce
-    # Kutsutaan PSFzf:n omaa funktiota suoraan latauksen jälkeen
-    [Microsoft.PowerShell.PSConsoleReadLine]::Insert(" ") # Pieni kikka purkamaan tila
-    [Microsoft.PowerShell.PSConsoleReadLine]::Backspace(1)
-    Invoke-FzfLocation # Tämä on PSFzf:n sisäinen komento Ctrl+t:lle
+    Invoke-FzfPsReadlineHandlerProvider
 }
 
-Set-PSReadLineKeyHandler -Key Ctrl+r -ScriptBlock {
+Set-PSReadLineKeyHandler -Key Ctrl+r -BriefDescription FzfHistory -ScriptBlock {
     Import-PSFzfOnce
-    Invoke-FzfHistory # Tämä on PSFzf:n sisäinen komento Ctrl+r:lle
+    Invoke-FzfPsReadlineHandlerHistory
+}
+
+Set-PSReadLineKeyHandler -Key Alt+c -BriefDescription FzfDirectory -ScriptBlock {
+    Import-PSFzfOnce
+    Invoke-FzfPsReadlineHandlerSetLocation
 }
 # ============================================
 # ALIASES

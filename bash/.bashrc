@@ -40,9 +40,8 @@ HISTFILESIZE=2000
 # update the values of LINES and COLUMNS.
 shopt -s checkwinsize
 
-# If set, the pattern "**" used in a pathname expansion context will
-# match all files and zero or more directories and subdirectories.
-#shopt -s globstar
+# Let ** match across subdirectories in pathname expansions.
+shopt -s globstar
 
 # make less more friendly for non-text input files, see lesspipe(1)
 [ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
@@ -160,9 +159,19 @@ bind '"\e[B": history-search-forward'
 # fzf - fuzzy finder keybindings and completion
 # Key bindings (Ctrl+R for history, Ctrl+T for files, Alt+C for directories)
 if command -v fzf &>/dev/null; then
-    [ -f /usr/share/doc/fzf/examples/key-bindings.bash ] && source /usr/share/doc/fzf/examples/key-bindings.bash
-    [ -f /usr/share/doc/fzf/examples/completion.bash ] && source /usr/share/doc/fzf/examples/completion.bash
+    if fzf_bash=$(fzf --bash 2>/dev/null); then
+        eval "$fzf_bash"
+    else
+        [ -r /usr/share/doc/fzf/examples/key-bindings.bash ] && source /usr/share/doc/fzf/examples/key-bindings.bash
+        [ -r /usr/share/doc/fzf/examples/completion.bash ] && source /usr/share/doc/fzf/examples/completion.bash
+    fi
+    unset fzf_bash
 fi
+
+# Cycle completions like PowerShell; Alt+? lists the matches.
+bind 'TAB: menu-complete'
+bind '"\e[Z": menu-complete-backward'
+bind '"\e?": possible-completions'
 
 # Starship prompt
 if command -v starship &>/dev/null; then
