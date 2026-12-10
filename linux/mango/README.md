@@ -25,6 +25,8 @@ korvaamiseksi terminaalista.
 | Super+Enter | Kohdista olemassa oleva WezTerm tai avaa uusi |
 | Super+Shift+Enter | Avaa aina uusi WezTerm-ikkuna |
 | Super+D | Sovellushaku (Rofi drun) |
+| Alt+Tab / Alt+Shift+Tab | Selaa ikkunoita kaikilla tageilla ja näytöillä; vapauta Alt valitaksesi |
+| Super+Z | Hae avoin ikkuna Rofilla ja vaihda siihen Enterillä |
 | Super+Q | Sulje ikkuna |
 | Super+nuolet | Vaihda aktiivista ikkunaa |
 | Super+J / K | Seuraava / edellinen ikkuna (AwesomeWM/GlazeWM-tyyli) |

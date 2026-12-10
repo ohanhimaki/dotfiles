@@ -3,6 +3,12 @@ local act = wezterm.action
 local user_config = require("config")
 
 local keys = {
+	-- Let terminal apps receive Ctrl+L instead of opening the debug overlay.
+	{
+		key = "L",
+		mods = "CTRL",
+		action = act.DisableDefaultAssignment,
+	},
 	{
 		key = "w",
 		mods = "CMD",

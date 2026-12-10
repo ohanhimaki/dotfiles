@@ -182,3 +182,6 @@ case ":$PATH:" in
     *":$HOME/.dotnet/tools:"*) ;;
     *) export PATH="$PATH:$HOME/.dotnet/tools" ;;
 esac
+
+# opencode
+export PATH=/home/olli/.opencode/bin:$PATH
