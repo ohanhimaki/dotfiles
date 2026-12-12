@@ -14,6 +14,10 @@ Useat niistä ovat saaneet vahvaa inspiraatiota
 [Matt Pocockin skills-reposta](https://github.com/mattpocock/skills), mutta ne eivät
 ole Matt Pocockin virallisia skillejä.
 
+[orchestrate-ohan](.agents/skills/orchestrate-ohan/SKILL.md) koordinoi hyväksytyt
+tehtävät toteutuksesta katselmointiin, korjauksiin, yhteisvarmennukseen ja retroon.
+Esimerkki: `Käytä orchestrate-ohan-skilliä ja toteuta hyväksytyt tehtävät subagenteilla.`
+
 `writing-for-agents-ohan` on lähes suora adaptaatio Matt Pocockin
 `writing-for-agents`-skillistä. `teach-ohan` on lähes suora kopio ja
 `handoff-ohan`, `retro-ohan` sekä `to-questionnaire-ohan` ovat omia kopioita

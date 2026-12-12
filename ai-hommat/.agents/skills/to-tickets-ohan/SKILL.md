@@ -115,6 +115,10 @@ Perform an internal, risk-proportionate review before delivery:
 - remove unnecessary overlap, artificial splitting, and unsupported work;
 - verify coherent task boundaries and executable acceptance and validation expectations;
 - ensure dependencies are acyclic and the proposed order is feasible;
+- for shared mutable data, identify other writers and stale snapshots. Include a
+  two-client validation scenario where one saves after the other has changed or
+  finalized the same data. Verify unrelated updates survive; refer unspecified
+  conflict policy back to definition if it affects acceptance;
 - check relevant error cases, migrations, interfaces, compatibility, integration, and
   deployment concerns; and
 - expose uncertainty without inventing scope, status, commands, or project-management
