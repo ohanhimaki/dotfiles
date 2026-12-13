@@ -1,21 +1,24 @@
+#Requires -Version 7.2
 # NOTE: To create symlinks WITHOUT Administrator rights, enable Developer Mode:
 # Settings > Privacy & security > For developers > Developer Mode: On
 
-param (
-    [Alias("work")]
-    [switch]$WorkProfile,
-    [Alias("home")]
-    [switch]$HomeProfile
-)
+$ErrorActionPreference = "Stop"
 
-if ([int]$WorkProfile.IsPresent + [int]$HomeProfile.IsPresent -ne 1) {
-    throw "Choose exactly one profile: -work or -home."
+function Confirm-Choice($question) {
+    do {
+        $answer = (Read-Host "$question (y/n)").Trim()
+    } until ($answer -in 'y', 'n')
+    return $answer -eq 'y'
 }
 
-# Muuttujat (varmista että nämä vastaavat ympäristöäsi)
-$dotfilesRoot = "$HOME\dotfiles"
+$gitConfig = if (Confirm-Choice "Onko tämä työkone? (y = työ-Git, n = oma Git)") {
+    "git/.gitconfig"
+} else {
+    "git/.gitconfig_personal"
+}
+$linkGlazeWM = Confirm-Choice "Linkitetäänkö myös GlazeWM:n ja Zebarin asetukset?"
+$dotfilesRoot = $PSScriptRoot
 
-# Simuloidaan AppRepositoryn Links-dataa (tämän voisi lukea jsonista tai suoraan C#:sta)
 function Create-SymlinkSafe {
     param (
         [string]$Source, # Polku dotfiles-kansiossa
@@ -36,9 +39,12 @@ function Create-SymlinkSafe {
 
     # Jos kohde on jo olemassa
     if (Test-Path $Target) {
-        $item = Get-Item $Target
+        $item = Get-Item -LiteralPath $Target -Force
+        if ($item.LinkType -eq 'SymbolicLink' -and $item.LinkTarget -eq $fullSource) {
+            return
+        }
         # Jos se EI ole symlinkki, otetaan backup
-        if ($item.Attributes -notlike "*ReparsePoint*") {
+        if ($item.LinkType -ne 'SymbolicLink') {
             $backup = $Target + "_" + (Get-Date -Format "yyyyMMddHHmmss") + ".bak"
             Write-Host "  ➔ Renaming existing real item to: $(Split-Path $backup -Leaf)" -ForegroundColor Cyan
             Rename-Item -Path $Target -NewName (Split-Path $backup -Leaf)
@@ -95,24 +101,23 @@ function Create-JunctionSafe {
     Write-Host "  √ Junction: $LinkPath -> $Target" -ForegroundColor Green
 }
 
-# TÄSSÄ ON LISTA REPOSITORIOSTASI POIMITUISTA LINKEISTÄ
 Write-Host "--- MUODOSTETAAN SYMLINKIT ---" -ForegroundColor Yellow
 
-
-$gitConfig = if ($WorkProfile) { "git/.gitconfig" } else { "git/.gitconfig_personal" }
 Create-SymlinkSafe $gitConfig "{HOME}/.gitconfig"
 
 # PowerShell Profile
-Create-SymlinkSafe "powershell/Microsoft.PowerShell_profile.ps1" "{HOME}/Documents/PowerShell/Microsoft.PowerShell_profile.ps1"
-Create-SymlinkSafe "powershell/aliases.ps1" "{HOME}/Documents/PowerShell/aliases.ps1"
+$profileDir = Split-Path $PROFILE.CurrentUserCurrentHost
+Create-SymlinkSafe "powershell/Microsoft.PowerShell_profile.ps1" "$profileDir/Microsoft.PowerShell_profile.ps1"
+Create-SymlinkSafe "powershell/aliases.ps1" "$profileDir/aliases.ps1"
 
 # WezTerm
 Create-SymlinkSafe "wezterm" "{HOME}/.config/wezterm"
 
-# GlazeWM
-Create-SymlinkSafe "glazewm/config.yaml" "{HOME}/.glzr/glazewm/config.yaml"
-Create-SymlinkSafe "glazewm/zebar/settings.json" "{HOME}/.glzr/zebar/settings.json"
-Create-SymlinkSafe "glazewm/zebar/glzr-io.starter@0.0.0" "{HOME}/.glzr/zebar/glzr-io.starter@0.0.0"
+if ($linkGlazeWM) {
+    Create-SymlinkSafe "glazewm/config.yaml" "{HOME}/.glzr/glazewm/config.yaml"
+    Create-SymlinkSafe "glazewm/zebar/settings.json" "{HOME}/.glzr/zebar/settings.json"
+    Create-SymlinkSafe "glazewm/zebar/glzr-io.starter@0.0.0" "{HOME}/.glzr/zebar/glzr-io.starter@0.0.0"
+}
 
 # PowerToys
 Create-SymlinkSafe "powertoys/settings.json" "{LOCALAPPDATA}/Microsoft/PowerToys/settings.json"

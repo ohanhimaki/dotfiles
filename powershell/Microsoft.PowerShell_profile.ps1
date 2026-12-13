@@ -17,13 +17,16 @@
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
 # Initialize Starship prompt (needed immediately for prompt display)
-Invoke-Expression (&starship init powershell)
-$ENV:STARSHIP_CONFIG = "$HOME\dotfiles\starship\starship.toml"
+if (Get-Command starship -ErrorAction SilentlyContinue) {
+    $env:STARSHIP_CONFIG = "$HOME\dotfiles\starship\starship.toml"
+    Invoke-Expression (& starship init powershell)
+}
 $env:YAZI_FILE_ONE = "C:\Program Files\Git\usr\bin\file.exe"
 $env:EDITOR = "nvim"
 # Basic PSReadLine options (fast to set)
-Set-PSReadLineOption -PredictionSource History
-Set-PSReadLineOption -PredictionViewStyle ListView
+if ($Host.UI.SupportsVirtualTerminal -and -not [Console]::IsOutputRedirected) {
+    Set-PSReadLineOption -PredictionSource History -PredictionViewStyle ListView
+}
 Set-PSReadLineOption -EditMode Windows
 Set-PSReadLineKeyHandler -Key Ctrl+LeftArrow -Function BackwardWord
 Set-PSReadLineKeyHandler -Key Ctrl+RightArrow -Function NextWord
@@ -66,13 +69,25 @@ function Import-PoshGitOnce {
     }
 }
 
-# Lazy load PSFzf on the first fuzzy finder shortcut.
-$Global:PSFzfLoaded = $false
 function Import-PSFzfOnce {
-    if (-not $Global:PSFzfLoaded) {
+    if (-not (Get-Module PSFzf)) {
         Import-Module PSFzf -Global -ErrorAction Stop
         Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r' -PSReadlineChordSetLocation 'Alt+c'
-        $Global:PSFzfLoaded = $true
+    }
+}
+
+if ((Get-Command fzf -ErrorAction SilentlyContinue) -and (Get-Module -ListAvailable PSFzf)) {
+    Set-PSReadLineKeyHandler -Key Ctrl+t -BriefDescription FzfFiles -ScriptBlock {
+        Import-PSFzfOnce
+        & (Get-Module PSFzf) { Invoke-FzfPsReadlineHandlerProvider }
+    }
+    Set-PSReadLineKeyHandler -Key Ctrl+r -BriefDescription FzfHistory -ScriptBlock {
+        Import-PSFzfOnce
+        & (Get-Module PSFzf) { Invoke-FzfPsReadlineHandlerHistory }
+    }
+    Set-PSReadLineKeyHandler -Key Alt+c -BriefDescription FzfDirectory -ScriptBlock {
+        Import-PSFzfOnce
+        & (Get-Module PSFzf) { Invoke-FzfPsReadlineHandlerSetLocation }
     }
 }
 # Auto-load posh-git when entering a directory with .git
@@ -82,20 +97,6 @@ $ExecutionContext.InvokeCommand.LocationChangedAction = {
     }
 }
 
-Set-PSReadLineKeyHandler -Key Ctrl+t -BriefDescription FzfFiles -ScriptBlock {
-    Import-PSFzfOnce
-    Invoke-FzfPsReadlineHandlerProvider
-}
-
-Set-PSReadLineKeyHandler -Key Ctrl+r -BriefDescription FzfHistory -ScriptBlock {
-    Import-PSFzfOnce
-    Invoke-FzfPsReadlineHandlerHistory
-}
-
-Set-PSReadLineKeyHandler -Key Alt+c -BriefDescription FzfDirectory -ScriptBlock {
-    Import-PSFzfOnce
-    Invoke-FzfPsReadlineHandlerSetLocation
-}
 # ============================================
 # ALIASES
 # ============================================
@@ -126,9 +127,7 @@ function cup { Import-ChocolateyOnce; & choco.exe upgrade $args }
 # CUSTOM ALIASES FILE
 # ============================================
 
-Push-Location (Split-Path -parent $profile)
-"aliases" | Where-Object { Test-Path "$_.ps1" } | ForEach-Object -process { Invoke-Expression ". .\$_.ps1" }
-Pop-Location
+. "$PSScriptRoot\aliases.ps1"
 
 # ============================================
 # CUSTOM FUNCTIONS
@@ -223,7 +222,9 @@ function MakeSymlink {
 # ============================================
 # Write-Host "Profile loaded in $($MyInvocation.MyCommand.ScriptBlock.Ast.Extent.EndLineNumber) lines" -ForegroundColor Green
 
-Invoke-Expression (& zoxide init powershell | Out-String)
+if (Get-Command zoxide -ErrorAction SilentlyContinue) {
+    Invoke-Expression (& zoxide init powershell | Out-String)
+}
 
 $promptScript = (Get-Item function:prompt).ScriptBlock
 

@@ -53,26 +53,35 @@ Lisävalinnat ja asennusten sisältö: [Linux-ohje](linux/README.md).
 
 ### Windows
 
-Skriptit olettavat repon sijaitsevan hakemistossa `$HOME\dotfiles`.
-`install.ps1` asentaa puuttuvat Winget-listansa sovellukset; tarkista lista ennen ajoa.
-Windows-skriptit eivät käytä work/home-profiileja.
+Kloonaa repo hakemistoon `$HOME\dotfiles`. Avaa PowerShell ja valitse
+[sovellusryhmät](docs/windows-bootstrap.md) yksi kerrallaan. `y` aloittaa
+asennuksen heti, `n` ohittaa ryhmän. WinGet ei päivitä jo asennettuja paketteja.
 
 ```powershell
+cd ~\dotfiles
 .\install.ps1
 ```
 
-**Aja linkitys itse järjestelmänvalvojan PowerShellissä tai Developer Mode päällä.**
-Skripti poistaa vanhan symlinkin ennen uuden luontia. Ilman tarvittavia oikeuksia
-uuden linkin luonti voi epäonnistua ja asetuksen linkki jäädä puuttumaan.
+Avaa sitten **PowerShell 7.2+ (`pwsh`) järjestelmänvalvojana tai Developer Mode
+päällä**. Ensimmäinen kysymys valitsee Git-asetukset (`y` = työ, `n` = oma).
+Toinen kysyy GlazeWM:n ja Zebarin asetuksista. Vastaa `n`, jos et käytä niitä.
+Tällöin niiden nykyisiin linkkeihin ei kosketa.
 
 ```powershell
+cd ~\dotfiles
 .\makesymlinks.ps1
 ```
 
-Tavalliset olemassa olevat asetukset nimetään varmuuskopioiksi. Skripti luo myös
-`~/projects`-junctionin kohteeseen `C:\projects`. Tarkista Gitin käyttäjätiedot
-ja konekohtaiset polut ennen käyttöönottoa. Windows-asennuksen testaamattomat
-kohdat ovat [backlogissa](BACKLOG.md).
+Linkitys varmuuskopioi tavalliset asetukset ja vaihtaa eri kohteeseen osoittavat symlinkit.
+Virhetilanteessa vanha symlinkki voi olla jo poistettu. Tarkista Gitin käyttäjätiedot,
+kohdepolut ja AI-työkalujen organisaatiokäytännöt ennen linkitystä. Skripti luo myös
+`~/projects`-junctionin kohteeseen `C:\projects`. Windowsin avoimet tarkistukset ovat
+[backlogissa](BACKLOG.md).
+
+WezTerm ja Windows Terminal käyttävät JetBrainsMono Nerd Fontia. Asenna se
+erikseen. PowerShellin valinnaiset moduulit saat komennolla
+`Install-Module PSFzf, posh-git -Scope CurrentUser`. PSFzf:n pikanäppäimet
+`Ctrl+T`, `Ctrl+R` ja `Alt+C` tarvitsevat myös ensimmäisen ryhmän `fzf`:n.
 
 ## Omat muutokset
 

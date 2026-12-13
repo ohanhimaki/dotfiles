@@ -24,7 +24,7 @@ ${function:dl} = { Set-Location ~\Downloads }
 ${function:dotf} = { Set-Location ~\dotfiles }
 
 # Directory Listing: Use `ls.exe` if available
-if (Get-Command ls.exe -ErrorAction SilentlyContinue | Test-Path) {
+if (Get-Command ls.exe -ErrorAction SilentlyContinue) {
     rm alias:ls -ErrorAction SilentlyContinue
     # Set `ls` to call `ls.exe` and always use --color
     ${function:ls} = { ls.exe --color @args }
@@ -43,11 +43,16 @@ if (Get-Command ls.exe -ErrorAction SilentlyContinue | Test-Path) {
 
 
 # eza aliases (if eza is installed)
-if (Get-Command eza -ErrorAction SilentlyContinue | Test-Path) {
+if (Get-Command eza -ErrorAction SilentlyContinue) {
     rm alias:ls -ErrorAction SilentlyContinue
-    ${function:ls} = { eza -a --color=always --icons @args }
-    ${function:ll} = { eza -lF @args }
-    ${function:la} = { eza -laF @args }
+# Peruslistaukset (kansiot aina ensin)
+    function ls  { eza --icons --group-directories-first @args }
+    function la  { eza -la --icons --git --group-directories-first --header @args }
+
+# Puunäkymät eri syvyyksillä
+    function ll  { eza --tree --icons --git-ignore --group-directories-first @args }
+    function ll1 { eza --tree --level=1 --icons --group-directories-first @args }
+    function ll2 { eza --tree --level=2 --icons --git-ignore --group-directories-first @args }
     ${function:lsd} = { eza -lF --directories-only @args }
 }
 

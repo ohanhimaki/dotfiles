@@ -1,7 +1,7 @@
 # HelperFunctions.ps1
 # Reusable helper functions for PowerShell scripts and bootstrap
 
-function Write-Error([string]$message) {
+function Write-StowError([string]$message) {
 	[Console]::ForegroundColor = 'red'
 	[Console]::Error.WriteLine($message)
 	[Console]::ResetColor()
@@ -18,11 +18,11 @@ function StowFile([String]$link, [String]$target) {
 
 	if ($file) {
 		if ($file.LinkType -ne "SymbolicLink") {
-			Write-Error "$($file.FullName) already exists and is not a symbolic link"
+			Write-StowError "$($file.FullName) already exists and is not a symbolic link"
 			return
 		}
 		elseif ($file.Target -ne $target) {
-			Write-Error "$($file.FullName) already exists and points to '$($file.Target)', it should point to '$target'"
+			Write-StowError "$($file.FullName) already exists and points to '$($file.Target)', it should point to '$target'"
 			return
 		}
 		else {
@@ -44,7 +44,7 @@ function StowFile([String]$link, [String]$target) {
 
 function Stow([String]$package, [String]$target) {
 	if (-not $target) {
-		Write-Error "Could not define the target link folder of $package"
+		Write-StowError "Could not define the target link folder of $package"
 	}
 
 	ls $DotFilesPath\$package | % {
@@ -65,14 +65,7 @@ function Install([String]$package) {
 }
 
 function WingetInstall([String]$packageId) {
-	$installed = winget list --id $packageId --exact 2>&1 | Out-String
-	if ($installed -notlike "*$packageId*") {
-		Write-Verbose "Installing package $packageId via winget"
-		winget install --id $packageId --exact --silent --accept-package-agreements --accept-source-agreements
-	}
-	else {
-		Write-Verbose "Package $packageId already installed"
-	}
+	winget install --id $packageId --exact --no-upgrade --silent --accept-package-agreements --accept-source-agreements
 }
 
 function DownloadFile([string]$url, [string]$target, [string]$hash) {
@@ -85,7 +78,7 @@ function DownloadFile([string]$url, [string]$target, [string]$hash) {
 			(New-Object System.Net.WebClient).DownloadFile($url, $target)
 		}
 		catch {
-			Write-Error $_
+			Write-StowError $_
 		}
 		$targethash = Get-FileHash $target -Algorithm "SHA256"
 
@@ -93,7 +86,7 @@ function DownloadFile([string]$url, [string]$target, [string]$hash) {
 		Compare-Object -Referenceobject $hash -Differenceobject $targethash.Hash | % { If ($_.Sideindicator -ne " ==") { $diff += 1 } }
 
 		if ($diff -ne 0) {
-			Write-Error "Downloaded file '$target' from url '$url' does not match expected hash!`nExpected: $hash`nActual  : $($targethash.Hash)"
+			Write-StowError "Downloaded file '$target' from url '$url' does not match expected hash!`nExpected: $hash`nActual  : $($targethash.Hash)"
 		}
 	}
 }

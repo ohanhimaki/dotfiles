@@ -9,3 +9,5 @@
 	safecrlf = false
 	autocrlf = true
 	editor = vim
+[http]
+	sslBackend = schannel

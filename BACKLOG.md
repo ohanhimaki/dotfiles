@@ -107,8 +107,8 @@ jo asennettu ja sillä on asennusehdokas. Työpöytäasennusta ei ajettu tässä
 ## Yhteiset AI-ohjeet (12.10.2026)
 
 - [x] Simuloitu Linux/WSL-linkitys väliaikaisella HOMElla: kolme ohjetiedostoa, home/work-profiilit, varmuuskopiot, uusinta-ajot ja muiden asetusten säilyminen. Bootstrapin offline-testit ja Bash-syntaksitarkistus läpäisty.
-- [ ] Tarkista Windowsissa `makesymlinks.ps1`: kaikkien kolmen AI-ohjetiedoston linkit ja olemassa olevien tiedostojen varmuuskopiot. PowerShell ei ole käytettävissä ylläpitokoneella.
-- [ ] Tarkista Windowsin PowerShellissä uudessa istunnossa PSFzf:n `Ctrl+T`, `Ctrl+R` ja `Alt+C` (myös ensimmäinen painallus), `Alt+?` sekä Tokyo Night -värit.
+- [ ] Varmenna uudella Windows-koneella valittujen ryhmien WinGet-asennus. Tarkista `makesymlinks.ps1`: Git-identiteetti, GlazeWM:n ja Zebarin ohitus, kolmen AI-ohjetiedoston linkit, varmuuskopiot, oikeudet ja uusinta-ajo.
+- [ ] PSFzf 2.2.9:n handlerit eivät olleet profiilin avainkäsittelijöiden näkyvyysalueessa; profiilin Ctrl+T/R- ja Alt+C-kutsut korjattu moduulin sisäiseen näkyvyysalueeseen. Varmenna uudessa Windows PowerShell -istunnossa `Ctrl+T`, `Ctrl+R` ja `Alt+C` (myös ensimmäinen painallus), `Alt+?` sekä Tokyo Night -värit.
 - [ ] Tarkista Codexissa, Copilot CLI:ssä ja Claude Codessa ohjeiden lataus uudessa keskustelussa sekä caveman-tyylin säilyminen resume- ja compaction-tilanteissa. Tarkista myös käyttäjän valitseman `normal mode` -tyylin säilyminen.
 
 ## MangoHudin mittaukset Mintissä (15.10.2026)
