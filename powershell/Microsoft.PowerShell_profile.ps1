@@ -34,6 +34,23 @@ Set-PSReadLineKeyHandler -Key Ctrl+Backspace -Function BackwardKillWord
 # Windows mode already cycles with Tab/Shift+Tab and reuses the last argument with Alt+.
 Set-PSReadLineKeyHandler -Chord 'Alt+?' -Function PossibleCompletions
 
+# Use fd for file searches and include directories in the Ctrl+T picker.
+if (Get-Command fd -ErrorAction SilentlyContinue) {
+    $env:FZF_DEFAULT_COMMAND = 'fd --type f --hidden --exclude .git'
+    $env:FZF_CTRL_T_COMMAND = 'fd --hidden --exclude .git'
+    $env:FZF_ALT_C_COMMAND = 'fd --type d --hidden --exclude .git'
+}
+
+# PSFzf reads these per shortcut. Keep history searches free of previews.
+$filePreview = 'bat --color=always --style=numbers --line-range=:300 -- {}'
+$dirPreview = 'eza --color=always --tree --level=2 --git-ignore -- {}'
+if (Get-Command eza -ErrorAction SilentlyContinue) {
+    $env:FZF_ALT_C_OPTS = "--preview '$dirPreview' --bind=ctrl-/:toggle-preview"
+    if (Get-Command bat -ErrorAction SilentlyContinue) {
+        $env:FZF_CTRL_T_OPTS = "--preview 'if exist {}\. ($dirPreview) else ($filePreview)' --bind=ctrl-/:toggle-preview"
+    }
+}
+
 # Tokyo Night (night) colors for fzf and PSFzf.
 $env:FZF_DEFAULT_OPTS = @'
 --color=bg+:#283457,bg:#1a1b26,border:#414868,spinner:#7dcfff,hl:#7aa2f7

@@ -9,6 +9,34 @@ ${function:......} = { Set-Location ..\..\..\..\.. }
 
 
 ${function:lg} = { lazygit }
+
+# Open a file from the current directory tree.
+function fv {
+    $file = fd --type f --hidden --exclude .git | fzf --preview $filePreview --bind=ctrl-/:toggle-preview
+    if ($file) { nvim -- $file }
+}
+
+# Search relative paths so the first two colons delimit the file and line.
+function fr {
+    param([Parameter(Mandatory)][string]$Pattern)
+
+    $hit = rg --line-number --no-heading --no-column --color=never --smart-case -- $Pattern . |
+        fzf --delimiter=: --bind=ctrl-/:toggle-preview --preview-window='right:50%:+{2}-/2' `
+            --preview 'bat --color=always --style=numbers --highlight-line {2} -- {1}'
+    if ($hit -match '^([^:]+):(\d+):') {
+        nvim "+$($Matches[2])" -- $Matches[1]
+    }
+}
+
+# Pick a project without scanning its contents.
+function fp {
+    param([string]$Root = 'C:\projects')
+
+    $dir = fd --type d --max-depth 1 --absolute-path . $Root |
+        fzf --preview $dirPreview --bind=ctrl-/:toggle-preview
+    if ($dir) { Set-Location -LiteralPath $dir }
+}
+
 ${function:zz} = {
     $result = zoxide query -i
     if ($result) {
