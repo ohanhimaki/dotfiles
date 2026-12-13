@@ -44,6 +44,11 @@ On Mint/Debian, bootstrap links `~/.local/bin/fd` to the installed `fdfind` when
 `fd` is missing. Bash's fzf integration also accepts `fdfind` with config-only setup.
 See [the backlog](../BACKLOG.md) for verification on an actual Mint machine.
 
+Bash shortcuts: `Ctrl+T` inserts paths, `Alt+C` or `fcd` changes directories,
+`Ctrl+R` searches history and `zi` searches visited directories. `Ctrl+/` toggles
+previews. `fv` opens a file in Neovim, `fr 'pattern'` opens a ripgrep match at
+its line, and `fp [root]` selects a project under `~/projects` or the given root.
+
 LikeC4 CLI installs with npm into `~/.local` in both profiles; `--update`
 refreshes it. An `EBADENGINE` error means Node must be updated first.
 Neovim configuration, parsers and plugin updates: [main config](../nvim/README.md)

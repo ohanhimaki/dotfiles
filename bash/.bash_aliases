@@ -70,30 +70,69 @@ elif command -v fdfind &>/dev/null; then
 fi
 if [ -n "$_fzf_fd_command" ]; then
     export FZF_DEFAULT_COMMAND="$_fzf_fd_command --type f --hidden --follow --exclude .git"
-    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_CTRL_T_COMMAND="$_fzf_fd_command --hidden --follow --exclude .git"
     export FZF_ALT_C_COMMAND="$_fzf_fd_command --type d --hidden --follow --exclude .git"
 fi
 unset _fzf_fd_command
+
+_fzf_dir_preview='ls -la -- {}'
+if command -v eza >/dev/null; then
+    _fzf_dir_preview='eza --color=always --tree --level=2 --git-ignore -- {}'
+fi
+_fzf_file_preview='head -n 300 -- {}'
+_fzf_match_preview='cat -n -- {1}'
+for _bat in bat batcat; do
+    if command -v "$_bat" >/dev/null; then
+        _fzf_file_preview="$_bat --style=numbers --color=always --line-range=:300 -- {}"
+        _fzf_match_preview="$_bat --style=numbers --color=always --highlight-line {2} -- {1}"
+        break
+    fi
+done
+unset _bat
+export FZF_CTRL_T_OPTS="--preview 'if [ -d {} ]; then $_fzf_dir_preview; else $_fzf_file_preview; fi'"
+export FZF_ALT_C_OPTS="--preview '$_fzf_dir_preview'"
 
 # FZF useful functions
 # Search and open file in vim
 fzf_vim() {
     local file
-    file=$(fzf --preview 'if command -v bat >/dev/null 2>&1; then bat --style=numbers --color=always {}; elif command -v batcat >/dev/null 2>&1; then batcat --style=numbers --color=always {}; else cat {}; fi')
+    file=$(fzf --preview "$_fzf_file_preview") || return
     if [ -n "$file" ]; then
-        nvim "$file"
+        nvim -- "$file"
     fi
 }
 alias fv='fzf_vim'
+
+# Separate fields with tabs so paths can contain spaces and colons.
+fr() {
+    local hit file line
+    if [ "$#" -ne 1 ]; then
+        echo 'Usage: fr "pattern"' >&2
+        return 2
+    fi
+    hit=$(rg --line-number --no-heading --no-column --color=never --smart-case \
+        --field-match-separator=$'\t' -- "$1" . |
+        fzf --delimiter=$'\t' --preview "$_fzf_match_preview" \
+            --preview-window='right:50%:+{2}-/2') || return
+    IFS=$'\t' read -r file line _ <<< "$hit"
+    nvim "+$line" -- "$file"
+}
+
+fp() {
+    local di
+    dir=$(find -H "${1:-$HOME/projects}" -mindepth 1 -maxdepth 1 -type d ! -name '.*' |
+        fzf --preview "$_fzf_dir_preview") || return
+    cd -- "$dir"
+}
 
 # Search and cd into directory
 fzf_cd() {
     local dir fd_command
     fd_command=$(command -v fd || command -v fdfind || true)
     if [ -n "$fd_command" ]; then
-        dir=$("$fd_command" --type d --hidden --follow --exclude .git 2>/dev/null | fzf --preview 'ls -la {}')
+        dir=$("$fd_command" --type d --hidden --follow --exclude .git 2>/dev/null | fzf --preview "$_fzf_dir_preview")
     else
-        dir=$(find . -type d -not -path '*/\.git/*' 2>/dev/null | fzf --preview 'ls -la {}')
+        dir=$(find . -type d -not -path '*/.git/*' 2>/dev/null | fzf --preview "$_fzf_dir_preview")
     fi
     if [ -n "$dir" ]; then
         cd "$dir"

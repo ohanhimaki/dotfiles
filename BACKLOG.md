@@ -6,6 +6,7 @@
 
 ## eza ja bat Bashissa (2.11.2026)
 
+- [ ] Kokeile `Ctrl+T`, `Alt+C`, `Ctrl+/` ja `fr` interaktiivisesti batin ja ezan kanssa. WSL-Ubuntussa `fv`, `fr` ja `fp` testattiin fzf:n suodattimella ja simuloidulla Neovimilla.
 - [ ] Varmenna oikealla Mint 22.x- ja Fedora-koneella bootstrapin `eza`- ja `bat`-paketit sekä uudessa Bashissa `bat --version`, `ls`, `l`, `ll`, `la`, `lsd` ja `lt`. Mintissä tarkista tarvittaessa `~/.local/bin/bat`-linkki `batcat`:iin.
 - [ ] Kokeile `fv`:n värillistä tiedostoesikatselua. Pelkällä `--symlinks-only`-ajolla myös `batcat` toimii ilman `bat`-linkkiä. Vanhempien Mint/Ubuntu-versioiden eza-paketin saatavuutta ei varmennettu.
 
