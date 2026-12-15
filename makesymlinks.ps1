@@ -16,7 +16,6 @@ $gitConfig = if (Confirm-Choice "Onko tämä työkone? (y = työ-Git, n = oma Gi
 } else {
     "git/.gitconfig_personal"
 }
-$linkGlazeWM = Confirm-Choice "Linkitetäänkö myös GlazeWM:n ja Zebarin asetukset?"
 $dotfilesRoot = $PSScriptRoot
 
 function Create-SymlinkSafe {
@@ -113,11 +112,10 @@ Create-SymlinkSafe "powershell/aliases.ps1" "$profileDir/aliases.ps1"
 # WezTerm
 Create-SymlinkSafe "wezterm" "{HOME}/.config/wezterm"
 
-if ($linkGlazeWM) {
-    Create-SymlinkSafe "glazewm/config.yaml" "{HOME}/.glzr/glazewm/config.yaml"
-    Create-SymlinkSafe "glazewm/zebar/settings.json" "{HOME}/.glzr/zebar/settings.json"
-    Create-SymlinkSafe "glazewm/zebar/glzr-io.starter@0.0.0" "{HOME}/.glzr/zebar/glzr-io.starter@0.0.0"
-}
+# GlazeWM ja Zebar
+Create-SymlinkSafe "glazewm/config.yaml" "{HOME}/.glzr/glazewm/config.yaml"
+Create-SymlinkSafe "glazewm/zebar/settings.json" "{HOME}/.glzr/zebar/settings.json"
+Create-SymlinkSafe "glazewm/zebar/glzr-io.starter@0.0.0" "{HOME}/.glzr/zebar/glzr-io.starter@0.0.0"
 
 # PowerToys
 Create-SymlinkSafe "powertoys/settings.json" "{LOCALAPPDATA}/Microsoft/PowerToys/settings.json"
@@ -141,11 +139,11 @@ Create-SymlinkSafe "vscode/keybindings.json" "{APPDATA}/Code/User/keybindings.js
 Create-SymlinkSafe "lazygit\config.yml" "{LOCALAPPDATA}/lazygit\config.yml"
 
 # herdr
+Create-SymlinkSafe "herdr/config.toml" "{APPDATA}/herdr/config.toml"
+
 # OpenCode CLI
 Create-SymlinkSafe "opencode/cli.json" "{HOME}/.config/opencode/cli.json"
 Create-SymlinkSafe "opencode/themes/gruvbox-transparent.json" "{HOME}/.config/opencode/themes/gruvbox-transparent.json"
-
-Create-SymlinkSafe "herdr/config.toml" "{APPDATA}/herdr/config.toml"
 
 Create-SymlinkSafe "ai-hommat\.agents" "{HOME}/.agents"
 Create-SymlinkSafe "ai-hommat\shared-instructions.md" "{HOME}/.codex/AGENTS.md"

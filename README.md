@@ -63,9 +63,8 @@ cd ~\dotfiles
 ```
 
 Avaa sitten **PowerShell 7.2+ (`pwsh`) järjestelmänvalvojana tai Developer Mode
-päällä**. Ensimmäinen kysymys valitsee Git-asetukset (`y` = työ, `n` = oma).
-Toinen kysyy GlazeWM:n ja Zebarin asetuksista. Vastaa `n`, jos et käytä niitä.
-Tällöin niiden nykyisiin linkkeihin ei kosketa.
+päällä**. Valitse Git-asetukset (`y` = työ, `n` = oma).
+GlazeWM:n ja Zebarin asetukset linkitetään automaattisesti.
 
 ```powershell
 cd ~\dotfiles
