@@ -1,7 +1,7 @@
 # Starship Configuration
 # Optimized for git, Python, and C# development
 # Powerline-style colored segments, no triangle dividers
-# Theme: Tokyo Night (night); original muted Gruvbox palette retained.
+# Theme: Gruvbox Black.
 
 # Get editor completions based on the config schema
 "$schema" = 'https://starship.rs/config-schema.json'
@@ -28,8 +28,8 @@ $line_break\
 $directory\
 $character"""
 
-# Switch to 'gruvbox_dark' to restore the original palette.
-palette = 'tokyonight_night'
+# Switch to 'tokyonight_night' for Tokyo Night.
+palette = 'gruvbox_dark'
 
 # Colors from folke/tokyonight.nvim, night variant.
 [palettes.tokyonight_night]
@@ -48,19 +48,19 @@ color_bright_yellow = '#faba4a'
 color_black = '#1a1b26'
 
 [palettes.gruvbox_dark]
-color_fg0 = '#fcfcfc'
-color_fg1 = '#aaaaaa'
+color_fg0 = '#fbf1c7'
+color_fg1 = '#ebdbb2'
 color_bg1 = '#3c3836'
 color_bg3 = '#665c54'
-color_blue = '#3f6f71'
-color_aqua = '#567d59'
-color_green = '#74752e'
-color_orange = '#a65f2b'
-color_purple = '#946078'
-color_red = '#a83e35'
-color_yellow = '#b08a3e'
-color_bright_yellow = '#d5b775'
-color_black = '#282828'
+color_blue = '#83a598'
+color_aqua = '#8ec07c'
+color_green = '#b8bb26'
+color_orange = '#fe8019'
+color_purple = '#d3869b'
+color_red = '#fb4934'
+color_yellow = '#d79921'
+color_bright_yellow = '#fabd2f'
+color_black = '#000000'
 
 # Prompt character (on separate line for input)
 [character]

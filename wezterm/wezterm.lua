@@ -39,7 +39,7 @@ local themes = {
     },
     gruvbox = {
         scheme = "Gruvbox Dark (Gogh)",
-        bg = "#282828", bg_active = "#504945", bg_status = "#3c3836",
+        bg = "#000000", bg_active = "#504945", bg_status = "#3c3836",
         fg = "#ebdbb2", fg_active = "#fbf1c7", fg_muted = "#a89984",
         accent = "#d79921",
     },
@@ -146,6 +146,7 @@ local config = {
 	color_scheme = theme.scheme,
 	color_scheme_dirs = { wezterm.config_dir .. "/colors" },
 	colors = {
+		background = theme.bg,
 		tab_bar = {
 			background = theme.bg,
 			active_tab = {

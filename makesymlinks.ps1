@@ -141,6 +141,10 @@ Create-SymlinkSafe "vscode/keybindings.json" "{APPDATA}/Code/User/keybindings.js
 Create-SymlinkSafe "lazygit\config.yml" "{LOCALAPPDATA}/lazygit\config.yml"
 
 # herdr
+# OpenCode CLI
+Create-SymlinkSafe "opencode/cli.json" "{HOME}/.config/opencode/cli.json"
+Create-SymlinkSafe "opencode/themes/gruvbox-transparent.json" "{HOME}/.config/opencode/themes/gruvbox-transparent.json"
+
 Create-SymlinkSafe "herdr/config.toml" "{APPDATA}/herdr/config.toml"
 
 Create-SymlinkSafe "ai-hommat\.agents" "{HOME}/.agents"

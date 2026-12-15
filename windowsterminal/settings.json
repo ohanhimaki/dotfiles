@@ -84,6 +84,7 @@
     {
         "defaults": 
         {
+            "colorScheme": "Gruvbox",
             "font": 
             {
                 "face": "JetBrainsMono Nerd Font",
@@ -94,7 +95,7 @@
         [
             {
                 "backgroundImage": "%USERPROFILE%/dotfiles/wallpapers/among-us.png",
-                "backgroundImageOpacity": 0.1,
+                "backgroundImageOpacity": 0.0,
                 "colorScheme": "Gruvbox",
                 "font": 
                 {
@@ -106,7 +107,7 @@
             },
             {
                 "backgroundImage": "%USERPROFILE%/dotfiles/wallpapers/among-us.png",
-                "backgroundImageOpacity": 0.1,
+                "backgroundImageOpacity": 0.0,
                 "font": 
                 {
                     "face": "Fira Code"
@@ -117,7 +118,7 @@
             },
             {
                 "backgroundImage": "%USERPROFILE%/dotfiles/wallpapers/among-us.png",
-                "backgroundImageOpacity": 0.1,
+                "backgroundImageOpacity": 0.0,
                 "font": 
                 {
                     "face": "Fira Code"
@@ -141,7 +142,7 @@
                 "altGrAliasing": true,
                 "antialiasingMode": "grayscale",
                 "backgroundImage": "C:\\Users\\olha\\dotfiles\\wallpapers\\among-us.jpg",
-                "backgroundImageOpacity": 0.1,
+                "backgroundImageOpacity": 0.0,
                 "closeOnExit": "graceful",
                 "colorScheme": "Gruvbox",
                 "commandline": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
@@ -177,7 +178,7 @@
                 "altGrAliasing": true,
                 "antialiasingMode": "grayscale",
                 "backgroundImage": "C:\\Users\\olha\\dotfiles\\wallpapers\\among-us.jpg",
-                "backgroundImageOpacity": 0.1,
+                "backgroundImageOpacity": 0.0,
                 "closeOnExit": "graceful",
                 "colorScheme": "Gruvbox",
                 "commandline": "wsl.exe -d Ubuntu",
@@ -202,7 +203,7 @@
     "schemes": 
     [
         {
-            "background": "#282828",
+            "background": "#000000",
             "black": "#282828",
             "blue": "#458588",
             "brightBlack": "#928374",

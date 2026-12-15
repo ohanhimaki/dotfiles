@@ -9,7 +9,7 @@ Tokyo Night (night), repositorion juuresta:
 cp yazi/config/themes/tokyo-night.toml yazi/config/theme.toml
 ```
 
-Paluu alkuperäiseen Gruvboxiin:
+Paluu oletusteemaan (Gruvbox, musta tausta):
 
 ```bash
 cp yazi/config/themes/gruvbox.toml yazi/config/theme.toml
@@ -18,10 +18,7 @@ cp yazi/config/themes/gruvbox.toml yazi/config/theme.toml
 Käynnistä Yazi uudelleen vaihdon jälkeen. PowerShellissä vastaava kopiointi
 onnistuu `Copy-Item`-komennolla.
 
-`config/theme.tmTheme` on Tokyo Nightin tiedostoesikatselun syntaksiteema.
-Se on erillinen käyttöliittymäteemasta. Gruvboxiin palatessa siirrä tämä tiedosto
-pois `config/`-kansiosta, jolloin Yazi käyttää jälleen oletussyntaksiteemaansa.
-Palauta tiedosto, kun otat Tokyo Nightin uudelleen käyttöön.
+Tiedostoesikatselu käyttää Yazin oletussyntaksiteemaa.
 
 Tokyo Night kopioitiin paketista `BennyOe/tokyo-night`, revisio `8e6296f`
 (`https://github.com/BennyOe/tokyo-night.yazi`). Alkuperäiset lisenssit ovat

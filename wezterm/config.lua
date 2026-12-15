@@ -3,7 +3,7 @@ local wezterm = require("wezterm")
 local M = {}
 
 -- Select "tokyonight_night" or "gruvbox" for terminal, tabs and status colors.
-M.theme = "tokyonight_night"
+M.theme = "gruvbox"
 
 -- Detect OS
 M.is_windows = wezterm.target_triple:find("windows") ~= nil
@@ -15,7 +15,7 @@ M.opacity = {
 	transparent = 0.95,
 	opaque = 1.0,
 }
-M.opacity.default = M.opacity.transparent -- Which one to use by default
+M.opacity.default = M.opacity.opaque -- Which one to use by default
 
 -- OS-specific settings
 M.os_config = {}

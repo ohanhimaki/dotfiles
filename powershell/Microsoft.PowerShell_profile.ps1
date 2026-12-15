@@ -51,11 +51,12 @@ if (Get-Command eza -ErrorAction SilentlyContinue) {
     }
 }
 
-# Tokyo Night (night) colors for fzf and PSFzf.
+# Gruvbox Black colors for fzf and PSFzf.
+$env:BAT_THEME = "gruvbox-dark"
 $env:FZF_DEFAULT_OPTS = @'
---color=bg+:#283457,bg:#1a1b26,border:#414868,spinner:#7dcfff,hl:#7aa2f7
---color=fg:#c0caf5,header:#7aa2f7,info:#e0af68,pointer:#bb9af7
---color=marker:#9ece6a,fg+:#c0caf5,prompt:#bb9af7,hl+:#7dcfff
+--color=bg+:#3c3836,bg:-1,preview-bg:-1,border:#665c54,spinner:#8ec07c,hl:#83a598
+--color=fg:#ebdbb2,header:#83a598,info:#fabd2f,pointer:#fe8019
+--color=marker:#b8bb26,fg+:#ebdbb2,prompt:#fe8019,hl+:#8ec07c
 '@
 
 # Fix directory colors for better contrast

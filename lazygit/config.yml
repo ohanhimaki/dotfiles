@@ -12,12 +12,12 @@ gui:
   theme:
     lightTheme: false
     activeBorderColor:
-      - green
+      - "#b8bb26"
       - bold
     inactiveBorderColor:
-      - white
+      - "#a89984"
     selectedLineBgColor:
-      - "#444444"
+      - "#3c3836"
 keybinding:
   universal:
     nextTab: '<c-j>'

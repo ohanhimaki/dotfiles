@@ -29,15 +29,20 @@ end
 
 return {
   {
-    "folke/tokyonight.nvim",
+    "ellisonleao/gruvbox.nvim",
     lazy = false,
     priority = 1000,
     opts = {
-      style = "night",
+      transparent_mode = true,
+      overrides = {
+        NormalFloat = { fg = "#ebdbb2", bg = "#282828" },
+        FloatBorder = { fg = "#a89984", bg = "#282828" },
+      },
     },
     config = function(_, opts)
-      require("tokyonight").setup(opts)
-      vim.cmd.colorscheme("tokyonight")
+      vim.o.background = "dark"
+      require("gruvbox").setup(opts)
+      vim.cmd.colorscheme("gruvbox")
     end,
   },
   {

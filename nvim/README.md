@@ -1,6 +1,6 @@
 # Neovim
 
-Käyttää Neovim 0.12:ta, lazy.nvim:iä, Tokyo Nightia, Snacksia, Seekeria, Mini-moduuleja,
+Käyttää Neovim 0.12:ta, lazy.nvim:iä, terminaalin taustan perivää Gruvboxia, Snacksia, Seekeria, Mini-moduuleja,
 Treesitteriä, Blink-täydennystä, Conformia ja Mason/LSP:tä.
 .NET-pino on roslyn.nvim, nvim-dap, netcoredbg ja nvim-dap-view.
 EasyDotnet ja Sidekick eivät kuulu tähän konfiguraatioon; AI-CLI toimii erillisessä ikkunassa.

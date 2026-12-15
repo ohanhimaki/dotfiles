@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "gruvbox-transparent",
+    "mode": "dark"
+  },
+  "session": {
+    "thinking": "show",
+    "new_location": "launch",
+    "permissions": "prompt",
+    "sidebar": "hide",
+    "submit_scroll": "bottom",
+    "grouping": "auto",
+    "image_preview": false
+  },
+  "tabs": {
+    "mode": "auto",
+    "scope": "cwd"
+  },
+  "diffs": {
+    "tree": true
+  }
+}

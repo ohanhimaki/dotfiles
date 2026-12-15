@@ -48,7 +48,8 @@ zz() {
 }
 
 # --- FZF Configuration ---
-# Default layout and Tokyo Night (night) colors.
+# Default layout and Gruvbox Black colors.
+export BAT_THEME="gruvbox-dark"
 export FZF_DEFAULT_OPTS="
   --height=40%
   --layout=reverse
@@ -56,9 +57,9 @@ export FZF_DEFAULT_OPTS="
   --inline-info
   --preview-window=right:50%:wrap
   --bind='ctrl-/:toggle-preview'
-  --color=bg+:#283457,bg:#1a1b26,border:#414868,spinner:#7dcfff,hl:#7aa2f7
-  --color=fg:#c0caf5,header:#7aa2f7,info:#e0af68,pointer:#bb9af7
-  --color=marker:#9ece6a,fg+:#c0caf5,prompt:#bb9af7,hl+:#7dcfff"
+  --color=bg+:#3c3836,bg:-1,preview-bg:-1,border:#665c54,spinner:#8ec07c,hl:#83a598
+  --color=fg:#ebdbb2,header:#83a598,info:#fabd2f,pointer:#fe8019
+  --color=marker:#b8bb26,fg+:#ebdbb2,prompt:#fe8019,hl+:#8ec07c"
 
 # Mint/Debian calls fd "fdfind"; also support machines using config links only.
 _fzf_fd_command=

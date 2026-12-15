@@ -87,7 +87,7 @@ local keys = {
 		mods = "LEADER",
 		action = wezterm.action_callback(function(window, _pane)
 			local overrides = window:get_config_overrides() or {}
-			if overrides.window_background_opacity == user_config.opacity.opaque then
+			if (overrides.window_background_opacity or user_config.opacity.default) == user_config.opacity.opaque then
 				overrides.window_background_opacity = user_config.opacity.transparent
 			else
 				overrides.window_background_opacity = user_config.opacity.opaque

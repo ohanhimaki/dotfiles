@@ -2,7 +2,10 @@
 
 ## Tavoite ja rajaus
 
-Arjen työkalujen tavoite on Tokyo Night **night**.
+Terminaali määrittää Gruvboxin taustan (oletus `#000000`) ja ikkunan
+peittävyyden. Sovellukset perivät taustan. Valinnat, ponnahdusikkunat ja
+korostetut rivit käyttävät omia taustavärejään.
+Työpöydän Tokyo Night -asetukset ovat erillisiä.
 
 - Yhteistä teemakytkintä ei tällä hetkellä ole.
 
@@ -15,22 +18,23 @@ tarkkoja valintanimiä ei ole vielä varmennettu.
 
 | Kohde | Teeman määritys ja nykytila | Gruvbox ↔ Tokyo Night nyt | Tarvittava muutos |
 | --- | --- | --- | --- |
-| Neovim | [ui.lua](../nvim/lua/plugins/ui.lua): Tokyo Night. | Yksi teema. | Ei muutoksia. |
-| WezTerm | [config.lua](../wezterm/config.lua): `M.theme = "tokyonight_night"`. Mukana paikallinen night-skeema; tabit ja statusalueet seuraavat valintaa. | Kyllä: `M.theme = "gruvbox"` palauttaa alkuperäiset värit. | Konffin lataus tarkistettu molemmilla valinnoilla; visuaalinen tarkistus vielä tekemättä. |
-| Starship (Bash ja PowerShell) | [starship.toml](../starship/starship.toml): `palette = 'tokyonight_night'`. Molemmat paletit mukana. | Kyllä: `palette = 'gruvbox_dark'` palauttaa alkuperäisen pehmennetyn paletin. | Promptin muodostus tarkistettu molemmilla paleteilla; visuaalinen tarkistus vielä tekemättä. |
-| Herdr | [config.toml](../herdr/config.toml): `name = "tokyo-night"`, `auto_switch = false`. Käyttäjä vaihtoi teeman asetuksista. | Nimivalinta: aiempi arvo `gruvbox`. | Vaihto käyttäjän tekemä; Herdrin variantin tarkkaa vastaavuutta night-palettiin ei varmennettu. |
-| Yazi | [theme.toml](../yazi/config/theme.toml): paikallinen Tokyo Night (night). Syntaksiesikatselu: `theme.tmTheme`. | Molemmat käyttöliittymäteemat tallessa `config/themes/`-kansiossa; vaihto kopioimalla. | [Vaihto-ohje ja alkuperä](../yazi/README.md). TOML/XML tarkistettu; visuaalinen tarkistus vielä tekemättä. |
-| LazyGit | [config.yml](../lazygit/config.yml): ANSI-nimet `green`/`white`, valitun rivin tausta `#444444`. | Osittain terminaalista; oma tausta ei vaihdu. | Sovita oma tausta ja muut tarvittavat roolit molempiin paletteihin. |
-| Bash / fzf / zoxide-valitsin | [.bash_aliases](../bash/.bash_aliases): `FZF_DEFAULT_OPTS` määrittää Tokyo Night (night) -värit. Myös `zz` käyttää fzf-valitsinta. | Yksi paletti. | Visuaalinen tarkistus oikeassa terminaalissa. |
-| bat ja fzf-esikatselu | [.bash_aliases](../bash/.bash_aliases) kutsuu `bat --color=always`; reposta ei löytynyt bat-teeman valintaa. | Ei repoon määriteltyä vaihtoa. | Tarkista käytössä oleva bat-teema; lisää molemmat vaihtoehdot tarvittaessa. |
+| Neovim | [ui.lua](../nvim/lua/plugins/ui.lua): `transparent_mode = true`. | Gruvbox käytössä. | Tarkista ponnahdusikkunat. |
+| OpenCode | [gruvbox-transparent](../opencode/themes/gruvbox-transparent.json) perustuu [OpenCode 2.4.3:n teemaan](https://github.com/anomalyco/opencode/blob/v2.4.3/packages/tui/src/theme/assets/v2/opencode.json). | `/themes` vaihtaa teeman. | Tarkista dialogien kontrasti. |
+| WezTerm | [config.lua](../wezterm/config.lua): `gruvbox`, peittävä tausta. | Vaihtoehto `tokyonight_night`. | Tarkista myös läpinäkyvyyden vaihto. |
+| Starship | [starship.toml](../starship/starship.toml): `gruvbox_dark`. | Vaihtoehto `tokyonight_night`. | Tarkista kontrasti. |
+| Herdr | [config.toml](../herdr/config.toml): `gruvbox`, `panel_bg = "reset"`. | Vaihtoehto `tokyo-night`. | Tarkista paneelit. |
+| Yazi | [theme.toml](../yazi/config/theme.toml): Gruvbox. | [Vaihto-ohje](../yazi/README.md). | Tarkista esikatselu. |
+| LazyGit | [config.yml](../lazygit/config.yml): Gruvbox, valinta `#3c3836`. | Yksi paletti. | Tarkista valittu rivi. |
+| fzf / PSFzf / zoxide | Bash ja PowerShell: `FZF_DEFAULT_OPTS`. | `bg:-1,preview-bg:-1` perii terminaalin taustan. | Tarkista esikatselu. |
+| bat | `BAT_THEME=gruvbox-dark`. | Sisäinen teema. | Tarkista syntaksivärit. |
 | ls / eza / Git / Fastfetch | [.bashrc](../bash/.bashrc) käyttää `dircolors`:ia; [PowerShell-aliakset](../powershell/aliases.ps1) käyttävät ezaa. [Fastfetch](../linux/fastfetch/config.jsonc) käyttää mm. `blue`/`green`-värinimiä. | ANSI-värit seuraavat terminaalin palettia; mahdollisia konekohtaisia yliajoja ei tarkistettu. | Tarkista ulkoasu terminaalin vaihdon jälkeen ennen erillisten teemojen lisäämistä. |
 
 ## Windows
 
 | Kohde | Teeman määritys ja nykytila | Gruvbox ↔ Tokyo Night nyt | Tarvittava muutos |
 | --- | --- | --- | --- |
-| Windows Terminal | [settings.json](../windowsterminal/settings.json): useissa profiileissa `colorScheme = "Gruvbox"`; mukana Gruvbox- ja OneDark-skeemat. | Skeeman vaihto valmis mekanismi; Tokyo Night puuttuu tiedostosta. | Lisää night-skeema ja päivitä tarvittavat profiilit; säilytä Gruvbox. |
-| PowerShell / PSReadLine / PSFzf | [profiili](../powershell/Microsoft.PowerShell_profile.ps1): syntaksin ConsoleColor-nimet ja hakemistojen ANSI bright cyan. Promptin värit Starshipissa; `FZF_DEFAULT_OPTS` määrittää fzf:lle ja PSFzf:lle Tokyo Night (night) -värit. | PSReadLine pääosin terminaalista periytyvä; fzf:llä yksi paletti. | Tarkista kontrasti ja PSFzf:n värit Windowsissa. |
+| Windows Terminal | [settings.json](../windowsterminal/settings.json): Gruvbox kaikille profiileille, taustakuvien peittävyys 0. | Yksi oletus. | Tarkista profiilit. |
+| PowerShell | PSReadLine käyttää terminaalin ANSI-värejä. | PSFzf käyttää fzf-palettia. | Tarkista kontrasti. |
 | GlazeWM | [config.yaml](../glazewm/config.yaml): aktiivinen reunus `#d79921`; epäaktiivisen reunuksen väri määritelty, reunus pois käytöstä. | Ei. | Säilytä reunusvärit molemmille teemoille ja lisää valintatapa. |
 | Zebar | [settings.json](../glazewm/zebar/settings.json) valitsee `starter/glazewm`; [glazewm.html](../glazewm/zebar/glzr-io.starter@0.0.0/glazewm.html) lataa [gruvbox-styles.css](../glazewm/zebar/glzr-io.starter@0.0.0/gruvbox-styles.css). Myös `full.html` lataa sen. | CSS-tiedoston vaihto mahdollinen; Tokyo Night puuttuu. | Lisää night-CSS ja yhteinen valintatapa. Nykyisen Gruvbox-CSS:n muuttujat ovat historiallisesti `--onedark-*`. |
 
@@ -45,7 +49,7 @@ valitaan erikseen; repossa oleva konffi ei yksin osoita aktiivista työpöytää
 | Rofi | [config.rasi](../linux/rofi/config.rasi): `@theme "onedark"`. Myös [gruvbox-dark.rasi](../linux/rofi/gruvbox-dark.rasi) löytyy. | Teemavalitsin on, Tokyo Night puuttuu. | Lisää night-rasi; säilytä Gruvbox. |
 | MangoWM / Waybar | [config.conf](../linux/mango/config.conf) ja [waybar.css](../linux/mango/waybar.css): Tokyo Night (night), myös tausta ja lukitus. | Kyllä: `python3 linux/mango/theme.py gruvbox` tai `tokyo-night`. Alkuperäinen Gruvbox säilytetty. | [Vaihto-ohje](../linux/mango/README.md). Molempien palettien konffit tarkistettu; käyttäjä vahvisti Fedora/Mango-ulkoasun 1.11.2026; erilliset paluutarkistukset ovat backlogissa. |
 | MangoWM / mako | [config.conf](../linux/mango/config.conf) käynnistää makon; omaa teemakonffia ei löytynyt reposta. Sovellushaku käyttää nykyään Rofia. | Ei repoon määriteltyä vaihtoa. | Tarkista nykyiset konekohtaiset asetukset ja lisää paletit, jos nämä kuuluvat kokeiluun. |
-| Kitty (valinnainen) | [kitty.conf](../linux/kitty/kitty.conf): Gruvbox Dark Hard sekä omat tabivärit. | Ei. | Valittavat include-paletit tarvittaessa. Kitty ei kuulu oletusasennukseen. |
+| Kitty (valinnainen) | [kitty.conf](../linux/kitty/kitty.conf): Gruvbox mustalla taustalla. | Ei. | Kitty ei kuulu oletusasennukseen. |
 | GNOME Terminal | [dconf-tiedosto](../linux/gnome-terminal-settings.dconf) määrittää fontin, ei väripalettia. | Ei repoon määriteltyä vaihtoa. | Tarkista tarve ja aktiivinen profiili ennen paletteja. |
 | GNOME / GTK | [gnome-settings.dconf](../linux/gnome/gnome-settings.dconf): `Mint-Y-Dark`, Mint-kuvakkeet ja LinuxMint-shell-teema. | Ei. | Erillinen työpöytäpäätös; teemapakettien saatavuus tarkistettava. |
 | Cinnamon / GTK | [cinnamon-settings.dconf](../linux/cinnamon/cinnamon-settings.dconf): `Mint-Y-Dark` GTK- ja Cinnamon-teemana. | Ei. | Erillinen työpöytäpäätös. |
@@ -63,13 +67,8 @@ valitaan erikseen; repossa oleva konffi ei yksin osoita aktiivista työpöytää
 
 ## Toteutuksen seuranta
 
-Valitse seuraavista eristä ensin tarvittavat. Valmiit muutokset on merkitty erikseen.
-
-- [x] WezTerm: night ja Gruvbox-valinta terminaalille, tabeille ja statusalueille; konffin lataus tarkistettu.
-- [x] Starship: night ja alkuperäinen Gruvbox-paletti; promptin muodostus tarkistettu.
-- [x] Herdr: käyttäjä vaihtoi teeman asetuksista (`tokyo-night`).
-- [ ] fzf, bat, Yazi ja LazyGit.
-- [ ] Windows Terminal, PowerShell, GlazeWM ja Zebar.
+- [ ] Tarkista terminaalityökalujen ulkoasu [BACKLOG.md](../BACKLOG.md)-listan mukaan.
+- [ ] GlazeWM ja Zebar.
 - [ ] Käytössä olevat Linux-työpöydät, paneelit, käynnistimet ja ilmoitukset.
 - [ ] VS Code, Rider ja muut erikseen valittavat sovellukset.
 

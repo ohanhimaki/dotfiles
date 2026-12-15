@@ -108,7 +108,7 @@ jo asennettu ja sillä on asennusehdokas. Työpöytäasennusta ei ajettu tässä
 
 - [x] Simuloitu Linux/WSL-linkitys väliaikaisella HOMElla: kolme ohjetiedostoa, home/work-profiilit, varmuuskopiot, uusinta-ajot ja muiden asetusten säilyminen. Bootstrapin offline-testit ja Bash-syntaksitarkistus läpäisty.
 - [ ] Varmenna uudella Windows-koneella valittujen ryhmien WinGet-asennus. Tarkista `makesymlinks.ps1`: Git-identiteetti, GlazeWM:n ja Zebarin ohitus, kolmen AI-ohjetiedoston linkit, varmuuskopiot, oikeudet ja uusinta-ajo.
-- [ ] PSFzf 2.2.9:n handlerit eivät olleet profiilin avainkäsittelijöiden näkyvyysalueessa; profiilin Ctrl+T/R- ja Alt+C-kutsut korjattu moduulin sisäiseen näkyvyysalueeseen. Varmenna uudessa Windows PowerShell -istunnossa `Ctrl+T`, `Ctrl+R` ja `Alt+C` (myös ensimmäinen painallus), `Alt+?` sekä Tokyo Night -värit.
+- [ ] PSFzf 2.2.9:n handlerit eivät olleet profiilin avainkäsittelijöiden näkyvyysalueessa; profiilin Ctrl+T/R- ja Alt+C-kutsut korjattu moduulin sisäiseen näkyvyysalueeseen. Varmenna uudessa Windows PowerShell -istunnossa `Ctrl+T`, `Ctrl+R` ja `Alt+C` (myös ensimmäinen painallus), `Alt+?` sekä Gruvbox-värit.
 - [ ] Tarkista Codexissa, Copilot CLI:ssä ja Claude Codessa ohjeiden lataus uudessa keskustelussa sekä caveman-tyylin säilyminen resume- ja compaction-tilanteissa. Tarkista myös käyttäjän valitseman `normal mode` -tyylin säilyminen.
 
 ## MangoHudin mittaukset Mintissä (15.10.2026)
@@ -159,6 +159,10 @@ Nämä sovellukset eivät kuulu nykyiseen oletusasennukseen.
 - [ ] Varmenna uudella koneella parserien oikea lataus/käännös sekä Markdown-renderöinti. Simuloitu testi ei varmista verkkolatauksia.
 - [ ] Avaa uusi terminaali ja varmista ulimit -Sn >= 8192. Testaa C#/Razor-projektissa Roslynin tiedostoseuranta, täydennykset ja sisennys sekä Copilot/Sidekick ja kohdennetut healthcheckit.
 - [ ] Varmenna LikeC4 CLI:n Node-yhteensopivuus Mint/Fedora/WSL-asennuksissa. npm --engine-strict hylkää liian vanhan Noden; bootstrap käyttää jakelun Node-pakettia.
+
+## Terminaalien Gruvbox
+
+- [ ] Tarkista Windowsissa ja Linuxissa WezTermin läpinäkyvyyden vaihto ja Windows Terminalin profiilit. Kokeile myös muuta kuin mustaa taustaa: tarkista Neovim, OpenCode, Starship, fzf/PSFzf, bat, Yazi, LazyGit ja Herdr sekä valintojen ja ponnahdusikkunoiden kontrasti.
 
 ## Tokyo Night -kokeilu (1.11.2026)
 
