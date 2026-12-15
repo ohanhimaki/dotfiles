@@ -133,7 +133,6 @@ Create-SymlinkSafe "idea/.intellimacs" "{HOME}/.intellimacs"
 
 # Neovim
 Create-SymlinkSafe "nvim" "{LOCALAPPDATA}/nvim"
-Create-SymlinkSafe "nvim-v2" "{LOCALAPPDATA}/nvim-v2"
 
 # VS Code
 Create-SymlinkSafe "vscode/settings.json" "{APPDATA}/Code/User/settings.json"

@@ -2,14 +2,8 @@
 
 ## Tavoite ja rajaus
 
-Arjen työkalujen tavoite on Tokyo Night. Lähtövariantti on **night**, jota
-`nvim-v2` jo käyttää. Gruvbox säilytetään vaihtoehtona myöhempää paluuta varten.
-Kartoituksen jälkeen WezTerm ja Starship on vaihdettu night-palettiin; Herdrin
-teeman käyttäjä vaihtoi asetuksista. Editorien käynnistystapaa ei ole muutettu.
+Arjen työkalujen tavoite on Tokyo Night **night**.
 
-- `nvim/` pysyy Gruvboxissa ja säilyy palautumisvaihtoehtona.
-- `nvim-v2/` otetaan myöhemmin ensisijaiseksi kokeilujaksolle.
-- Muut työkalut siirretään valittavissa erissä. Molempien palettien tulee säilyä.
 - Yhteistä teemakytkintä ei tällä hetkellä ole.
 
 Kartoitus tehtiin 1.11.2026 repositorion tiedostoista. Taulukon nykytila tarkoittaa
@@ -21,8 +15,7 @@ tarkkoja valintanimiä ei ole vielä varmennettu.
 
 | Kohde | Teeman määritys ja nykytila | Gruvbox ↔ Tokyo Night nyt | Tarvittava muutos |
 | --- | --- | --- | --- |
-| Neovim default | [00-theme.lua](../nvim/plugin/00-theme.lua): `gruvbox.nvim`, `colorscheme gruvbox`. Myös [mini.lua](../nvim/plugin/mini.lua) sisältää statuslinen Gruvbox-värejä. | Ei saman konffin sisällä; v2 tarjoaa erillisen Tokyo Night -ympäristön. | Ei värimuutoksia. |
-| Neovim v2 | [ui.lua](../nvim-v2/lua/plugins/ui.lua): `tokyonight.nvim`, `style = "night"`. | Tokyo Night valmis; Gruvboxiin palataan default-konffin kautta. | Ensisijaisen käynnistystavan valinta, ks. alla. |
+| Neovim | [ui.lua](../nvim/lua/plugins/ui.lua): Tokyo Night. | Yksi teema. | Ei muutoksia. |
 | WezTerm | [config.lua](../wezterm/config.lua): `M.theme = "tokyonight_night"`. Mukana paikallinen night-skeema; tabit ja statusalueet seuraavat valintaa. | Kyllä: `M.theme = "gruvbox"` palauttaa alkuperäiset värit. | Konffin lataus tarkistettu molemmilla valinnoilla; visuaalinen tarkistus vielä tekemättä. |
 | Starship (Bash ja PowerShell) | [starship.toml](../starship/starship.toml): `palette = 'tokyonight_night'`. Molemmat paletit mukana. | Kyllä: `palette = 'gruvbox_dark'` palauttaa alkuperäisen pehmennetyn paletin. | Promptin muodostus tarkistettu molemmilla paleteilla; visuaalinen tarkistus vielä tekemättä. |
 | Herdr | [config.toml](../herdr/config.toml): `name = "tokyo-night"`, `auto_switch = false`. Käyttäjä vaihtoi teeman asetuksista. | Nimivalinta: aiempi arvo `gruvbox`. | Vaihto käyttäjän tekemä; Herdrin variantin tarkkaa vastaavuutta night-palettiin ei varmennettu. |
@@ -68,30 +61,10 @@ valitaan erikseen; repossa oleva konffi ei yksin osoita aktiivista työpöytää
 | Rider / JetBrains | Repossa IdeaVim/Intellimacs; IDE:n käyttöliittymän ja editorin aktiivista väriskeemaa ei tallennettu tähän kartoitukseen. | Tarkista IDE:stä teema, editoriskeema ja palautusvalinta. |
 | Muut sovellukset | Selainten, Obsidianin, Spotify-asiakkaan tai muiden ulkoisten sovellusten teemoja ei kartoitettu koneilta. | Lisää listaan käytön mukaan; nykyisestä teemasta ei oletusta. |
 
-## Nvim v2 ensisijaiseksi kokeiluun
-
-Nykyiset käynnistysreitit on huomioitava yhdessä:
-
-- Bash: `v` ja `vim` avaavat default-konffin, `v2` käyttää
-  `NVIM_APPNAME=nvim-v2 nvim`. `fv` kutsuu suoraan `nvim`:iä.
-- PowerShell: `v` avaa default-konffin, `v2` asettaa `NVIM_APPNAME`:n ja poistaa
-  sen ajon jälkeen. Se ei säilytä mahdollista aiempaa muuttujan arvoa.
-  Myös `oo` kutsuu suoraan `nvim`:iä.
-- Git-konffit määrittävät editoriksi `nvim`:in tai `vim`:in.
-- Yazin Unix-editori käyttää `${EDITOR:-vi}`:tä; Windows-editori kutsuu `nvim`:iä.
-- Bootstrap ja Windowsin linkitysskripti linkittävät molemmat konffit erikseen.
-
-Ehdotettu toteutus: yhteinen käynnistysratkaisu molemmille shelleille, v2
-arkikäyttöön ja nimetty komento vanhaan konffiin. `EDITOR`/`VISUAL`, Git ja Yazi
-sovitetaan samaan valintaan. Pelkkä `v`-alias ei kata kaikkia reittejä.
-`nvim/`-hakemistoa ei korvata v2:lla. PowerShellissä ympäristömuuttujan aiempi
-arvo palautetaan myös virhetilanteessa.
-
 ## Toteutuksen seuranta
 
 Valitse seuraavista eristä ensin tarvittavat. Valmiit muutokset on merkitty erikseen.
 
-- [ ] Nvim v2:n ensisijainen käynnistys ja default-konffin palautuskomento.
 - [x] WezTerm: night ja Gruvbox-valinta terminaalille, tabeille ja statusalueille; konffin lataus tarkistettu.
 - [x] Starship: night ja alkuperäinen Gruvbox-paletti; promptin muodostus tarkistettu.
 - [x] Herdr: käyttäjä vaihtoi teeman asetuksista (`tokyo-night`).

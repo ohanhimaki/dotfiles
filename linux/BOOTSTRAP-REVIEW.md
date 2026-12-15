@@ -77,7 +77,7 @@ näytetään vain Windowsissa. NVIDIA-ajureihin ei tehty muutoksia.
 ## Neovim ja lazy.nvim
 
 Tarkistushetkellä molemmat konfiguraatiot käyttivät `vim.pack`ia.
-Nykyinen `nvim-v2` käyttää lazy.nvim:iä ja `lazy-lock.json`:ia; alla oleva
+Nykyinen `nvim/` käyttää lazy.nvim:iä ja paikallista `lazy-lock.json`-tiedostoa; alla oleva
 lazy.nvim-kartoitus kuvaa vanhaa tarkistushetkeä.
 Lazy.nvim-bootstrapia tai sen runtimepath-lisäystä ei löytynyt.
 Tarkistetuista nykyisistä datahakemistoista ei löytynyt `lazy.nvim`-pakettia,
@@ -86,10 +86,8 @@ vanhaa `lazy`-hakemistoa tai automaattisesti ladattavaa `pack/*/start`-hakemisto
 Vanha `~/.config/nvim.backup` on aktiivisen linkin ulkopuolella.
 Mitään data-, state-, cache- tai varmuuskopiohakemistoja ei poistettu.
 
-Käytä `NVIM_APPNAME=nvim-v2 nvim` kokeilukonfiguraatioon: se erottaa myös
-data-, state- ja cache-polut. Bootstrapin `--update` päivittää editorin binäärin,
-ei lisäosia. Pääkonfiguraation `:PackUpdateFromOnline` päivittää lisäosat;
-lukitustiedoston muutokset tarkistetaan Gitissä. Täyttä konfiguraation
+Bootstrapin `--update` päivittää editorin binäärin, ei lisäosia.
+Lisäosat päivitetään komennolla `:Lazy update`. Täyttä konfiguraation
 käynnistystä tai lisäosien latausta ei tehty tässä tarkistuksessa.
 
 ## Testit

@@ -19,7 +19,6 @@ else
     link_config "$DOTFILES_DIR/git/.gitconfig_personal_linux" "$HOME/.gitconfig"
 fi
 link_config "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
-link_config "$DOTFILES_DIR/nvim-v2" "$HOME/.config/nvim-v2"
 link_config "$DOTFILES_DIR/yazi/config" "$HOME/.config/yazi"
 link_config "$DOTFILES_DIR/lazygit/config.yml" "$HOME/.config/lazygit/config.yml"
 link_config "$DOTFILES_DIR/starship/starship.toml" "$HOME/.config/starship.toml"

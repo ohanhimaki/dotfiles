@@ -76,8 +76,7 @@ Tarkempi arvio: [linux/BOOTSTRAP-REVIEW.md](linux/BOOTSTRAP-REVIEW.md).
   versiot ja PATH uudessa Bash-istunnossa; vanhat järjestelmäkopiot säilyvät.
 - [ ] Tarkista Mintillä `--update` kahdesti: Neovim käynnistyy, `/opt`-varmuuskopiot
   säilyvät ja .NET 10, Rust ja Tree-sitter toimivat.
-- [ ] Käynnistä pääkonfiguraatio ja `NVIM_APPNAME=nvim-v2 nvim`; tarkista
-  `:checkhealth`, Tree-sitter, Mason/LSP ja `vim.pack`in lukitustiedostot.
+- [ ] Käynnistä `nvim`; tarkista `:checkhealth`, Tree-sitter, Mason/LSP ja `:Lazy`.
 - [ ] Tarkista Fedora-koneella paketit sekä WezTermin nightly-Copr ja päivitys.
 - [ ] Tarkista WSL:ssä Linux-työkalujen etusija Windowsin PATHiin nähden,
   SDK:t ja Codex; WezTerm toimii Windowsin puolella.
@@ -178,5 +177,5 @@ Nämä sovellukset eivät kuulu nykyiseen oletusasennukseen.
 ## Dokumentaation tarkistuksessa löydetyt rajat (3.11.2026)
 
 - [ ] Korjaa KDE-kutsuketjun puuttuva `configure-shortcuts.sh` ja vanhat Kitty-/`kwriteconfig5`-oletukset ennen käyttöönottoa. Rajaa `restore_kde.sh` asetustiedostoihin: nykyinen silmukka kopioi myös README:n. Tarkista tämän jälkeen oikealla käytettävällä Plasma-versiolla. Skriptejä ei ajettu dokumentaatiotyössä.
-- [ ] Varmenna nvim-v2:n parserien ja Mason-työkalujen ensiasennus Windowsissa ja WSL/Linuxissa sekä Roslynin C#/Razor-täydennys, diagnostiikka ja formatointi oikealla solutionilla. Aiempi headless-testi ohitti asennukset.
-- [ ] Varmenna nvim-v2:n DLL-debuggaus ja Roslynin test-CodeLensin ajo/debuggaus oikealla .NET-projektilla. Arvioi Neotestin tarve vasta tämän jälkeen.
+- [ ] Varmenna Neovimin parserien ja Mason-työkalujen ensiasennus Windowsissa ja WSL/Linuxissa sekä Roslynin C#/Razor-täydennys, diagnostiikka ja formatointi oikealla solutionilla. Aiempi headless-testi ohitti asennukset.
+- [ ] Varmenna Neovimin DLL-debuggaus ja Roslynin test-CodeLensin ajo/debuggaus oikealla .NET-projektilla. Arvioi Neotestin tarve vasta tämän jälkeen.

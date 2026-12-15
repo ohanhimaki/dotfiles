@@ -65,8 +65,7 @@ Työpöytäskripti voi asentaa myös puuttuvia oletussovelluksia ja fontteja.
 Älä lisää `--desktop`-valintaa rutiinipäivitykseen: se palauttaa tallennetut
 työpöytäasetukset. Lisätiedot: [asennusohje](README.md).
 
-Neovimin pääkonfiguraation lisäosat päivitetään komennolla
-`:PackUpdateFromOnline`; nvim-v2 käyttää `:Lazy`-näkymää.
+Neovimin lisäosat päivitetään komennolla `:Lazy update`.
 
 ## Mint-koneen poikkeus: MangoHud
 

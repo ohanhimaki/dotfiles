@@ -91,7 +91,6 @@ if (Get-Command eza -ErrorAction SilentlyContinue) {
 
 # nvim
 ${function:v} = { nvim @args }
-${function:v2} = { $env:NVIM_APPNAME = "nvim-v2"; nvim @args; $env:NVIM_APPNAME = $null }
 
 ${function:h} = { herdr @args }
 

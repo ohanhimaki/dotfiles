@@ -51,9 +51,8 @@ its line, and `fp [root]` selects a project under `~/projects` or the given root
 
 LikeC4 CLI installs with npm into `~/.local` in both profiles; `--update`
 refreshes it. An `EBADENGINE` error means Node must be updated first.
-Neovim configuration, parsers and plugin updates: [main config](../nvim/README.md)
-and [v2 experiment](../nvim-v2/README.md). The main config uses `vim.pack`;
-v2 uses lazy.nvim. Bash raises the soft open-file limit to 8192 when allowed;
+See the [Neovim guide](../nvim/README.md) for parsers and plugin updates with lazy.nvim.
+Bash raises the soft open-file limit to 8192 when allowed;
 open a new terminal to inherit it for Roslyn file watching.
 
 Bash, Git, Neovim, Yazi, lazygit, Starship and shared AI instructions are linked.

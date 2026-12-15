@@ -12,7 +12,7 @@ Laajemmat esimerkit ja oppaat: [ohanhimaki/ohanhimaki](https://github.com/ohanhi
 | Bash / PowerShell | Shellit, aliakset ja hakemistonavigointi: [Bash](../bash/), [PowerShell](../powershell/) |
 | WezTerm | Terminaali, paneelit ja workspacet: [cheatsheet](../wezterm/README.md) |
 | Starship | Molempien shellien prompt: [asetukset](../starship/starship.toml) |
-| Neovim | Pääeditori: [ohje](../nvim/README.md); [v2-kokeilu](../nvim-v2/README.md) |
+| Neovim | Pääeditori: [käynnistys ja ylläpito](../nvim/README.md) |
 | LazyGit | Gitin terminaalikäyttöliittymä: [asetukset](../lazygit/config.yml) |
 | Yazi | Tiedostonhallinta: [ohje ja teemat](../yazi/README.md) |
 | ripgrep / fd | Sisältö- ja tiedostohaku: `rg`, `fd` (Mintissä myös `fdfind`) |
@@ -52,7 +52,6 @@ Lähde: [.bash_aliases](../bash/.bash_aliases). PowerShellillä on
 | `lg`, `fgl` | LazyGit / Git-lokin fzf-selain |
 | `y` | Avaa Yazi ja siirry poistuttaessa sen viimeiseen hakemistoon |
 | `v`, `vim` | Avaa pää-Neovim |
-| `v2` | Avaa erillinen nvim-v2-konfiguraatio |
 
 Mintissä bootstrap tekee tarvittaessa käyttäjäkohtaiset `fd` → `fdfind`- ja
 `bat` → `batcat`-linkit. Pelkkien asetusten kanssa Bash tukee myös näitä

@@ -86,8 +86,7 @@ erikseen. PowerShellin valinnaiset moduulit saat komennolla
 ## Omat muutokset
 
 Muokkaa asetuksia niiden omissa hakemistoissa. Linkitetyn asetuksen muutos
-sovelluksessa näkyy myös tässä repossa. `nvim/` on pääkonfiguraatio;
-[nvim-v2/](nvim-v2/README.md) on erillinen kokeilu.
+sovelluksessa näkyy myös tässä repossa. Katso [Neovimin käyttöohje](nvim/README.md).
 
 Yhteiset AI-ohjeet ja henkilökohtaiset skillit on kuvattu
 [ai-hommat/README.md](ai-hommat/README.md)-tiedostossa.

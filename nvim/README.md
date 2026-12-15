@@ -1,6 +1,5 @@
-# Neovim v2
+# Neovim
 
-Pääkonfiguraation rinnalla kehitettävä pienempi oma konfiguraatio.
 Käyttää Neovim 0.12:ta, lazy.nvim:iä, Tokyo Nightia, Snacksia, Seekeria, Mini-moduuleja,
 Treesitteriä, Blink-täydennystä, Conformia ja Mason/LSP:tä.
 .NET-pino on roslyn.nvim, nvim-dap, netcoredbg ja nvim-dap-view.
@@ -8,19 +7,11 @@ EasyDotnet ja Sidekick eivät kuulu tähän konfiguraatioon; AI-CLI toimii erill
 
 ## Käynnistys ja ylläpito
 
-Bootstrap ja Windowsin linkitysskripti linkittävät molemmat konfiguraatiot.
-Pääkonfiguraatio säilyy oletuksena.
+Käynnistä komennolla `nvim` tai `v` Bashissa ja PowerShellissä.
+Bootstrap linkittää `nvim/`-hakemiston polkuun `~/.config/nvim` ja Windowsin
+linkitysskripti polkuun `%LOCALAPPDATA%\nvim`.
 
-```bash
-NVIM_APPNAME=nvim-v2 nvim
-# Bash-alias:
-v2
-```
-
-PowerShellissä vastaava funktio on `v2`. `NVIM_APPNAME` erottaa myös data-,
-state- ja cache-hakemistot pääkonfiguraatiosta.
-
-- `:Lazy`: pluginien hallinta ja päivitykset; tarkista `lazy-lock.json` Gitissä.
+- `:Lazy`: pluginien hallinta. `:Lazy update` päivittää pluginit ja paikallisen `lazy-lock.json`-tiedoston.
 - `:Mason`: ulkoisten työkalujen hallinta.
 - `:checkhealth`: ympäristön tarkistus.
 - `:Roslyn target`: solutionin valinta.
