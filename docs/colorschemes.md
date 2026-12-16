@@ -5,7 +5,7 @@
 Terminaali määrittää Gruvboxin taustan (oletus `#000000`) ja ikkunan
 peittävyyden. Sovellukset perivät taustan. Valinnat, ponnahdusikkunat ja
 korostetut rivit käyttävät omia taustavärejään.
-Työpöydän Tokyo Night -asetukset ovat erillisiä.
+Mangon Gruvbox Black -valinta on erillinen terminaalin asetuksista.
 
 - Yhteistä teemakytkintä ei tällä hetkellä ole.
 
@@ -47,8 +47,8 @@ valitaan erikseen; repossa oleva konffi ei yksin osoita aktiivista työpöytää
 | --- | --- | --- | --- |
 | AwesomeWM | [rc.lua](../linux/awesome/rc.lua) lataa [gruvbox.lua](../linux/awesome/themes/gruvbox.lua). Myös [audio.lua](../linux/awesome/widgets/audio.lua) sisältää oman Gruvbox-värin. OneDark-vaihtoehto löytyy. | Teematiedoston valinta on, Tokyo Night puuttuu; widgetin oma väri jää erilliseksi. | Lisää night-teema ja johda widgettien värit valitusta teemasta. |
 | Rofi | [config.rasi](../linux/rofi/config.rasi): `@theme "onedark"`. Myös [gruvbox-dark.rasi](../linux/rofi/gruvbox-dark.rasi) löytyy. | Teemavalitsin on, Tokyo Night puuttuu. | Lisää night-rasi; säilytä Gruvbox. |
-| MangoWM / Waybar | [config.conf](../linux/mango/config.conf) ja [waybar.css](../linux/mango/waybar.css): Tokyo Night (night), myös tausta ja lukitus. | Kyllä: `python3 linux/mango/theme.py gruvbox` tai `tokyo-night`. Alkuperäinen Gruvbox säilytetty. | [Vaihto-ohje](../linux/mango/README.md). Molempien palettien konffit tarkistettu; käyttäjä vahvisti Fedora/Mango-ulkoasun 1.11.2026; erilliset paluutarkistukset ovat backlogissa. |
-| MangoWM / mako | [config.conf](../linux/mango/config.conf) käynnistää makon; omaa teemakonffia ei löytynyt reposta. Sovellushaku käyttää nykyään Rofia. | Ei repoon määriteltyä vaihtoa. | Tarkista nykyiset konekohtaiset asetukset ja lisää paletit, jos nämä kuuluvat kokeiluun. |
+| MangoWM / Waybar | Gruvbox Black, myös tausta ja lukitus. | `python3 linux/mango/theme.py gruvbox-black`, `gruvbox` tai `tokyo-night`. | [Vaihto-ohje](../linux/mango/README.md). |
+| MangoWM / mako ja Rofi | Gruvbox Black vaihtaa makon ilmoitusten ja Mangon Rofi-hakujen värit. | Muilla paleteilla sovellusten omat asetukset. | [Makon värit](../linux/mango/themes/gruvbox-black.mako). |
 | Kitty (valinnainen) | [kitty.conf](../linux/kitty/kitty.conf): Gruvbox mustalla taustalla. | Ei. | Kitty ei kuulu oletusasennukseen. |
 | GNOME Terminal | [dconf-tiedosto](../linux/gnome-terminal-settings.dconf) määrittää fontin, ei väripalettia. | Ei repoon määriteltyä vaihtoa. | Tarkista tarve ja aktiivinen profiili ennen paletteja. |
 | GNOME / GTK | [gnome-settings.dconf](../linux/gnome/gnome-settings.dconf): `Mint-Y-Dark`, Mint-kuvakkeet ja LinuxMint-shell-teema. | Ei. | Erillinen työpöytäpäätös; teemapakettien saatavuus tarkistettava. |

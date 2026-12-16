@@ -1,0 +1,8 @@
+@import "gruvbox-dark.rasi"
+
+* {
+    gruvbox-dark-bg0-hard: #000000;
+    gruvbox-dark-bg0: #000000;
+    border-color: #fabd2f;
+    scrollbar-handle: #fe8019;
+}

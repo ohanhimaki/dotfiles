@@ -46,22 +46,23 @@ korvaamiseksi terminaalista.
 Lukitus käynnistyy myös 10 minuutin joutoajan jälkeen ja ennen lepotilaa.
 Caps Lock toimii Esc-näppäimenä sekä suomi- että US-asettelussa.
 Waybar käyttää omaa asetustiedostoa; muiden työpöytien paneeliasetukset säilyvät.
-Ikkunareunat, paneeli, tausta ja lukituksen taustaväri käyttävät Tokyo Nightin
-night-palettia. Aktiivisen ikkunan ja työtilan korostukset ovat siniset.
-Gruvbox dark säilyy alkuperäisenä vaihtoehtona. Vaihto repositorion juuresta:
+Gruvbox Black käyttää mustaa taustaa ja keltaisia korostuksia. Jos asetukset
+on linkitetty ennen tämän teeman lisäämistä, aja ensin oman profiilin
+`setup-fedora.sh --symlinks-only` myös makon asetusta varten. Vaihto repon juuresta:
 
 ```bash
+python3 linux/mango/theme.py gruvbox-black
 python3 linux/mango/theme.py gruvbox
 python3 linux/mango/theme.py tokyo-night
 ```
 
-Komento päivittää vain Mangon merkityn värilohkon, tausta- ja lukitusvärit sekä
-Waybarin tyylitiedoston. Muut Mango-asetukset säilyvät. Paletit ovat `themes/`-
+Komento päivittää Mangon värilohkon, tausta- ja lukitusvärit, Rofin ja makon
+käynnistyskomennot sekä Waybarin tyylitiedoston. Paletit ovat `themes/`-
 hakemistossa; tee pysyvät värimuutokset sinne. Muutokset näkyvät myös nykyisissä
 symlinkitetyissä asetuksissa. Super+R lataa reunukset ja manuaalisen lukituksen;
 paneeli, tausta ja joutoajan lukitus päivittyvät seuraavassa Mango-istunnossa.
-Rofi käyttää repon `linux/rofi/config.rasi`-asetuksia ja OneDark-teemaa.
-Mangon teemakomento ei muuta Rofin eikä makon värejä.
+Gruvbox Black vaihtaa myös Super+D- ja Super+Z-hakujen sekä makon värit.
+Muilla teemoilla käytetään Rofin ja makon omia oletusasetuksia.
 
 Portaaliasetus koskee vain Mangoa. Näyttöjen resoluutio ja skaalaus käyttävät
 automaattisia oletuksia; säädä tarvittaessa ensimmäisen kirjautumisen jälkeen.
