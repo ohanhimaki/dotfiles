@@ -1,5 +1,7 @@
 # Dotfiles-repositorion ylläpito
 
+- Käytä tekstissä LF-rivinvaihtoja, ellei tiedostomuoto edellytä muuta. Tarkista muokatut tiedostot komennolla `git ls-files --eol -- <polut>`: `w/lf` on tavoite ja `w/mixed` tarkoittaa sekoittuneita rivinvaihtoja. Tarkista uudet tiedostot myös ennen committia, kun ne on lisätty indeksiin.
+
 - Juuren `bootstrap.sh` asentaa yhteiset CLI-työkalut Fedoraan, Mint/Ubuntuun ja WSL:ään.
 - `linux/go-fedora.sh` ja `linux/go-mint.sh` täydentävät yhteisen bootstrapin työpöytäsovelluksilla. WSL:ssä työpöytäsovellukset asennetaan Windowsiin.
 - Vaadi täsmälleen yksi profiili: `-work` tai `-home`, myös `--symlinks-only`-ajossa.
