@@ -2,6 +2,22 @@
 
 Omat Windowsin, Fedoran, Mint/Ubuntun ja WSL:n asetukset sekä asennusskriptit.
 
+## Päiväkatsaus
+
+Aja `dots` PowerShellissä tai Bashissa. Vaatii Gitin ja Python 3.10+:n
+(`python` Windowsissa, `python3` Linuxissa). Windowsissa komento käynnistää
+tarvittaessa WSL:n Ubuntu-jakelun. Molemmissa klooneissa pitää olla `scripts/dots.py`.
+
+- `dots` päivittää dotfiles-kloonit ja näyttää nykyisen ympäristön viisi
+  uusinta paikallista Git-tapahtumaa (yksi per repo) sekä keskeneräiset muutokset.
+  Haku kattaa `~/dotfiles` ja `~/projects`-hakemiston kaksi ensimmäistä tasoa.
+- `dots status` näyttää katsauksen ilman verkkohakua tai päivitystä.
+- `dots sync` päivittää vain dotfiles-kloonit.
+
+Automaattipäivitys vaatii puhtaan `main`- tai `master`-haaran, joka on
+jäljessä vastaavaa `origin`-haaraa. Komento käyttää vain fast-forwardia.
+Muut projektit tarkistetaan paikallisesti.
+
 ## Dokumentaatio
 
 | Tarve | Ohje |

@@ -10,6 +10,16 @@ ${function:......} = { Set-Location ..\..\..\..\.. }
 
 ${function:lg} = { lazygit }
 
+function dots {
+    $previousEncoding = [Console]::OutputEncoding
+    try {
+        [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+        python "$HOME/dotfiles/scripts/dots.py" @args
+    } finally {
+        [Console]::OutputEncoding = $previousEncoding
+    }
+}
+
 # Open a file from the current directory tree.
 function fv {
     $file = fd --type f --hidden --exclude .git | fzf --preview $filePreview --bind=ctrl-/:toggle-preview
