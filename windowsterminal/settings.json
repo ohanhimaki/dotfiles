@@ -1,10 +1,10 @@
 {
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
-    "actions": 
+    "actions":
     [
         {
-            "command": 
+            "command":
             {
                 "action": "copy",
                 "singleLine": false
@@ -12,18 +12,14 @@
             "id": "User.copy.644BA8F2"
         },
         {
-            "command": 
+            "command":
             {
                 "action": "globalSummon"
             },
             "id": "User.globalSummon.51A3D78C"
         },
         {
-            "command": "find",
-            "id": "User.find"
-        },
-        {
-            "command": 
+            "command":
             {
                 "action": "splitPane",
                 "split": "auto",
@@ -32,11 +28,15 @@
             "id": "User.splitPane.A6751878"
         },
         {
+            "command": "find",
+            "id": "User.find"
+        },
+        {
             "command": "paste",
             "id": "User.paste"
         },
         {
-            "command": 
+            "command":
             {
                 "action": "sendInput",
                 "input": "\u001b\r"
@@ -47,15 +47,15 @@
     "copyFormatting": "none",
     "copyOnSelect": false,
     "defaultProfile": "{83d69d64-2770-478c-ac05-1921e6b5da9d}",
-    "keybindings": 
+    "keybindings":
     [
-        {
-            "id": "User.splitPane.A6751878",
-            "keys": "alt+shift+d"
-        },
         {
             "id": "User.sendInput.8F63D3A9",
             "keys": "shift+enter"
+        },
+        {
+            "id": "User.splitPane.A6751878",
+            "keys": "alt+shift+d"
         },
         {
             "id": null,
@@ -66,38 +66,38 @@
             "keys": "ctrl+c"
         },
         {
-            "id": "User.paste",
-            "keys": "ctrl+v"
-        },
-        {
             "id": "User.find",
             "keys": "ctrl+shift+f"
+        },
+        {
+            "id": "User.paste",
+            "keys": "ctrl+v"
         }
     ],
-    "newTabMenu": 
+    "newTabMenu":
     [
         {
             "type": "remainingProfiles"
         }
     ],
-    "profiles": 
+    "profiles":
     {
-        "defaults": 
+        "defaults":
         {
             "colorScheme": "Gruvbox",
-            "font": 
+            "font":
             {
                 "face": "JetBrainsMono Nerd Font",
                 "size": 12
             }
         },
-        "list": 
+        "list":
         [
             {
                 "backgroundImage": "%USERPROFILE%/dotfiles/wallpapers/among-us.png",
                 "backgroundImageOpacity": 0.0,
                 "colorScheme": "Gruvbox",
-                "font": 
+                "font":
                 {
                     "face": "CaskaydiaCove NF"
                 },
@@ -108,7 +108,7 @@
             {
                 "backgroundImage": "%USERPROFILE%/dotfiles/wallpapers/among-us.png",
                 "backgroundImageOpacity": 0.0,
-                "font": 
+                "font":
                 {
                     "face": "Fira Code"
                 },
@@ -119,7 +119,7 @@
             {
                 "backgroundImage": "%USERPROFILE%/dotfiles/wallpapers/among-us.png",
                 "backgroundImageOpacity": 0.0,
-                "font": 
+                "font":
                 {
                     "face": "Fira Code"
                 },
@@ -129,7 +129,7 @@
                 "source": "Windows.Terminal.Azure"
             },
             {
-                "font": 
+                "font":
                 {
                     "face": "CaskaydiaCove NF"
                 },
@@ -147,7 +147,7 @@
                 "colorScheme": "Gruvbox",
                 "commandline": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
                 "cursorShape": "bar",
-                "font": 
+                "font":
                 {
                     "face": "JetBrainsMono Nerd Font",
                     "size": 10
@@ -183,7 +183,7 @@
                 "colorScheme": "Gruvbox",
                 "commandline": "wsl.exe -d Ubuntu",
                 "cursorShape": "bar",
-                "font": 
+                "font":
                 {
                     "face": "JetBrainsMono Nerd Font",
                     "size": 10
@@ -197,10 +197,16 @@
                 "snapOnInput": true,
                 "startingDirectory": "~",
                 "useAcrylic": false
+            },
+            {
+                "guid": "{5fb123f1-af88-5b5c-8953-d14a8def1978}",
+                "hidden": false,
+                "name": "PowerShell 7",
+                "source": "Windows.Terminal.PowershellCore"
             }
         ]
     },
-    "schemes": 
+    "schemes":
     [
         {
             "background": "#000000",
