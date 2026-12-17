@@ -30,6 +30,31 @@ def changes(repo):
     return git(repo, "status", "--porcelain", "--untracked-files=normal").splitlines()
 
 
+def fast_forward(repo, target):
+    head = git(repo, "rev-parse", "HEAD")
+
+    def paths(*args):
+        names = subprocess.check_output([
+            "git", "-C", str(repo), "diff", "--no-renames", "--name-only", "-z", *args, "--"
+        ], timeout=5)
+        return set(names.split(b"\0")) - {b""}
+
+    # Git accepts identical incoming changes in the index, but not unstaged ones.
+    overlap = paths(head, target) & paths()
+    if overlap:
+        if overlap & (paths(target) | paths("--cached")):
+            return False
+        files = [os.fsdecode(name) for name in overlap]
+        git(repo, "--literal-pathspecs", "restore", "--staged", f"--source={target}", "--", *files)
+    try:
+        git(repo, "merge", "--ff-only", "--no-autostash", "--no-overwrite-ignore", target)
+    except subprocess.SubprocessError:
+        if overlap and git(repo, "rev-parse", "HEAD") == head:
+            git(repo, "--literal-pathspecs", "restore", "--staged", f"--source={head}", "--", *files)
+        return False
+    return True
+
+
 def sync(repo, offline):
     if not (repo / ".git").exists():
         return "Klooni puuttuu"
@@ -44,7 +69,8 @@ def sync(repo, offline):
             git(repo, "fetch", "--quiet", "--no-tags", "origin", f"refs/heads/{branch}")
         except subprocess.SubprocessError:
             return "Haku epäonnistui – tarkista yhteys ja Git-tunnistautuminen"
-    ahead, behind = map(int, git(repo, "rev-list", "--left-right", "--count", "HEAD...@{u}").split())
+    target = git(repo, "rev-parse", "@{u}")
+    ahead, behind = map(int, git(repo, "rev-list", "--left-right", "--count", f"HEAD...{target}").split())
     dirty = len(changes(repo))
     notes = []
     if dirty:
@@ -53,7 +79,7 @@ def sync(repo, offline):
         notes.append(f"edellä {ahead}")
     if behind:
         notes.append(f"jäljessä {behind}")
-    if offline or dirty or ahead or not behind:
+    if offline or ahead or not behind:
         return ", ".join(notes) or "Ajan tasalla"
     gitdir = Path(git(repo, "rev-parse", "--absolute-git-dir"))
     if any((gitdir / name).exists() for name in (
@@ -61,8 +87,11 @@ def sync(repo, offline):
         "sequencer", "BISECT_LOG",
     )):
         return "Git-operaatio kesken"
-    git(repo, "merge", "--ff-only", "--no-autostash", "--no-overwrite-ignore", "@{u}")
-    return f"Päivitetty: {behind} commitia"
+    if not fast_forward(repo, target):
+        return "Päivitys estyi – tarkista git status · " + ", ".join(notes)
+    remaining = len(changes(repo))
+    result = f"Päivitetty: {behind} " + ("commit" if behind == 1 else "commitia")
+    return result + (f" · {remaining} paikallista muutosta" if remaining else "")
 
 
 def local(offline):
@@ -75,6 +104,12 @@ def local(offline):
 def peer(offline):
     mode = "--local-status" if offline else "--local-sync"
     if WINDOWS:
+        try:
+            running = run(["wsl.exe", "--list", "--running", "--quiet"])
+        except (OSError, subprocess.SubprocessError):
+            return "Ohitettu – WSL:n tilaa ei saatu"
+        if "Ubuntu" not in running.replace("\0", "").lstrip("\ufeff").splitlines():
+            return "Ohitettu – Ubuntu ei ole käynnissä"
         command = ["wsl.exe", "-d", "Ubuntu", "--cd", "~", "--exec",
                    "python3", "dotfiles/scripts/dots.py", mode]
     else:
