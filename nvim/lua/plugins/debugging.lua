@@ -57,11 +57,13 @@ return {
     config = function()
       local dap = require("dap")
 
-      dap.adapters.coreclr = {
-        type = "executable",
-        command = netcoredbg_command(),
-        args = { "--interpreter=vscode" },
-      }
+      dap.adapters.coreclr = function(callback)
+        callback({
+          type = "executable",
+          command = netcoredbg_command(),
+          args = { "--interpreter=vscode" },
+        })
+      end
 
       dap.configurations.cs = {
         {

@@ -2,6 +2,18 @@
 
 For routine updates, see [Linux maintenance](MAINTENANCE.md).
 
+For a shorter WSL PATH, merge the following into `/etc/wsl.conf` and restart
+the distribution after saving your work:
+
+```ini
+[interop]
+appendWindowsPath=false
+```
+
+This disables Windows PATH import for the entire distribution. Interactive
+Bash adds selected Windows directories from `bash/.bashrc` after Linux tools.
+Other shells and non-interactive tasks may need absolute Windows tool paths.
+
 The root `bootstrap.sh` installs shared CLI tools and links development configs on
 Fedora, Mint/Ubuntu and WSL. The scripts in this directory add desktop applications.
 Run commands from the repository root; exactly one of `-work` or `-home` is required.

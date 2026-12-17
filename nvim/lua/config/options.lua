@@ -64,6 +64,19 @@ opt.ttimeout = true
 opt.ttimeoutlen = 50
 
 -- Clipboard
+if vim.fn.has("wsl") == 1 then
+  -- Avoid scanning the Windows PATH for each clipboard provider on startup.
+  local yank = "/mnt/c/Program Files/Neovim/bin/win32yank.exe"
+  if vim.fn.executable(yank) == 1 then
+    local copy = { yank, "-i", "--crlf" }
+    local paste = { yank, "-o", "--lf" }
+    vim.g.clipboard = {
+      name = "win32yank",
+      copy = { ["+"] = copy, ["*"] = copy },
+      paste = { ["+"] = paste, ["*"] = paste },
+    }
+  end
+end
 opt.clipboard = "unnamedplus"
 
 -- Use PowerShell 7 for :terminal on Windows.

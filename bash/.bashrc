@@ -193,4 +193,23 @@ case ":$PATH:" in
 esac
 
 # opencode
-export PATH=/home/olli/.opencode/bin:$PATH
+if [[ -d $HOME/.opencode/bin && ":$PATH:" != *":$HOME/.opencode/bin:"* ]]; then
+    export PATH="$HOME/.opencode/bin:$PATH"
+fi
+
+# With appendWindowsPath=false, keep selected Windows tools after Linux tools.
+if [[ -n ${WSL_DISTRO_NAME:-} ]]; then
+    for tool_dir in \
+        "/mnt/c/Windows/System32" \
+        "/mnt/c/Windows" \
+        "/mnt/c/Windows/System32/WindowsPowerShell/v1.0" \
+        "/mnt/c/Program Files/PowerShell/7" \
+        "/mnt/c/Program Files/Microsoft VS Code/bin" \
+        "/mnt/c/Program Files/Neovim/bin" \
+        "/mnt/c/Program Files/WezTerm" \
+        "/mnt/c/Program Files/Docker/Docker/resources/bin"; do
+        [[ -d $tool_dir && ":${PATH,,}:" != *":${tool_dir,,}:"* ]] && PATH+=":$tool_dir"
+    done
+    export PATH
+    unset tool_dir
+fi
