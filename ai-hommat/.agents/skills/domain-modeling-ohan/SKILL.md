@@ -9,6 +9,10 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## Resolve the target and its artifacts
 
+For an authorized active change load `change-management-ohan` via the host.
+Link durable glossary or ADR entries from the decision trail, flag affected scope
+for confirmation and return to the requesting phase without copying the entries.
+
 Identify the repository and bounded context the work concerns before changing domain documentation. The repository where the agent was launched may only be a company home or coordination repository; its conventions do not override the target application's own conventions.
 
 Resolve the domain artifact and ADR convention in this order:

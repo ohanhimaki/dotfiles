@@ -1,7 +1,6 @@
 ---
 name: retro-ohan
-description: "Conduct a retrospective on one or more coding sessions."
-disable-model-invocation: true
+description: "Analyze process friction from a session, selected sessions or a whole change during an authorized retrospective or finalization."
 ---
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
@@ -10,9 +9,13 @@ Propose improvements only. Do not edit steering files, skills, hooks, checks, or
 
 ## Steps
 
-1. Use the `writing-for-agents-ohan` skill for the style guide to steering files.
+1. Load `writing-for-agents-ohan` via the host for the style guide to steering files.
 
-2. Read the primary sources for the session or sessions the user specifies. If the user doesn't specify a session scope, default to the current session.
+2. For a change use its record, findings, verification and attributable sessions
+   across repositories. Match by ID, paths and work, not recency alone. If history
+   is unavailable, state the gap and limit conclusions to observed evidence.
+   Do not block closure on optional history. Otherwise default to the current
+   session or use the explicitly requested session selection.
 
    When the user requests multiple sessions, select the requested number of most recent session histories associated with the current project by recorded working directory, workspace, or repository metadata. Treat ambiguous associations as unavailable rather than silently including them.
 
@@ -28,7 +31,9 @@ Propose improvements only. Do not edit steering files, skills, hooks, checks, or
 - **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
 - **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
 
-4. Present these candidates to the user, in order of severity. Respect a requested maximum number of findings. Tie every candidate to specific evidence from the reviewed session histories; do not add generic advice merely to fill a category.
+4. Rank proposals by impact, cite observed evidence and respect the requested
+   limit. Zero findings is valid. For a systemic context issue suggest an explicit
+   `context-doctor-ohan` assessment. Return control to the caller.
 
 ## Reference
 

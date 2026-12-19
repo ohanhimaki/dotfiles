@@ -1,5 +1,13 @@
 # Myöhemmin tarkistettavat asiat
 
+## Agenttityön evaluointi (19.12.2026)
+
+- [ ] Aja [käyttäytymiskokeet](ai-hommat/evals/README.md) eri kehittäjillä ja
+  tuoreissa OpenCode-, Claude Code- ja Codex-sessioissa. Kirjaa versiot ja
+  erot aktivoinnissa, projektikopioissa, kustannuksissa ja tuloksissa.
+- [ ] Perehdy toistettaviin LLM-evaleihin. Vertaa ensin saman tehtävän useita
+  ajoja, vasta sitten automaation hyötyä ja kustannuksia.
+
 ## ncdu yhteisessä bootstrapissa (3.11.2026)
 
 - [ ] Varmenna seuraavan oikean Mint/Fedora/WSL-asennusajon jälkeen `ncdu --version` ja hakemiston kartoitus komennolla `ncdu -r /polku`. Paketti lisätty molempiin profiileihin; simuloitu bootstrap-testi ei varmista oikeaa pakettiasennusta.

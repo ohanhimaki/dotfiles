@@ -1,7 +1,6 @@
 ---
 name: implement-ohan
 description: Implement and validate an agreed task, specification, clear change request, or partially completed change. Use when requested behavior should be turned into working code and supporting documentation without changing product scope or claiming unverified completion.
-disable-model-invocation: true
 ---
 
 # Implement
@@ -24,6 +23,13 @@ within the accepted scope, granted authority, and project conventions.
 - Base every completion and validation claim on evidence.
 
 ## 1. Understand
+
+For multi-stage work load `change-management-ohan` via the host's skill mechanism. Resolve the
+active ticket and verify prerequisites. For manual feedback compare the reproduction
+with accepted behavior: fix a defect with regression evidence, ask about ambiguity,
+route a changed requirement to `to-spec-ohan`, or separate an unrelated idea.
+Do not silently expand scope. For review findings verify each claim independently,
+record fixes or reasoned rejections by ID and request recheck.
 
 Identify the requested behavior, accepted scope, constraints, success criteria, granted
 authority, and available source artifacts. Reconcile a task, specification, direct
@@ -99,8 +105,11 @@ change justifies it.
 
 Treat manual test feedback as validation evidence. Reproduce it when practical, classify
 it as an implementation defect, specification problem, or new request, and act within
-the same authority rules. A clear user correction can itself authorize the revised
-behavior without a separate specification cycle.
+the same authority rules. A clear user correction can authorize a standalone
+small fix directly. When it changes an active acceptance criterion, first record
+the decision and revise the spec via `to-spec-ohan`. Reconcile affected tasks
+via `to-tickets-ohan`, flag stale evidence and verify prerequisites before coding.
+Do not ask again for an already explicit decision. Pause if updates need authority.
 
 Implement in-scope database migrations separately from executing them against an
 environment. Consider existing data, integrity, backward compatibility, deployment order,
@@ -112,9 +121,12 @@ expose or commit secrets. Prefer dry runs and reversible local actions. Executin
 privileged, destructive, hard-to-reverse, or external state-changing operation requires
 applicable authority; do not re-request authority already explicitly granted.
 
-When an approach fails, diagnose it and try justified alternatives. Do not repeat the
-same failing action without new evidence or a new hypothesis, and do not impose an
-arbitrary universal retry count.
+Diagnose failures before retrying. In orchestrated repairs verify the assigned
+defect and attempt IDs match the active reservation and remaining budget is
+positive. Stop on missing, stale or replayed assignments. One assignment permits
+one fix and its verification. Return the result with evidence to the coordinator
+before another attempt. The third failed fix blocks that defect across sessions.
+Outside orchestration try justified alternatives without a universal retry count.
 
 ## 5. Validate
 
@@ -143,6 +155,12 @@ still awaits an environment or manual test, but do not call the whole task compl
 the project's Definition of Done is unmet.
 
 ## 6. Deliver
+
+Checkpoint the ticket, affected docs, evidence and blockers before returning.
+Suggest `code-review-ohan` at a coherent boundary, the next ready ticket otherwise,
+or `finalize-ohan` when the work and required reviews are complete. In guided work
+the developer chooses review timing; under delegation report to the coordinator.
+For a small standalone fix finish with validation, no workflow scaffolding.
 
 Leave the working trees coherent and safely resumable. Repair or remove only failed edits
 known to belong to the current work; never discard unrelated user or earlier work. If a

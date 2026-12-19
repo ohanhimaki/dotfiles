@@ -18,6 +18,7 @@ host, and do not assume one host's extension controls another:
 
 | Host | Model-invoked | User-invoked only |
 | --- | --- | --- |
+| [OpenCode V2](https://opencode.ai/docs/skills) | Omit invocation flags. | `disable-model-invocation: true` hides the listing, not explicit loading by ID. Use `@skill-id`. Check `opencode/autoinvoke` overrides. |
 | Codex | Omit `policy.allow_implicit_invocation` or leave it `true`. | Add `agents/openai.yaml` with `policy.allow_implicit_invocation: false`. Explicit `$skill-name` invocation remains available. Codex does not document `disable-model-invocation` as an invocation control. |
 | Claude Code | Omit `disable-model-invocation`. | Add `disable-model-invocation: true` to `SKILL.md`; invoke with `/skill-name`. |
 | GitHub Copilot Agent Skills | Copilot selects skills from their descriptions. | No manual-only Agent Skills field is currently documented. `disable-model-invocation` applies to Copilot custom agents, which are a separate feature. Do not claim manual-only behavior for a Copilot skill without a supported host-specific control. |
@@ -26,9 +27,12 @@ For a shared Codex and Claude Code skill that should be user-invoked only, inclu
 the Codex policy file and the Claude Code frontmatter field. Keep the description
 accurate for Copilot because Copilot may still select the skill automatically.
 
-On a host that hides user-invoked skills from the model, shared reference needed by two
-such skills can live in neither. Push it to a plain file outside the skill system:
-external reference either skill can point at.
+For shared operational rules, prefer one callable capability owning its local
+references. Resolve the exact ID through the host: use the Skill tool in OpenCode
+or Claude Code; in Codex CLI read the complete catalog-resolved SKILL.md.
+Distinguish discovery, loading and following the instructions. Verify agent
+access on each target host. For plain material without an owning capability,
+use a shared file only when installation preserves the path.
 
 ## Splitting by invocation
 
@@ -36,4 +40,6 @@ The invocation cut of splitting (the sequence cut lives in `SKILL.md`): split of
 
 ## Router skills
 
-When user-invoked skills multiply past what you can remember, that piled-up cognitive load is cured by a **router skill**: one user-invoked skill that names the others and when to reach for each, so the human has one skill to remember instead of many. It can only hint, never fire them: user-invoked skills have no description, so nothing but the human can reach them.
+When manual commands become hard to remember, a router can recommend a command
+and show the host's exact invocation. Do not rely on programmatic access to
+user-only commands. Loading a capability never grants authority for its actions.

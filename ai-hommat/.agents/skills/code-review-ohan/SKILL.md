@@ -1,7 +1,6 @@
 ---
 name: code-review-ohan
 description: Independently review an implemented change for correctness, requirements coverage, quality, security, and validation sufficiency. Use for evidence-based, actionable review findings without modifying the reviewed implementation or manufacturing criticism.
-disable-model-invocation: true
 ---
 
 # Code Review
@@ -175,7 +174,15 @@ Choose the delivery target in this order:
 
 1. A target explicitly named by the user.
 2. The project's review-reporting convention.
-3. The conversation.
+3. For an active change load `change-management-ohan` via the host.
+   Record findings only in the designated report section, never in the reviewed
+   implementation or requirements. In read-only or worker mode return findings
+   to the coordinator to record. Without an active change use the conversation.
+
+Give findings stable IDs. Include reproduction, impact and verification needed.
+Return a next prompt for `implement-ohan` with IDs to assess, or the next ready
+step (`finalize-ohan` if complete). Have the coordinator update the resume block;
+in guided work include that checkpoint with the authorized local report.
 
 Writing a requested local report does not violate read-only review. External comments,
 review decisions, or issues require a confirmed destination, explicit authority, and

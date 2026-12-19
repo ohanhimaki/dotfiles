@@ -1,7 +1,6 @@
 ---
 name: to-tickets-ohan
 description: Turn an approved specification into an implementation-ready task plan, revise an existing plan, or prepare approved tasks for an external ticket system. Use when work must be decomposed without implementing it, changing scope, or inventing product decisions.
-disable-model-invocation: true
 ---
 
 # To Tickets
@@ -25,12 +24,15 @@ Keep the process proportional to the work's size and risk.
 
 ## 1. Understand
 
+Load `change-management-ohan` via the host's skill mechanism for multi-stage work. Apply its
+authority rule: delegated scope checks may satisfy local spec and plan gates when
+explicitly authorized, never an external write or required human sign-off.
+
 Identify the source specification, its approval state, accepted scope, requested output,
 and any existing task plan.
 
-- An unapproved specification may produce only a clearly labeled preliminary plan.
-- A final task plan requires an approved specification. Approval of the specification
-  does not approve the task plan.
+- Without spec approval or verified delegation produce only a preliminary plan.
+  Spec approval alone does not approve the task plan.
 - If a contradiction, missing product decision, or scope gap prevents decomposition,
   expose it and its impact. Block only the dependent work when independent tasks remain
   valid. Refer the issue back to definition without requiring a particular skill.
@@ -103,9 +105,8 @@ because order changed. External ticket IDs exist only after publication.
 For cross-repository work, capture material interface contracts, backward compatibility,
 integration validation, dependencies, and deployment order.
 
-Tasks must be handoff-ready, but do not create a task-memory system. Use or update one
-only when project practice or the user requests it. A task plan describes intended work;
-task memory describes knowledge and state accumulated during execution.
+Use stable IDs through revisions. Link external tasks instead of mirroring their
+state. Keep intended work separate from evidence even in the same record.
 
 ## 5. Validate
 
@@ -133,11 +134,11 @@ Choose the destination in this order:
 
 1. A destination explicitly named by the user.
 2. The destination required by project practice.
-3. Markdown in the conversation.
+3. The change record if applicable; otherwise Markdown in the conversation.
 
-Saving a draft does not approve it and needs no separate pre-save permission. Present the
-complete plan for explicit approval; the user may request revisions or leave it as a
-draft. Do not create a custom approval-state system.
+Saving a draft does not approve it and needs no separate pre-save permission. In
+guided work present the complete plan for approval. Checkpoint the decision or
+pending gate; once authorized suggest `implement-ohan` with the first unblocked ID.
 
 Creating or updating external tickets requires all of:
 

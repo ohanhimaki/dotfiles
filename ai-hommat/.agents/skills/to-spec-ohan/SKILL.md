@@ -1,7 +1,6 @@
 ---
 name: to-spec-ohan
 description: Turn clear or approved shared understanding into an implementation-ready change specification, revise an existing specification, or update living documentation. Use when requirements need to be documented without implementing them, creating tickets, or making hidden product decisions.
-disable-model-invocation: true
 ---
 
 # To Spec
@@ -26,6 +25,12 @@ external action.
 
 ## Workflow
 
+For multi-stage work load `change-management-ohan` via the host's skill mechanism at entry.
+Use its record as the default destination and checkpoint before returning. If an
+independent outcome is obvious, offer a split without delaying unrelated work.
+On revisions preserve the decision and reason, identify work to reopen and mark
+superseded checks stale. Route task changes to `to-tickets-ohan` with those IDs.
+
 ### 1. Determine the operation and destination
 
 Infer from the request and project context whether to:
@@ -40,7 +45,7 @@ Choose the destination in this order:
 
 1. A destination explicitly named by the user.
 2. The destination required by project documentation practices.
-3. Markdown in the conversation when neither defines a destination.
+3. The change record if applicable; otherwise Markdown in the conversation.
 
 Do not hardcode repository paths. Multiple documents may be changed when requested or
 required by project practice, but keep the work within scope and state each document's
@@ -114,6 +119,6 @@ This review needs no separate agent, skill, or user-facing checklist.
 
 Writing a requested document does not approve it and needs no separate pre-save approval
 when it follows the accepted understanding. After delivery, summarize created or updated
-documents and ask the user to approve the final specification explicitly. The user may
-instead request revisions or leave it as a draft. Never mark it approved without explicit
-approval, and do not create a separate approval-state system.
+documents. In guided mode request explicit approval, then suggest `to-tickets-ohan`
+or direct implementation for a small task. Under explicit orchestration use the
+delegated authority rule from change management. Do not infer human approval.

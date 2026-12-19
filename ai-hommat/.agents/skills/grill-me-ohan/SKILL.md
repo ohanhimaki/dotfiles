@@ -1,7 +1,6 @@
 ---
 name: grill-me-ohan
 description: Stress-test a plan, decision, idea, or specification through structured decision-tree interviewing. Use when the user asks to be grilled, challenged, interviewed deeply, or wants hidden assumptions and unresolved decisions exposed before action.
-disable-model-invocation: true
 ---
 
 # Grill Me
@@ -111,5 +110,9 @@ or explicitly deferred with an owner and consequence. Then present:
 End with an explicit confirmation question: **“Vastaako tämä yhteistä ymmärrystämme?”**
 Use the user's language for the summary and question.
 
-Do not start implementation or silently invoke another workflow. After confirmation,
-the user can hand the result to a specification, ticketing, or implementation skill.
+Only after explicit confirmation of a multi-stage software change, load
+`change-management-ohan` via the host to save the agreed summary and return a fresh-session
+prompt for `to-spec-ohan`. Offer `orchestrate-ohan` as a user-invoked alternative
+when delegation fits. For advice or a small fix keep the summary in chat. If an
+independently acceptable second change is already obvious, offer a split; do not
+run a separate decomposition exercise. Never start delivery without a request.

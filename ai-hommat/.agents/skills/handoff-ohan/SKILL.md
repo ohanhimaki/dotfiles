@@ -5,7 +5,15 @@ argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
+For routine continuation of an active change load `change-management-ohan` via
+the host. Return the existing record path and resume prompt, then stop. Do not
+create a file in this branch.
+
+## Separate handoff only
+
+For an explicit separate handoff, interruption, different audience or work without
+a record, write a focused summary. Link the record and include only extra context.
+Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
 
 If the user explicitly asks to save in the workdir, create the document under a `handoff/` directory in the current working directory instead. Create the directory when needed. Do not infer this destination from the next session's goal.
 

@@ -1,5 +1,13 @@
 # Dotfiles-repositorion ylläpito
 
+## Muutostyö
+
+- Kun aloitat tai jatkat monivaiheista työtä, noudata `*-ohan`-prosessiskillien [muutoskäytäntöä](ai-hommat/.agents/skills/change-management-ohan/SKILL.md). Hyväksytty rajaus ja tehtävien tila luetaan yhdestä paikallisesta tiedostosta `docs/muutokset/YYYY-MM-DD-aihe.md`. Pieni kertakorjaus ei tarvitse muutostiedostoa.
+- Tarkista muuttunut toiminta ja päivitä sitä kuvaava README tai muu pysyvä ohje. Tee riippumaton katselmointi vain käyttäjän pyynnöstä.
+- Pidä muutostiedosto aktiivisena, kunnes pakolliset tarkistukset on todennettu ja käyttäjä on hyväksynyt sulkemisen. Siirrä se vasta sitten hakemistoon `docs/muutokset/archive/`. Julkaisu vaatii erillisen luvan.
+
+## Ylläpito ja tarkistukset
+
 - Käytä tekstissä LF-rivinvaihtoja, ellei tiedostomuoto edellytä muuta. Tarkista muokatut tiedostot komennolla `git ls-files --eol -- <polut>`: `w/lf` on tavoite ja `w/mixed` tarkoittaa sekoittuneita rivinvaihtoja. Tarkista uudet tiedostot myös ennen committia, kun ne on lisätty indeksiin.
 
 - Juuren `bootstrap.sh` asentaa yhteiset CLI-työkalut Fedoraan, Mint/Ubuntuun ja WSL:ään.
@@ -10,7 +18,7 @@
 - Älä poista koneelta jo asennettuja ohjelmia profiilin vaihtuessa. Varmuuskopioi olemassa olevat asetukset ennen symlinkitystä.
 - Pidä kirjautumistiedot ja tokenit Gitin ulkopuolella.
 - Tarkista Bash-syntaksi ja muuttuneiden toimintojen käyttäytyminen väliaikaisella kotihakemistolla tai simuloiduilla komennoilla. Älä aja täyttä bootstrapia ylläpitokoneella pelkkää testausta varten.
-- Kirjaa toisella koneella tehtävät tarkistukset ja myöhemmin arvioitavat tarpeet [BACKLOG.md](BACKLOG.md)-tiedostoon. Lue se tehtävän liittyessä asennuksiin tai distroeroihin; käsittele vain nykyiseen tehtävään liittyvaiä kohtia.
+- Kirjaa [BACKLOG.md](BACKLOG.md)-tiedostoon vain jatkotoimet ja konetarkistukset. Merkintä ei valtuuta aloittamaan työtä. Lue asennus- ja distroeroja käsitellessäsi tehtävään liittyvät kohdat.
 - Merkitse tarkistus tehdyksi vasta, kun sen tulos on todennettu. Erota simuloitu testi oikealla koneella tehdystä tarkistuksesta.
 - Älä aja `makesymlinks.ps1` itse: se poistaa ensin vanhat symlinkit, ja `New-Item -ItemType SymbolicLink` kaatuu ilman admin-oikeuksia tai Developer Modea, jolloin kaikki symlinkit jäävät poistetuksi eikä niitä luoda uudelleen. Pyydä käyttäjää ajamaan se itse elevated PowerShellistä (tai Developer Mode päällä).
 - `toolbox/` sisältää itsenäisiä apuskriptejä (esim. palvelinselvitykset). Älä lisää niihin riippuvuuksia muihin dotfiles-tiedostoihin. Kuvaa jokainen funktio comment-based helpillä ja lisää rivi `toolbox/README.md`:n taulukkoon.
