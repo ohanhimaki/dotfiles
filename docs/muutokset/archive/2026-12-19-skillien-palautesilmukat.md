@@ -1,9 +1,9 @@
 # Skillien palautesilmukat playbookin kuvissa
 
-## Jatka tästä · 19.12.2026
+## Suljettu · 19.12.2026
 
-Teknisesti valmis. Käyttäjä arvioi kuvat aiempaa paremmiksi. Odottaa sulkemislupaa.
-Kun lupa on saatu, arkistoi tämä tiedosto `finalize-ohan`-skillillä. Ei julkaistu.
+Teknisesti valmis. Käyttäjä hyväksyi sulkemisen ja arkistoinnin.
+Julkaisu ei kuulunut viimeistelyyn.
 
 ## Tavoite ja rajaus
 
