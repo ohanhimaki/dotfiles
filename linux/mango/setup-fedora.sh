@@ -22,8 +22,9 @@ if ! "$links_only"; then
     if ! rpm -q terra-release >/dev/null 2>&1; then
         sudo dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
     fi
-    sudo dnf install -y mangowm waybar rofi mako swaybg swaylock swayidle \
-        mate-polkit xdg-desktop-portal-wlr xdg-desktop-portal-gtk \
+    sudo dnf install -y mangowm noctalia rofi swaylock swayidle nautilus wdisplays wtype \
+        bluez pipewire pipewire-pulseaudio wireplumber \
+        mate-polkit xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk \
         wl-clipboard brightnessctl playerctl grim slurp
     command -v wezterm >/dev/null || { echo 'Asenna WezTerm ennen asetusten käyttöönottoa.' >&2; exit 1; }
     [[ -x /usr/libexec/polkit-mate-authentication-agent-1 ]] || {
@@ -37,7 +38,7 @@ backup_suffix="backup-$(date +%Y%m%d-%H%M%S)-$$"
 link_config() {
     local src=$1 dest=$2
     mkdir -p -- "$(dirname -- "$dest")"
-    if [[ -L "$dest" && "$(readlink -- "$dest")" == "$src" ]]; then
+    if [[ -L "$dest" && "$dest" -ef "$src" ]]; then
         return
     fi
     if [[ -e "$dest" || -L "$dest" ]]; then
@@ -45,15 +46,25 @@ link_config() {
     fi
     ln -s -- "$src" "$dest"
 }
-for file in config.conf waybar.jsonc waybar.css window-title.py focus-terminal.py; do
+# Retire only links created by the previous Mango setup.
+for file in waybar.jsonc waybar.css window-title.py themes/gruvbox-black.mako; do
+    dest="$config_root/mango/${file##*/}"
+    if [[ -L "$dest" && "$(readlink -- "$dest")" == "$source_dir/$file" ]]; then
+        unlink -- "$dest"
+    fi
+done
+for file in config.conf focus-terminal.py shortcuts.py handy.sh; do
     link_config "$source_dir/$file" "$config_root/mango/$file"
 done
-link_config "$source_dir/themes/gruvbox-black.mako" "$config_root/mango/gruvbox-black.mako"
 link_config "$source_dir/../rofi" "$config_root/rofi"
 link_config "$source_dir/mango-portals.conf" "$config_root/xdg-desktop-portal/mango-portals.conf"
+noctalia_dir=${NOCTALIA_CONFIG_HOME:-$config_root}/noctalia
+for file in palettes/GruvboxBlack.json theme.toml; do
+    link_config "$source_dir/../noctalia/$file" "$noctalia_dir/$file"
+done
 echo 'Asetukset linkitetty. Mango-istuntoa voi käyttää vasta pakettiasennuksen jälkeen.'
 if ! "$links_only"; then
-    rpm -q mangowm waybar rofi mako swaylock swayidle
+    rpm -q mangowm noctalia rofi swaylock swayidle bluez pipewire wireplumber
     if ! find /usr/share/wayland-sessions -maxdepth 1 -iname '*mango*.desktop' -print | rg .; then
         echo 'Mango-istuntotiedosto puuttuu; älä kirjaudu ulos ennen sen korjaamista.' >&2
         exit 1

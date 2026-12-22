@@ -1,0 +1,11 @@
+[theme]
+source = "custom"
+custom_palette = "GruvboxBlack"
+shell_mode = "dark"
+
+# Show Mango's solid root_color instead of a wallpaper.
+[wallpaper]
+enabled = false
+
+[bar.default]
+thickness = 28

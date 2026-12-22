@@ -47,8 +47,9 @@ valitaan erikseen; repossa oleva konffi ei yksin osoita aktiivista työpöytää
 | --- | --- | --- | --- |
 | AwesomeWM | [rc.lua](../linux/awesome/rc.lua) lataa [gruvbox.lua](../linux/awesome/themes/gruvbox.lua). Myös [audio.lua](../linux/awesome/widgets/audio.lua) sisältää oman Gruvbox-värin. OneDark-vaihtoehto löytyy. | Teematiedoston valinta on, Tokyo Night puuttuu; widgetin oma väri jää erilliseksi. | Lisää night-teema ja johda widgettien värit valitusta teemasta. |
 | Rofi | [config.rasi](../linux/rofi/config.rasi): `@theme "onedark"`. Myös [gruvbox-dark.rasi](../linux/rofi/gruvbox-dark.rasi) löytyy. | Teemavalitsin on, Tokyo Night puuttuu. | Lisää night-rasi; säilytä Gruvbox. |
-| MangoWM / Waybar | Gruvbox Black, myös tausta ja lukitus. | `python3 linux/mango/theme.py gruvbox-black`, `gruvbox` tai `tokyo-night`. | [Vaihto-ohje](../linux/mango/README.md). |
-| MangoWM / mako ja Rofi | Gruvbox Black vaihtaa makon ilmoitusten ja Mangon Rofi-hakujen värit. | Muilla paleteilla sovellusten omat asetukset. | [Makon värit](../linux/mango/themes/gruvbox-black.mako). |
+| MangoWM | Tausta, reunukset ja lukitus: Gruvbox Black. | `python3 linux/mango/theme.py gruvbox-black`, `gruvbox` tai `tokyo-night`. | [Vaihto-ohje](../linux/mango/README.md). |
+| Noctalia | [Gruvbox Black](../linux/noctalia/palettes/GruvboxBlack.json) pohjautuu Mangon palettiin. | [theme.toml](../linux/noctalia/theme.toml) ohjaa erikseen Noctaliaa. | Paluu oletukseen: `source = "builtin"`, `builtin = "Noctalia"` ja `shell_mode = "follow"`, sitten `noctalia msg config-reload`. |
+| MangoWM / Rofi | Gruvbox Black vaihtaa ikkuna- ja varahaun värit. | Muilla paleteilla käytetään Rofin oletusta. | [Pikanäppäinlista](../linux/mango/shortcuts.py) käyttää aina [Gruvbox Blackia](../linux/rofi/gruvbox-black.rasi). |
 | Kitty (valinnainen) | [kitty.conf](../linux/kitty/kitty.conf): Gruvbox mustalla taustalla. | Ei. | Kitty ei kuulu oletusasennukseen. |
 | GNOME Terminal | [dconf-tiedosto](../linux/gnome-terminal-settings.dconf) määrittää fontin, ei väripalettia. | Ei repoon määriteltyä vaihtoa. | Tarkista tarve ja aktiivinen profiili ennen paletteja. |
 | GNOME / GTK | [gnome-settings.dconf](../linux/gnome/gnome-settings.dconf): `Mint-Y-Dark`, Mint-kuvakkeet ja LinuxMint-shell-teema. | Ei. | Erillinen työpöytäpäätös; teemapakettien saatavuus tarkistettava. |

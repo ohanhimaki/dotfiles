@@ -23,7 +23,7 @@ Laajemmat esimerkit ja oppaat: [ohanhimaki/ohanhimaki](https://github.com/ohanhi
 | VS Code | Toinen editori: [asetukset ja laajennukset](../vscode/README.md) |
 | IdeaVim | JetBrains-editorien Vim-asetukset: [idea](../idea/) |
 | Herdr | Erillinen CLI-istuntojen työkalu; [asetukset](../herdr/config.toml), asennus erikseen |
-| MangoWM | Valinnainen Fedora-työpöytä: [asennus ja näppäimet](../linux/mango/README.md) |
+| MangoWM + Noctalia | Valinnainen Fedora-työpöytä: [asennus ja näppäimet](../linux/mango/README.md), [Noctalian teema](../linux/noctalia/theme.toml) |
 | GlazeWM / Zebar | Windowsin ikkunanhallinta ja paneeli: [asetukset](../glazewm/config.yaml) |
 | PowerToys / Windows Terminal | Windows-apuohjelmat ja vaihtoehtoinen terminaali: [PowerToys](../powertoys/), [Terminal](../windowsterminal/) |
 
