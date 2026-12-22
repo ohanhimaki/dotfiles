@@ -10,30 +10,16 @@
 
 ## ncdu yhteisessä bootstrapissa (3.11.2026)
 
-- [ ] Varmenna seuraavan oikean Mint/Fedora/WSL-asennusajon jälkeen `ncdu --version` ja hakemiston kartoitus komennolla `ncdu -r /polku`. Paketti lisätty molempiin profiileihin; simuloitu bootstrap-testi ei varmista oikeaa pakettiasennusta.
+- [ ] Fedorassa `ncdu` löytyy. Varmenna vielä hakemiston kartoitus komennolla `ncdu -r /polku`. Tarkista Mintissä ja WSL:ssä asennuksen jälkeen myös `ncdu --version`.
 
 ## eza ja bat Bashissa (2.11.2026)
 
-- [ ] Kokeile `Ctrl+T`, `Alt+C`, `Ctrl+/` ja `fr` interaktiivisesti batin ja ezan kanssa. WSL-Ubuntussa `fv`, `fr` ja `fp` testattiin fzf:n suodattimella ja simuloidulla Neovimilla.
-- [ ] Varmenna oikealla Mint 22.x- ja Fedora-koneella bootstrapin `eza`- ja `bat`-paketit sekä uudessa Bashissa `bat --version`, `ls`, `l`, `ll`, `la`, `lsd` ja `lt`. Mintissä tarkista tarvittaessa `~/.local/bin/bat`-linkki `batcat`:iin.
-- [ ] Kokeile `fv`:n värillistä tiedostoesikatselua. Pelkällä `--symlinks-only`-ajolla myös `batcat` toimii ilman `bat`-linkkiä. Vanhempien Mint/Ubuntu-versioiden eza-paketin saatavuutta ei varmennettu.
+- [ ] Varmenna Mint 22.x:ssä bootstrapin `eza`- ja `bat`-paketit sekä uudessa Bashissa `bat --version`, `ls`, `l`, `ll`, `la`, `lsd` ja `lt`. Tarkista tarvittaessa `~/.local/bin/bat`-linkki `batcat`:iin.
 
-## WezTermin täyttävä tabipalkki (31.10.2026)
+## Handy Fedoralla (22.12.2026)
 
-Käyttäjä vahvisti 1.11.2026 Fedora-koneella WezTermin ulkoasun hyväksi.
-Alla olevia yksittäisiä tabipalkin tilanteita ei erikseen varmennettu; niiden
-läpikäyntiä ei käyttäjän mukaan tarvita nyt.
-
-- [x] Konfiguraatio ladattu asennetulla WezTerm 20240203 -versiolla ja tabien
-  leveysjako sekä otsikoiden katkaisu simuloitu WezTermin Lua-moottorilla.
-- [ ] Tarkista läppärillä, että workspace ja resize-tila näkyvät vasemmalla,
-  yhtä leveät tabit täyttävät keskiosan ja kello sekä akku pysyvät oikealla.
-  Kokeile myös ikkunan koon muuttamista sekä yhden ja usean tabin tilanteita.
-
-## Mango: Fuzzelista Rofiin (1.11.2026)
-
-- [x] Super+D vaihdettu `rofi -show drun` -komentoon. Asennusskripti asentaa Rofin ja linkittää repon asetukset. Bash-syntaksi, Mangon `-p`-tarkistus sekä profiilit, varmuuskopiointi ja uusinta-ajo väliaikaisella HOMElla tarkistettu.
-- [ ] Asenna nykyiselle koneelle `sudo dnf install rofi`: agentin asennusyritys pysähtyi sudo-salasanan tarpeeseen. Lataa tämän jälkeen Mango-asetukset Super+R:llä ja tarkista Super+D: sovellushaku, käynnistys ja OneDark-teema Waylandissa. Rofin asetusten latausta ja käyttöliittymää ei vielä testattu; nykyistä Mango-istuntoa ei ladattu uudelleen.
+- [ ] Kun Terran Handy-paketissa on tarvittavat kuvakkeet ja VAD-malli, varmista käynnistys ja Super+H-sanelu järjestelmäpaketilla ilman paikallista kopiota. Poista vasta sitten `linux/mango/handy.sh` ja `linux/mango/repair-handy.sh`, päivitä Mangon käynnistys, pikanäppäin, linkitys ja ohjeet.
+- [ ] Siirrä jäljellä olevat Handy-skriptit `linux/handy/`-hakemistoon varsinaisen Handy-integraation yhteydessä.
 
 ## MangoWM Fedora 44:llä (13.10.2026)
 
@@ -43,11 +29,12 @@ läpi. Kannen sulkemista ja muita alla eriteltyjä tilanteita ei kuitata eriksee
 testatuiksi tämän yleishavainnon perusteella.
 
 - [x] Nykyiseltä koneelta luettu Fedora 44, GNOME Wayland, AMD Renoir ja suomi/US-näppäimistö.
-- [x] Bash-syntaksi ja paneelin JSON tarkistettu. Väliaikaisella HOMElla simuloitu profiilien vaatiminen, varmuuskopiointi, linkitys ja uusinta-ajo.
+- [x] Bash-syntaksi tarkistettu. Väliaikaisella HOMElla simuloitu profiilien vaatiminen, varmuuskopiointi, linkitys ja uusinta-ajo.
 - [x] Mango-asetukset linkitetty tämän koneen ~/.config-hakemistoon erillisellä asetusten käyttöönotolla.
-- [ ] Aja `bash linux/mango/setup-fedora.sh -home` omassa terminaalissa: pakettiasennus pysähtyi sudo-salasanan tarpeeseen eikä paketteja asennettu.
+- [ ] Varmenna seuraavassa puhtaassa Fedora-asennuksessa `linux/mango/setup-fedora.sh`-skriptin koko pakettiasennus ja Noctalian käynnistys.
 - [x] Asennetun Mangon asetustarkistus `mango -c linux/mango/config.conf -p` onnistui; GDM:n `/usr/share/wayland-sessions/mango.desktop` luettu. Käyttäjä kirjautui Mango-istuntoon.
-- [ ] Tarkista oikeassa Mango-istunnossa näytöt ja skaalaus, FI/US-vaihto, WezTerm, paneeli, polkit-kehote, lukitus/lepotila, ääni ja selaimen ruudunjako. Käyttäjä on käyttänyt Mangoa; kaikkia toimintoja ei ole erikseen varmennettu.
+- [ ] Tarkista [Mango + Noctalia -ohjeella](linux/mango/README.md#kuulokkeet-ja-näytönjako) Bluetooth-kuulokkeiden toisto ja uudelleenyhdistäminen sekä selaimessa näytön ja yksittäisen ikkunan jakaminen.
+- [ ] Tarkista ulkoisen näytön järjestys ja skaalaus (Super+P), FI/US-vaihto ja WezTerm Mango-istunnossa.
 - [x] Virranhallinnan lukutarkistus tässä koneessa: tuned, tuned-ppd, UPower, NetworkManager ja Bluetooth käynnissä; virtaprofiili balanced. Swayidle käynnissä: lukitus 600 s ja ennen lepotilaa. Näytön sammutusta tai joutoajan lepotilaa ei määritelty.
 - [ ] Varmenna kannen sulkeminen, lepotilasta palaaminen ja lukituksen toiminta tallennettujen töiden jälkeen. logind käyttää kannelle suspend-oletusta, telakoituna ignore; tapahtumia ei testattu.
 - [ ] Lisää akun matalan tason ilmoitukset ja tarkista kriittisen akun toiminta. UPower ilmoittaa critical-action=Sleep, asetuksissa Auto ja toimintaraja 2 %; todellista toimintaa ja horrostuen saatavuutta ei vielä varmennettu.
@@ -171,20 +158,6 @@ Nämä sovellukset eivät kuulu nykyiseen oletusasennukseen.
 ## Terminaalien Gruvbox
 
 - [ ] Tarkista Windowsissa ja Linuxissa WezTermin läpinäkyvyyden vaihto ja Windows Terminalin profiilit. Kokeile myös muuta kuin mustaa taustaa: tarkista Neovim, OpenCode, Starship, fzf/PSFzf, bat, Yazi, LazyGit ja Herdr sekä valintojen ja ponnahdusikkunoiden kontrasti.
-
-## Tokyo Night -kokeilu (1.11.2026)
-
-- [x] Käyttäjä vahvisti oikeassa Fedora/Mango-istunnossa Tokyo Nightin ja
-  WezTermin ulkoasun hyväksi, myös sinisiksi korjatut Mango-korostukset.
-  Lukitus ja lepotila vaikuttavat käyttäjän mukaan toimivilta. Alla olevia
-  erillisiä paluun, muiden ympäristöjen ja yksittäisten näyttötilanteiden
-  tarkistuksia ei tehty tämän vahvistuksen yhteydessä eikä niitä tarvita nyt.
-
-- [x] WezTermin konffi ladattu `show-keys`-komennolla night- ja Gruvbox-valinnoilla. Starshipin promptin muodostus tarkistettu molemmilla paleteilla. Gruvbox tarkistettiin väliaikaisista konffeista.
-- [ ] Tarkista oikeassa WezTerm-ikkunassa night-värit: terminaali, aktiiviset/inaktiiviset tabit, workspace, resize-tila, kello ja akku. Tarkista Starshipin tekstien kontrasti Bashissa ja Windowsin PowerShellissä sekä paluu Gruvboxiin. Tarkempi valintaohje: [docs/colorschemes.md](docs/colorschemes.md).
-
-- [x] Mango: Tokyo Night ja alkuperäinen Gruvbox säilytetty. Vaihto ja paluu testattu väliaikaisessa hakemistossa; asennetun Mangon `-p` hyväksyi molemmat. Nykyisen istunnon `mmsg dispatch reload_config` palautti `success: true`.
-- [ ] Tarkista seuraavassa Mango-istunnossa Tokyo Nightin reunukset, Waybar, tausta ja molemmat lukitusreitit sekä Gruvboxiin paluu: `python3 linux/mango/theme.py gruvbox`. Fuzzel ja mako säilyivät ennallaan.
 
 ## Dokumentaation tarkistuksessa löydetyt rajat (3.11.2026)
 
