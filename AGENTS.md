@@ -2,9 +2,9 @@
 
 ## Muutostyö
 
-- Kun aloitat tai jatkat monivaiheista työtä, noudata `*-ohan`-prosessiskillien [muutoskäytäntöä](ai-hommat/.agents/skills/change-management-ohan/SKILL.md). Hyväksytty rajaus ja tehtävien tila luetaan yhdestä paikallisesta tiedostosta `docs/muutokset/YYYY-MM-DD-aihe.md`. Pieni kertakorjaus ei tarvitse muutostiedostoa.
+- Kun aloitat tai jatkat monivaiheista työtä, noudata `*-ohan`-prosessiskillien [muutoskäytäntöä](ai-hommat/.agents/skills/change-management-ohan/SKILL.md). Kirjaa hyväksytty rajaus ja tehtävien tila tiedostoon `docs/muutokset/YYYY-MM-DD-aihe.md`. Työn aikaisen muistion voi tallentaa Gitiin, jotta työtä voi jatkaa toisella koneella. Pieni kertakorjaus ei tarvitse muistiota.
 - Tarkista muuttunut toiminta ja päivitä sitä kuvaava README tai muu pysyvä ohje. Tee riippumaton katselmointi vain käyttäjän pyynnöstä.
-- Pidä muutostiedosto aktiivisena, kunnes pakolliset tarkistukset on todennettu ja käyttäjä on hyväksynyt sulkemisen. Siirrä se vasta sitten hakemistoon `docs/muutokset/archive/`. Julkaisu vaatii erillisen luvan.
+- Kun pakolliset tarkistukset on todennettu ja käyttäjä on hyväksynyt sulkemisen, siirrä pysyvät päätökset käyttöohjeisiin ja jäljellä olevat jatkotoimet `BACKLOG.md`:hen. Poista sitten työn muistio arkistoimatta sitä. Julkaisu vaatii erillisen luvan.
 
 ## Ylläpito ja tarkistukset
 
