@@ -37,9 +37,10 @@ korvaamiseksi terminaalista.
 | Super+P | Näyttöjen järjestys, tarkkuus ja skaalaus (wdisplays) |
 | Super+Shift+S | Valitse kuvakaappausalue leikepöydälle |
 | Super+H | Aloita tai lopeta Handy-sanelu |
-| Super+Esc | Virtavalikko: valitse esimerkiksi Sammuta |
+| Super+Esc tai Super+X | Virtavalikko: valitse esimerkiksi Sammuta |
 | Super+Tab | Ikkunoiden yleisnäkymä |
 | Super+A | Noctalian pika-asetukset (Control Center) |
+| Super+N | Noctalian ilmoitushistoria |
 | Super+, | Noctalian asetukset |
 | Alt+Tab / Alt+Shift+Tab | Selaa ikkunoita kaikilla tageilla ja näytöillä; vapauta Alt valitaksesi |
 | Super+Z | Hae avoin ikkuna Rofilla ja vaihda siihen Enterillä |
@@ -51,7 +52,9 @@ korvaamiseksi terminaalista.
 | Super+Shift+nuolet | Vaihda ikkunoiden paikkoja |
 | Super+1–9 | Vaihda tagia |
 | Super+Shift+1–9 | Siirrä ikkuna tagiin |
-| Super+T / S / M | Tile / scroller / monocle |
+| Super+T | Dwindle (työtilojen 1–9 oletus) |
+| Super+G | Grid (neljällä ikkunalla 2×2-ruudukko) |
+| Super+S / M | Scroller / monocle |
 | Super+F | Kokoruutu |
 | Super+Shift+Space | Kelluva ikkuna |
 | Super+Space | Suomi / US näppäimistö |
@@ -66,7 +69,11 @@ Caps Lock toimii Esc-näppäimenä sekä suomi- että US-asettelussa.
 Lukituksesta vastaavat swayidle ja swaylock, oikeuspyynnöistä MATE Polkit.
 Jätä Noctalian oma joutoaikalukitus ja Polkit-agentti pois päältä.
 
-Super+D ja Super+N ovat vapaita sovelluksille. Haku käyttää Mangon
+Ilmoitushistoriassa `Tab` siirtää kohdistuksen sivupalkista sisältöön.
+`↑` ja `↓` kiertävät painikkeita, joten samalla ilmoituksella voi olla
+useita pysähdyksiä. `Delete` poistaa listan ylimmän ilmoituksen kohdistuksesta riippumatta.
+
+Super+D on vapaa sovelluksille. Haku käyttää Mangon
 `bindr`-vapautusta ja `spawn_shell`-komentoa Rofi-varahaun takia.
 Super+F1 lukee yllä olevan taulukon; päivitä se aina näppäinten muuttuessa.
 Näyttöasetukset koskevat nykyistä istuntoa.
