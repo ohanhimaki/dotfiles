@@ -59,7 +59,7 @@ done
 link_config "$source_dir/../rofi" "$config_root/rofi"
 link_config "$source_dir/mango-portals.conf" "$config_root/xdg-desktop-portal/mango-portals.conf"
 noctalia_dir=${NOCTALIA_CONFIG_HOME:-$config_root}/noctalia
-for file in palettes/GruvboxBlack.json theme.toml; do
+for file in palettes/GruvboxBlack.json theme.toml mango-plugins mango-bar.toml keybinds.toml; do
     link_config "$source_dir/../noctalia/$file" "$noctalia_dir/$file"
 done
 echo 'Asetukset linkitetty. Mango-istuntoa voi käyttää vasta pakettiasennuksen jälkeen.'

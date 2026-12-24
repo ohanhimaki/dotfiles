@@ -1,0 +1,27 @@
+[bar.default]
+start = ["launcher", "wallpaper", "workspaces", "mango-layout"]
+
+[widget.mango-layout]
+type = "local/mango-layout:indicator"
+
+[plugins]
+enabled = ["local/mango-layout"]
+
+# Noctalia replaces the default source list when a path source is added.
+[[plugins.source]]
+name = "official"
+kind = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+enabled = true
+
+[[plugins.source]]
+name = "community"
+kind = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+enabled = true
+
+[[plugins.source]]
+name = "mango-local"
+kind = "path"
+location = "~/.config/noctalia/mango-plugins"
+enabled = true

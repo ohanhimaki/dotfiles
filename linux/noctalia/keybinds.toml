@@ -1,0 +1,5 @@
+[keybinds]
+left = ["Left", "Ctrl+h"]
+down = ["Down", "Ctrl+j"]
+up = ["Up", "Ctrl+k"]
+right = ["Right", "Ctrl+l"]

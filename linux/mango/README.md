@@ -33,6 +33,7 @@ korvaamiseksi terminaalista.
 | Super+Shift+Enter | Avaa aina uusi WezTerm-ikkuna |
 | Super yksin | Avaa sovellushaku vapautettaessa. Kirjoita nimi ja paina Enter. |
 | Super+F1 | Hae pikanäppäimiä tästä taulukosta. Esc sulkee. |
+| Super+D | Valitse Noctalian dmenusta Dotfiles tai Mango ja avaa Neovimissa Enterillä. Esc peruu. |
 | Super+E | Uusi tiedostoselainikkuna (Nautilus) |
 | Super+P | Näyttöjen järjestys, tarkkuus ja skaalaus (wdisplays) |
 | Super+Shift+S | Valitse kuvakaappausalue leikepöydälle |
@@ -43,7 +44,7 @@ korvaamiseksi terminaalista.
 | Super+N | Noctalian ilmoitushistoria |
 | Super+, | Noctalian asetukset |
 | Alt+Tab / Alt+Shift+Tab | Selaa ikkunoita kaikilla tageilla ja näytöillä; vapauta Alt valitaksesi |
-| Super+Z | Hae avoin ikkuna Rofilla ja vaihda siihen Enterillä |
+| Super+Z | Hae avoin ikkuna Noctalian `/win`-haulla ja vaihda siihen Enterillä |
 | Super+Q | Sulje ikkuna |
 | Super+nuolet | Vaihda aktiivista ikkunaa |
 | Super+J / K | Seuraava / edellinen ikkuna (AwesomeWM/GlazeWM-tyyli) |
@@ -53,8 +54,9 @@ korvaamiseksi terminaalista.
 | Super+1–9 | Vaihda tagia |
 | Super+Shift+1–9 | Siirrä ikkuna tagiin |
 | Super+T | Dwindle (työtilojen 1–9 oletus) |
-| Super+G | Grid (neljällä ikkunalla 2×2-ruudukko) |
-| Super+S / M | Scroller / monocle |
+| Super+G | Fair-ruudukko: yksi ikkuna täyttää työalueen reunavälien sisällä, neljä muodostaa 2×2-ruudukon |
+| Super+Shift+G | Alkuperäinen Grid (yksi ikkuna käyttää 90 % leveydestä ja korkeudesta) |
+| Super+S / M | Scroller (uudet sarakkeet oletuksena täysleveitä) / monocle |
 | Super+F | Kokoruutu |
 | Super+Shift+Space | Kelluva ikkuna |
 | Super+Space | Suomi / US näppäimistö |
@@ -69,11 +71,13 @@ Caps Lock toimii Esc-näppäimenä sekä suomi- että US-asettelussa.
 Lukituksesta vastaavat swayidle ja swaylock, oikeuspyynnöistä MATE Polkit.
 Jätä Noctalian oma joutoaikalukitus ja Polkit-agentti pois päältä.
 
+Noctalian paneeleissa nuolinäppäinten rinnalla toimivat `Ctrl+H/J/K/L`
+(vasen, alas, ylös, oikea). Määritykset ovat tiedostossa `linux/noctalia/keybinds.toml`.
 Ilmoitushistoriassa `Tab` siirtää kohdistuksen sivupalkista sisältöön.
 `↑` ja `↓` kiertävät painikkeita, joten samalla ilmoituksella voi olla
 useita pysähdyksiä. `Delete` poistaa listan ylimmän ilmoituksen kohdistuksesta riippumatta.
 
-Super+D on vapaa sovelluksille. Haku käyttää Mangon
+Pelkän Superin sovellushaku käyttää Mangon
 `bindr`-vapautusta ja `spawn_shell`-komentoa Rofi-varahaun takia.
 Super+F1 lukee yllä olevan taulukon; päivitä se aina näppäinten muuttuessa.
 Näyttöasetukset koskevat nykyistä istuntoa.
@@ -112,6 +116,12 @@ noctalia msg color-scheme-get  # custom GruvboxBlack
 Noctalia 5.4.1 vaatii palettiin myös `dark.terminal`-osion. `color-scheme-get`
 näyttää valinnan, vaikka lataus epäonnistuisi. Tarkista tarvittaessa
 `journalctl --user -b -g 'custom palette' -n 5` ja varoitusten kellonajat.
+
+Yläpalkissa tagien jälkeen näkyy aktiivisen näytön asettelun pikanäppäin:
+T = Dwindle, S = Scroller, G = Fair tai Grid, M = Monocle.
+Paikallinen `local/mango-layout` seuraa muutoksia komennolla `mmsg watch all-monitors`.
+`linux/noctalia/mango-bar.toml` määrittää palkin alkuosan ja lisäosalähteet.
+Paikallinen lähde käyttää polkua `~/.config/noctalia/mango-plugins`.
 
 Noctalian käyttöliittymän muutokset jäävät paikalliseen
 `~/.local/state/noctalia/settings.toml`-tiedostoon ja voivat ohittaa repon teeman.

@@ -1,0 +1,9 @@
+id = "local/mango-layout"
+name = "Mango Layout"
+version = "1.0.0"
+plugin_api = 24
+dependencies = ["mmsg"]
+
+[[widget]]
+id = "indicator"
+entry = "widget.luau"
