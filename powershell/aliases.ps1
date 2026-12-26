@@ -9,6 +9,7 @@ ${function:......} = { Set-Location ..\..\..\..\.. }
 
 
 ${function:lg} = { lazygit }
+${function:ocm} = { opencode mini @args }
 
 function dots {
     $previousEncoding = [Console]::OutputEncoding

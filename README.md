@@ -2,6 +2,9 @@
 
 Omat Windowsin, Fedoran, Mint/Ubuntun ja WSL:n asetukset sekä asennusskriptit.
 
+Bashissa ja PowerShellissä `ocm` käynnistää OpenCode Minin (`opencode mini`).
+`ocm -c` jatkaa viimeisintä keskustelua.
+
 ## Päiväkatsaus
 
 Aja `dots` PowerShellissä tai Bashissa. Vaatii Gitin ja Python 3.10+:n

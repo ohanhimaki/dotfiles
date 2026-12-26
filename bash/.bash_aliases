@@ -27,6 +27,7 @@ if command -v eza &>/dev/null; then
     alias lt='eza --tree --level=2 --group-directories-first'
 fi
 alias lg='lazygit'
+alias ocm='opencode mini'
 
 # --- Tools ---
 alias vim='nvim'
