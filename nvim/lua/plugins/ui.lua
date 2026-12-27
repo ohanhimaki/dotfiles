@@ -37,6 +37,9 @@ return {
       overrides = {
         NormalFloat = { fg = "#ebdbb2", bg = "#282828" },
         FloatBorder = { fg = "#a89984", bg = "#282828" },
+        MiniDiffOverChange = { link = "MiniDiffOverDelete" },
+        MiniDiffOverChangeBuf = { link = "MiniDiffOverAdd" },
+        MiniDiffOverContext = { link = "Normal" },
       },
     },
     config = function(_, opts)

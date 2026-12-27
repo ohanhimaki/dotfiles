@@ -18,7 +18,7 @@ tarkkoja valintanimiä ei ole vielä varmennettu.
 
 | Kohde | Teeman määritys ja nykytila | Gruvbox ↔ Tokyo Night nyt | Tarvittava muutos |
 | --- | --- | --- | --- |
-| Neovim | [ui.lua](../nvim/lua/plugins/ui.lua): `transparent_mode = true`. | Gruvbox käytössä. | Tarkista ponnahdusikkunat. |
+| Neovim | [ui.lua](../nvim/lua/plugins/ui.lua): `transparent_mode = true`. | Gruvbox käytössä. MiniDiffissä (`<leader>gd`) poistuva teksti näkyy punaisella ja uusi vihreällä taustalla. Muuttumaton teksti säilyttää normaalin taustan. | Tarkista ponnahdusikkunat. |
 | OpenCode | [gruvbox-transparent](../opencode/themes/gruvbox-transparent.json) perustuu [OpenCode 2.4.3:n teemaan](https://github.com/anomalyco/opencode/blob/v2.4.3/packages/tui/src/theme/assets/v2/opencode.json). | `/themes` vaihtaa teeman. | Tarkista dialogien kontrasti. |
 | WezTerm | [config.lua](../wezterm/config.lua): `gruvbox`, peittävä tausta. | Vaihtoehto `tokyonight_night`. | Tarkista myös läpinäkyvyyden vaihto. |
 | Starship | [starship.toml](../starship/starship.toml): `gruvbox_dark`. | Vaihtoehto `tokyonight_night`. | Tarkista kontrasti. |
