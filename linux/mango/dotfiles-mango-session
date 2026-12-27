@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Mango stops graphical-session.target on exit, including a parent GNOME session.
+if [[ -n ${WAYLAND_DISPLAY:-} || -n ${DISPLAY:-} || ${XDG_CURRENT_DESKTOP:-} == *GNOME* ]]; then
+    echo "Start Mango from the login screen only." >&2
+    exit 1
+fi
+
+desktop="$HOME/.local/share/dotfiles-desktop"
+export PATH="$desktop/bin:$HOME/.local/bin:$PATH"
+export XDG_DATA_DIRS="$desktop/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export GBM_BACKENDS_PATH="$desktop/lib/gbm"
+export __EGL_VENDOR_LIBRARY_FILENAMES="$desktop/share/glvnd/egl_vendor.d/50_mesa.json"
+exec "$desktop/bin/mango"

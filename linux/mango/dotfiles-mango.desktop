@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=MangoWC + Noctalia
+Comment=Dotfiles Wayland session
+Exec=/usr/local/bin/dotfiles-mango-session
+TryExec=/usr/local/bin/dotfiles-mango-session
+Type=Application
+DesktopNames=mango;wlroots;

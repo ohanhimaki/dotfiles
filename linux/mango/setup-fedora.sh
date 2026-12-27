@@ -53,7 +53,7 @@ for file in waybar.jsonc waybar.css window-title.py themes/gruvbox-black.mako; d
         unlink -- "$dest"
     fi
 done
-for file in config.conf focus-terminal.py shortcuts.py handy.sh; do
+for file in config.conf brightness.sh focus-terminal.py shortcuts.py handy.sh; do
     link_config "$source_dir/$file" "$config_root/mango/$file"
 done
 link_config "$source_dir/../rofi" "$config_root/rofi"

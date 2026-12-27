@@ -1,4 +1,37 @@
-# MangoWM ja Noctalia Fedoralla
+# MangoWC ja Noctalia
+
+## Ubuntu 26.04, x86_64 ja AMD Mesa
+
+Asenna ensin [Nix ja WezTerm](../README.md#ubuntu-2604-desktop-pilot-with-nix-x86_64).
+Valinnainen lisäosa käyttää lukittua Nixpkgs-versiota Mangon, Noctalian ja
+Mesan toimittamiseen. Ubuntu tarjoaa lukituksen, polkit-agentin ja portaalit.
+
+```bash
+bash linux/mango/setup-ubuntu.sh -home
+```
+
+Valitse yksi profiili (`-home` tai `-work`). `--symlinks-only` tekee vain
+käyttäjäkohtaiset linkit ja varmuuskopiot. Varsinainen asennus vaatii sudon
+APT-paketteihin sekä kahteen järjestelmätiedostoon. GDM näyttää valinnan
+kaikille käyttäjille, mutta käynnistin edellyttää käyttäjän omaa Nix-koontia.
+Hallituilla koneilla arvioi myös Nix-palvelu ja vaihtoehtoisen istunnon lukitus.
+
+**Älä käynnistä Mangoa GNOMEn sisältä.** Mango 0.19.18 pysäyttää poistuessaan
+käyttäjän graphical-session.targetin ja voi sulkea koko GNOME-istunnon.
+Tallenna työt, kirjaudu ulos ja valitse käyttäjän valinnan jälkeen rattaasta
+**MangoWC + Noctalia**. Tarkista palkki, Super+Shift+Enter (WezTerm), Super+L
+(lukitus ja avaus) sekä näytönjako. Kotiprofiili sisältää Handyn. Valitse ensimmäisellä
+käynnistyksellä puheentunnistusmalli, joka tukee sanelukieltäsi. Super+H
+aloittaa ja lopettaa sanelun. Työprofiilin oletuskoonti ei sisällä Handyä.
+
+Palaa GNOMEen poistumalla Mangosta Super+Shift+E:llä ja valitsemalla Ubuntu.
+Valinnan voi poistaa poistamalla ylläpitäjänä vain tämän asennuksen tiedostot
+`/usr/share/wayland-sessions/dotfiles-mango.desktop` ja
+`/usr/local/bin/dotfiles-mango-session`. Palauta tarvittaessa numeroidut
+varmuuskopiot ja käyttäjän asetusten backup-tiedostot. Käyttäjän Nix-koonti
+ja APT-paketit jäävät ennalleen.
+
+## Fedora
 
 Erillinen, valinnainen asennus GNOMEn rinnalle. Ei muuta yhteistä bootstrapia.
 Profiili vaaditaan repositorion käytännön vuoksi; tämän lisäosan paketit ovat samat
@@ -143,3 +176,11 @@ joutoajan lukitus päivittyy seuraavassa Mango-istunnossa.
 
 Portaaliasetus koskee vain Mangoa. Näyttöjen resoluutio ja skaalaus käyttävät
 automaattisia oletuksia; säädä tarvittaessa ensimmäisen kirjautumisen jälkeen.
+
+### Sisäisen näytön kirkkaus
+
+Kirkkausnäppäimet muuttavat kirkkautta viisi prosenttiyksikköä kerrallaan.
+`brightness.sh` lukee taustavalon arvot brightnessctl:llä ja käyttää aktiivisen
+istunnon logind-rajapintaa, jos suora kirjoitusoikeus puuttuu. Käyttäjää ei
+tarvitse lisätä video-ryhmään. Päivitä vanhan Ubuntu-asennuksen linkit komennolla
+`bash linux/mango/setup-ubuntu.sh -home --symlinks-only` ja paina Super+R.
