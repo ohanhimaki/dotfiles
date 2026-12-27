@@ -149,7 +149,16 @@ export -f command
 : > "$TEST_LOG"
 bash "$REPO/bootstrap.sh" -work >/dev/null
 rg -Fq "npm install --global --prefix $HOME/.local --engine-strict likec4" "$TEST_LOG"
-unset -f command
+# Ubuntu home isolates LikeC4 from the distro Node version.
+mise() { echo "mise $*" >> "$TEST_LOG"; }
+export -f mise
+: > "$TEST_LOG"
+DOTFILES_MISE_LIKEC4=true bash "$REPO/bootstrap.sh" -work >/dev/null
+rg -Fxq 'mise install node@24' "$TEST_LOG"
+rg -Fxq "mise exec node@24 -- npm install --global --prefix $HOME/.local/share/likec4 --engine-strict likec4" "$TEST_LOG"
+[[ $(readlink "$HOME/.local/bin/likec4") == "$REPO/scripts/likec4" ]]
+unlink "$HOME/.local/bin/likec4"
+unset -f mise command
 for arch in x86_64 arm64; do
     export MOCK_ARCH=$arch
     : > "$TEST_LOG"

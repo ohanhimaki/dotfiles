@@ -76,16 +76,23 @@ case $(uname -m) in
     *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
 esac
 
-# Recover the link for an existing /opt installation, including arm64.
-NVIM_DIR="/opt/nvim-linux-${TOOL_ARCH}"
-if [[ -x "$NVIM_DIR/bin/nvim" && ! -e "$HOME/.local/bin/nvim" && ! -L "$HOME/.local/bin/nvim" ]]; then
-    ln -s "$NVIM_DIR/bin/nvim" "$HOME/.local/bin/nvim"
-fi
-if [[ "$UPDATE" == true ]] || ! has_linux_tool nvim || ! nvim --headless -u NONE -i NONE '+lua if not vim.pack then vim.cmd("cquit 1") end' +qa; then
-    curl -fSL "https://github.com/neovim/neovim/releases/latest/download/nvim-linux-${TOOL_ARCH}.tar.gz" -o "$INSTALL_TMP/nvim.tar.gz"
-    tar -xzf "$INSTALL_TMP/nvim.tar.gz" -C "$INSTALL_TMP"
-    install_nvim_tree "$INSTALL_TMP/nvim-linux-${TOOL_ARCH}" "$NVIM_DIR"
-    ln -sfn "/opt/nvim-linux-${TOOL_ARCH}/bin/nvim" "$HOME/.local/bin/nvim"
+# Opt in once, then keep updates on the same installation path.
+mise_nvim="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims/nvim"
+if [[ ${DOTFILES_MISE_NVIM:-false} == true || $(readlink "$HOME/.local/bin/nvim" || :) == "$mise_nvim" ]]; then
+    source "$DOTFILES_DIR/scripts/mise-nvim.sh"
+    install_mise_nvim "$mise_nvim"
+else
+    # Recover the link for an existing /opt installation, including arm64.
+    NVIM_DIR="/opt/nvim-linux-${TOOL_ARCH}"
+    if [[ -x "$NVIM_DIR/bin/nvim" && ! -e "$HOME/.local/bin/nvim" && ! -L "$HOME/.local/bin/nvim" ]]; then
+        ln -s "$NVIM_DIR/bin/nvim" "$HOME/.local/bin/nvim"
+    fi
+    if [[ "$UPDATE" == true ]] || ! has_linux_tool nvim || ! nvim --headless -u NONE -i NONE '+lua if not vim.pack then vim.cmd("cquit 1") end' +qa; then
+        curl -fSL "https://github.com/neovim/neovim/releases/latest/download/nvim-linux-${TOOL_ARCH}.tar.gz" -o "$INSTALL_TMP/nvim.tar.gz"
+        tar -xzf "$INSTALL_TMP/nvim.tar.gz" -C "$INSTALL_TMP"
+        install_nvim_tree "$INSTALL_TMP/nvim-linux-${TOOL_ARCH}" "$NVIM_DIR"
+        ln -sfn "/opt/nvim-linux-${TOOL_ARCH}/bin/nvim" "$HOME/.local/bin/nvim"
+    fi
 fi
 
 if [[ "$UPDATE" == true ]] || ! has_linux_tool lazygit; then
@@ -131,7 +138,14 @@ fi
 # LikeC4's Neovim plugin needs the CLI for its language server.
 # Keep npm's system-wide prefix untouched and reject unsupported Node versions.
 if [[ "$UPDATE" == true ]] || ! has_linux_tool likec4; then
-    npm install --global --prefix "$HOME/.local" --engine-strict likec4
+    if [[ ${DOTFILES_MISE_LIKEC4:-false} == true || $(readlink "$HOME/.local/bin/likec4" || :) == "$DOTFILES_DIR/scripts/likec4" ]]; then
+        # Ubuntu 26.04's Node 22.22 is too old for LikeC4 1.62.
+        mise install node@24
+        mise exec node@24 -- npm install --global --prefix "$HOME/.local/share/likec4" --engine-strict likec4
+        link_config "$DOTFILES_DIR/scripts/likec4" "$HOME/.local/bin/likec4"
+    else
+        npm install --global --prefix "$HOME/.local" --engine-strict likec4
+    fi
 fi
 
 if [[ "$PROFILE" == home ]]; then

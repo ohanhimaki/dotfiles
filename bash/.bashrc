@@ -8,6 +8,11 @@ case $- in
 *) return ;;
 esac
 
+# Let applications launched from the Nix WezTerm pilot use Ubuntu's EGL drivers.
+if [[ ${TERM_PROGRAM:-} == WezTerm && ${__EGL_VENDOR_LIBRARY_FILENAMES:-} == /nix/store/*-mesa-*/share/glvnd/egl_vendor.d/50_mesa.json ]]; then
+    unset __EGL_VENDOR_LIBRARY_FILENAMES
+fi
+
 # Roslyn/Neovim file watchers need more descriptors for large solutions.
 # Raise only the soft limit; respect a lower hard limit and existing higher limits.
 dotfiles_nofile=$(ulimit -Sn)

@@ -129,3 +129,65 @@ Keep authentication files and tokens outside Git.
 # Explicit standalone Codex update
 bash scripts/install-codex.sh --update
 ```
+
+## Ubuntu pilot with mise
+
+On Ubuntu x86_64 with AMD graphics, set up Nix as described below first.
+Run `bash linux/go-ubuntu.sh -home` for the full installation in GNOME.
+Run directly in an interactive terminal. Piping through `tee` can interfere
+with the VS Code package prompt for the Microsoft APT repository.
+Use `--symlinks-only` for the shared CLI and desktop settings without installing
+packages or changing GNOME preferences. Omit `--desktop=gnome` to preserve the
+current GNOME settings. For CLI tools only,
+use `DOTFILES_MISE_NVIM=true bash bootstrap.sh -home`. Both install packages.
+The home desktop script builds WezTerm from the locked Nixpkgs revision,
+including Mesa for EGL, and links its commands and GNOME launcher through
+~/.local/share/dotfiles-wezterm. The work profile keeps the shared APT defaults.
+Use --update to rebuild from the lock. Updating the lock is a separate step.
+
+Ubuntu 26.04 provides Node 22.22.1, below LikeC4 1.62.0's minimum of
+22.24.0. The Ubuntu home setup installs LikeC4 under ~/.local/share/likec4
+and uses mise exec node@24 for that command only. The system Node remains
+the default. Verify with `node --version` and `likec4 --version`.
+
+The pilot installs mise from https://mise.run if missing and sets the user's
+global Neovim selection to latest. It needs network access. After checking
+vim.pack it backs up an existing ~/.local/bin/nvim and links the mise shim
+there. Subsequent runs detect the link, including --update. No general shell
+activation is needed. Check with `type -a nvim` and `nvim --version` in a new Bash.
+Without opt-in or this link the original /opt installation path remains in use.
+
+### Ubuntu 26.04 desktop pilot with Nix (x86_64)
+
+The optional home pilot uses Nix for MangoWC and Noctalia. The locked Nixpkgs
+revision supplies wlroots and SceneFX without replacing Ubuntu libraries.
+The build alone leaves GDM unchanged. For the optional login entry, follow the
+[Mango Ubuntu setup](mango/README.md). Never start Mango from inside GNOME.
+
+An administrator installs the Ubuntu packages and grants the selected user
+daemon access. Run from that user's terminal, then log out and back in.
+
+```bash
+sudo apt install nix-bin nix-setup-systemd
+sudo adduser "$USER" nix-users
+```
+
+From the repository root, build the home desktop including Handy. Use #default instead of #home to omit Handy.
+The flags enable flakes only for these commands. Nix fetches the locked source
+from GitHub and normally downloads binaries from cache.nixos.org into /nix/store.
+
+```bash
+desktop="$HOME/.local/share/dotfiles-desktop"
+mkdir -p "$HOME/.local/share"
+nix --extra-experimental-features 'nix-command flakes' build "path:$PWD/linux/nix#home" --out-link "$desktop"
+"$desktop/bin/mango" -c "$PWD/linux/mango/config.conf" -p
+"$desktop/bin/noctalia" --version
+"$desktop/bin/noctalia" config validate "$PWD/linux/noctalia"
+```
+
+To update, run `nix --extra-experimental-features 'nix-command flakes' flake update --flake "path:$PWD/linux/nix"`,
+review flake.lock and rebuild. To roll back, restore the previous lock and rebuild.
+To detach the pilot, unlink only the dotfiles-desktop symlink. This leaves the
+shared Nix store and service intact. Administrators can revoke access with
+`sudo deluser "$USER" nix-users` followed by a new login. For managed devices,
+review daemon access, external sources and responsibility for lock updates first.

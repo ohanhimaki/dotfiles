@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec mise exec node@24 -- "$HOME/.local/share/likec4/bin/likec4" "$@"

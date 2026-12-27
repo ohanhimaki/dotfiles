@@ -27,7 +27,16 @@ fi
 INSTALL_TMP=$(mktemp -d)
 trap 'rm -rf -- "$INSTALL_TMP"' EXIT
 sudo apt-get install -y flatpak fontconfig dconf-cli playerctl brightnessctl gpg wl-clipboard
-if ! command -v wezterm >/dev/null 2>&1; then
+wezterm_root="$HOME/.local/share/dotfiles-wezterm"
+if [[ ${DOTFILES_NIX_WEZTERM:-false} == true || $(readlink "$HOME/.local/bin/wezterm" || :) == "$wezterm_root/bin/wezterm" ]]; then
+    nix --extra-experimental-features 'nix-command flakes' build \
+        "path:$DOTFILES_DIR/linux/nix#wezterm" --out-link "$wezterm_root"
+    for exe in wezterm wezterm-gui; do
+        link_config "$wezterm_root/bin/$exe" "$HOME/.local/bin/$exe"
+    done
+    launcher=org.wezfurlong.wezterm.desktop
+    link_config "$wezterm_root/share/applications/$launcher" "$HOME/.local/share/applications/$launcher"
+elif ! command -v wezterm >/dev/null 2>&1; then
     curl -fsSL https://apt.fury.io/wez/gpg.key -o "$INSTALL_TMP/wezterm.key"
     sudo gpg --yes --dearmor -o /usr/share/keyrings/wezterm-fury.gpg "$INSTALL_TMP/wezterm.key"
     sudo chmod 644 /usr/share/keyrings/wezterm-fury.gpg
