@@ -1,5 +1,28 @@
 # Dotfiles-repositorion ylläpito
 
+## Linux-työympäristöjen tavoitteet
+
+Suunnittele kaikki Linux-asennukset ja asetukset niin, että ne soveltuvat
+turvalliseen käyttöön myös organisaatioiden hallituilla työasemilla.
+Samat tietoturvan ja ylläpidettävyyden periaatteet koskevat sekä `-home`-
+että `-work`-profiilia ensimmäisestä kokeilusta lähtien.
+
+- Käytä vain toiminnon edellyttämiä oikeuksia. Suosi järjestelmän omia käyttöoikeusmekanismeja ja luotettavia, ylläpidettyjä ohjelmistolähteitä.
+- Tee muutoksista toistettavia ja peruttavia. Kerro, mitä asennus muuttaa, mitä oikeuksia se tarvitsee ja miten ratkaisu päivitetään tai poistetaan.
+- Tuo esiin organisaatiokohtaista arviointia vaativat valinnat, kuten ulkopuoliset pakettilähteet ja laajat käyttöoikeudet.
+
+## Julkinen repositorio
+
+Tämä repositorio on julkinen. Tarkista ennen jokaista committia indeksiin
+lisätyt muutokset, myös uudet tiedostot, sekä commitin tekijätiedot.
+Huomioi erityisesti henkilötiedot, organisaatioiden sisäiset tiedot,
+konekohtaiset tunnisteet ja lokit.
+
+Jos tiedon julkaiseminen voisi myöhemmin harmittaa, varoita käyttäjää
+ennen committia. Kerro, missä riski on ja mitä julkaisu paljastaisi,
+toistamatta arkaluonteista sisältöä. Rajaa epäselvä sisältö pois tai
+pyydä käyttäjältä päätös. Pidä salaisuudet aina Gitin ulkopuolella.
+
 ## Muutostyö
 
 - Kun aloitat tai jatkat monivaiheista työtä, noudata `*-ohan`-prosessiskillien [muutoskäytäntöä](ai-hommat/.agents/skills/change-management-ohan/SKILL.md). Kirjaa hyväksytty rajaus ja tehtävien tila tiedostoon `docs/muutokset/YYYY-MM-DD-aihe.md`. Työn aikaisen muistion voi tallentaa Gitiin, jotta työtä voi jatkaa toisella koneella. Pieni kertakorjaus ei tarvitse muistiota.
