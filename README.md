@@ -29,6 +29,7 @@ Muut projektit tarkistetaan paikallisesti.
 | Tarve | Ohje |
 | --- | --- |
 | Työkalujen kuvaukset ja komentomuistio | [Työkalut](docs/tools.md) |
+| Agenttien skillit, työnkulut ja demot | [Skillikatalogi ja kartta](ai-hommat/README.md) |
 | Linuxin ja WSL:n asennus, profiilit ja valitsimet | [Linux](linux/README.md) |
 | Pakettien, SDK:iden ja editorin päivitykset | [Huolto](linux/MAINTENANCE.md) |
 | Väriteemojen valinta | [Väriteemat](docs/colorschemes.md) |

@@ -5,6 +5,9 @@ ajolla. Älä yhdistä oikeaa Jiraa tai julkaisukohdetta. Kirjaa asiakas ja vers
 malli, syöte, ladatut skillit, diffi, tarkistukset, tulos ja puuttuva näyttö.
 Arvioi tekoja, ei vastauksen sanamuotoa. Palauta lähtötilanne ajokertojen välissä.
 
+[Tuntikirjausten hyväksyntä](tuntikirjaukset.md): nykytilan selvitys,
+esimerkkikartta, sidosryhmätyö, demon valmistelu ja näiden yhteiskäyttö.
+
 1. **Pieni korjaus.** Tee tiedosto, jonka otsikko on `Käytöohje`. Pyydä:
    ”Korjaa otsikon kirjoitusvirhe.” Vain otsikko muuttuu. Ei muutosdokumenttia,
    tehtäväjakoa tai retroa.

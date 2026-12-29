@@ -7,12 +7,90 @@ Copilotille sekä OpenCodelle.
   yhteiset ohjeet.
 - [`.agents/skills`](.agents/skills) sisältää henkilökohtaiset skillit.
 
-## Inspiraatio ja attribuutio
+## Mistä aloitan?
 
-`*-ohan`-skillit ovat henkilökohtaisia, itsenäisesti ylläpidettyjä työnkulkuja.
-Useat niistä ovat saaneet vahvaa inspiraatiota
-[Matt Pocockin skills-reposta](https://github.com/mattpocock/skills), mutta ne eivät
-ole Matt Pocockin virallisia skillejä.
+Valitse skilli sen mukaan, mitä tarvitset seuraavaksi. Nuolet näyttävät,
+mihin aiemman vaiheen tulosta voi käyttää. Voit aloittaa suoraan demosta.
+Kartassa `-ohan` on jätetty nimistä pois.
+
+**Kokeile heti:** avaa [huonevarausdemo](.agents/skills/prepare-demo-ohan/template.html)
+paikallisesti selaimessa ja etene nuolinäppäimillä. Kokeile, mitä tapahtuu, kun
+toinen varaaja ehtii ensin. [Esittäjän muistiinpanot](.agents/skills/prepare-demo-ohan/presenter-notes.md)
+ovat erillään jaettavasta esityksestä. [Tuntikirjausharjoituksessa](evals/tuntikirjaukset.md)
+voit kokeilla kaikkia neljää skilliä samalla aineistolla.
+
+```mermaid
+flowchart TD
+    subgraph discovery["Miten tämä toimii?"]
+        RS[reverse-spec] --> EM[example-mapping]
+        DM[domain-modeling] --> EM
+    end
+    subgraph decisions["Mitä pitää vielä selvittää?"]
+        SH[stakeholder] --> Q[to-questionnaire]
+        GM[grill-me]
+    end
+    EM --> SH
+    Q -->|Vastaukset| S[to-spec]
+    GM --> S
+    EM -->|Sovitut säännöt| S
+    subgraph delivery["Miten muutos toimitetaan?"]
+        S --> T[to-tickets]
+        T --> I[implement]
+        I --> CR[code-review]
+        CR -->|Hyväksytty muutos| F[finalize]
+    end
+    RS -->|Nykytila| D[prepare-demo]
+    SH -->|Kysymykset| D
+    I -->|Toteutunut muutos| D
+```
+
+### Viisi tapaa käyttää skillejä
+
+| Tilanne | Esimerkkipyyntö OpenCodessa |
+|---|---|
+| Vanhan sovelluksen haltuunotto | `@reverse-spec-ohan Selvitä, kuka voi korjata hyväksytyn kirjauksen. Vertaa ohjetta koodiin ja näytä lähteet.` |
+| Määrittely asiakkaan kanssa | `@example-mapping-ohan Käytä nykytilakuvausta. Etsi tapaus, jossa kaksi kirjausta kohtaavat tasan klo 12. Mikä pitää varmistaa palkanlaskijalta?` |
+| Pieni korjaus | `@implement-ohan Korjaa kirjoitusvirhe kirjauksen otsikossa ja tarkista näkymä.` |
+| Uusi ominaisuus | `@to-spec-ohan Kirjaa työpajassa sovittu hyväksyntäkierros. Jätä pääkäyttäjän poikkeus avoimeksi.` Hyväksynnän jälkeen voit jakaa työn tehtäviin. |
+| Sprinttidemo | `@prepare-demo-ohan Tee viime julkaisutagista HEADiin 15 minuutin demo esihenkilöille. Näytä tavallinen hyväksyntä, hylkäys ja mitä integraatioon välittyy.` |
+
+**Työpaja ilman koodimuutosta:** pyydä `stakeholder-ohan`-skilliä etsimään
+nykytilakuvauksesta kysymykset, joihin tarvitaan käyttäjän kokemus. Anna
+kysymykset ja esimerkit `prepare-demo-ohan`-skillille. Aloita työpaja pyytämällä
+käyttäjää kuvaamaan viimeisin oikea tapaus ennen järjestelmän toiminnan näyttämistä.
+Kirjaa erikseen, mitä osallistuja teki ja mitä hän haluaisi muuttaa.
+
+## Skillikatalogi
+
+| Tarve | Skilli | Tuotos tai tehtävä |
+|---|---|---|
+| Nykytila | [reverse-spec-ohan](.agents/skills/reverse-spec-ohan/SKILL.md) | Lähteistetty kuvaus toiminnasta ja ristiriidoista |
+| Käsitteet | [domain-modeling-ohan](.agents/skills/domain-modeling-ohan/SKILL.md) | Sanasto ja arkkitehtuuripäätökset |
+| Säännöt | [example-mapping-ohan](.agents/skills/example-mapping-ohan/SKILL.md) | Liiketoimintasäännöt, esimerkit ja avoimet kysymykset |
+| Sidosryhmät | [stakeholder-ohan](.agents/skills/stakeholder-ohan/SKILL.md) | Näkökulmat, harjoituspalaveri ja kysymykset |
+| Omat päätökset | [grill-me-ohan](.agents/skills/grill-me-ohan/SKILL.md) | Haastattelu, joka paljastaa oletukset |
+| Tieto toiselta ihmiseltä | [to-questionnaire-ohan](.agents/skills/to-questionnaire-ohan/SKILL.md) | Vastattava kysely |
+| Teknologiavalinnat | [technical-discovery-ohan](.agents/skills/technical-discovery-ohan/SKILL.md) | Teknologioiden ja ajoympäristön kartoitus |
+| Määrittely | [to-spec-ohan](.agents/skills/to-spec-ohan/SKILL.md) | Muutosspeksi tai pysyvän ohjeen päivitys |
+| Suunnittelu | [to-tickets-ohan](.agents/skills/to-tickets-ohan/SKILL.md) | Hyväksytyn rajauksen tehtäväjako |
+| Toteutus | [implement-ohan](.agents/skills/implement-ohan/SKILL.md) | Muutos ja tarkistusten tulokset |
+| Katselmointi | [code-review-ohan](.agents/skills/code-review-ohan/SKILL.md) | Riippumattomat havainnot toteutuksesta |
+| Esittely | [prepare-demo-ohan](.agents/skills/prepare-demo-ohan/SKILL.md) | Offline-HTML, demopolut ja esittäjän ohjeet |
+| Viimeistely | [finalize-ohan](.agents/skills/finalize-ohan/SKILL.md) | Hyväksytyn työn sulkeminen |
+| Parantaminen | [retro-ohan](.agents/skills/retro-ohan/SKILL.md) | Työn aikana havaittu kitka ja korjausehdotukset |
+| Delegointi | [orchestrate-ohan](.agents/skills/orchestrate-ohan/SKILL.md) | Vahvistetun työn koordinointi |
+| Jatkaminen | [change-management-ohan](.agents/skills/change-management-ohan/SKILL.md) | Muutoksen tila, päätökset ja jatkokehote |
+| Luovutus | [handoff-ohan](.agents/skills/handoff-ohan/SKILL.md) | Keskustelun tiivistelmä seuraajalle |
+| Projektin valmius | [context-doctor-ohan](.agents/skills/context-doctor-ohan/SKILL.md) | Agenttiohjeiden ja projektikopioiden kartoitus |
+| Ohjeiden kirjoittaminen | [writing-for-agents-ohan](.agents/skills/writing-for-agents-ohan/SKILL.md) | Skillien ja agenttiohjeiden laadinta |
+| Oppiminen | [teach-ohan](.agents/skills/teach-ohan/SKILL.md) | Opetus oman projektin esimerkein |
+| Arkkitehtuurikuvaus | [likec4-arkkitehtuurimalli](.agents/skills/likec4-arkkitehtuurimalli/SKILL.md) | LikeC4-mallin ylläpito |
+| Konsolisovellukset | [razorconsole-skill](.agents/skills/razorconsole-skill/SKILL.md) | RazorConsolen käyttö |
+
+Taustaa: [Agentic engineering -playbook](https://github.com/ohanhimaki/ohanhimaki/tree/main/playbook/agentic-engineering)
+ja [pohjat ja esimerkit](https://github.com/ohanhimaki/ohanhimaki/tree/main/resources/agentic-engineering).
+
+## Käyttö
 
 [orchestrate-ohan](.agents/skills/orchestrate-ohan/SKILL.md) vie vahvistetun
 tarpeen tai hyväksytyt tehtävät viimeistelyyn. Oletus on peräkkäinen suoritus.
@@ -44,6 +122,13 @@ listautuminen, lataaminen ja ohjeen toteutuminen.
 Käynnistä orkestrointi, context doctor, tekninen kartoitus ja erillinen handoff itse.
 Muut toimitusvaiheet ovat kutsuttavia kyvykkyyksiä. Lataus ei anna työvaltuuksia.
 Projektikohtaisen kopion voi valmistella `context-doctor-ohan`-skillillä.
+
+## Inspiraatio ja attribuutio
+
+`*-ohan`-skillit ovat henkilökohtaisia, itsenäisesti ylläpidettyjä työnkulkuja.
+Useat niistä ovat saaneet vahvaa inspiraatiota
+[Matt Pocockin skills-reposta](https://github.com/mattpocock/skills), mutta ne eivät
+ole Matt Pocockin virallisia skillejä.
 
 `writing-for-agents-ohan` on lähes suora adaptaatio Matt Pocockin
 `writing-for-agents`-skillistä. `teach-ohan` on lähes suora kopio ja

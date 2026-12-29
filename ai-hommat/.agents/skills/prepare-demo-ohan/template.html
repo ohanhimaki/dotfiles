@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laituri · Vuoron varaus</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f3eb;--ink:#122f37;--accent:#006953;--card:#fff;--line:#b5cbc5}
+.dark{--bg:#10232c;--ink:#f7f5ea;--accent:#7ae4bf;--card:#193742;--line:#45636a;color-scheme:dark}
+body{margin:auto;padding:2vh 5vw;max-width:1400px;background:var(--bg);color:var(--ink);
+ font:clamp(18px,2.1vw,32px)/1.45 system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+header,footer,.row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+header,footer{font-size:1rem;padding:1rem 0}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line)}
+header strong,progress{margin-right:auto}
+progress{accent-color:var(--accent);height:.5rem;width:25%}
+main{margin:auto 0;padding:4vh 0}
+small,header strong{color:var(--accent);font-weight:750;letter-spacing:.09em;text-transform:uppercase;font-size:.7em}
+header strong{font-size:1rem}
+h1,h2{font-size:clamp(2rem,4.7vw,5rem);line-height:1.08;letter-spacing:-.045em;margin:.4em 0;max-width:22ch;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.6vw,6rem)}
+button{font:inherit;font-weight:600;cursor:pointer;background:transparent;color:inherit;
+ border:1px solid var(--line);border-radius:2rem;padding:.54em 1em}
+button.primary,button:hover:enabled{background:var(--accent);color:var(--bg)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:1em}
+article{background:var(--card);border-radius:1em;padding:1em;border-left:.24em solid var(--accent)}
+b,output{display:block;color:var(--accent);margin-bottom:.3em}
+output{margin:1em 0 0}
+svg{width:100%;max-width:36em;color:var(--accent)}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.88em}
+td,th{padding:.65em .3em;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+@media(max-width:600px){progress{display:none}footer{justify-content:space-between}button{padding:.55em .7em}
+ main{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(2rem,10vw,2.6rem)}}
+@media print{
+ @page{size:A4 landscape;margin:14mm}
+ :root.dark,:root{--bg:white;--ink:black;--accent:#004839;--card:white;color-scheme:light}
+ body,main{display:block;margin:0;padding:0;min-height:0;font-size:17pt}
+ header,footer,button{display:none}
+ section[hidden],section{display:block!important;break-after:page}
+ section:last-child{break-after:auto}
+ h1,h2{font-size:36pt}
+}
+</style>
+<header>
+ <strong>Laituri / Kuvitteellinen demo</strong>
+ <button id="theme" aria-pressed="false">Tumma teema</button>
+ <button id="full">Koko näyttö</button>
+ <button id="printDeck">Tulosta</button>
+</header>
+<main>
+ <section>
+  <small>Muutos · Tilavaraus</small>
+  <h1>Onko neuvotteluhuone minun?</h1>
+  <div class="grid">
+   <article><b>Ennen</b>Varauspyyntö lähti. Asiakas odotti vastausta sähköpostiin.</article>
+   <article><b>Nyt</b>Asiakas saa heti vahvistuksen tai ehdotuksen vapaasta ajasta.</article>
+  </div>
+ </section>
+ <section hidden data-time="10">
+  <small>Polku A · Simulaatio</small>
+  <h2>Varaa vapaa vuoro</h2>
+  <article>Huone Aava · Tiistai klo 10–11
+   <p>Kalenterissa on tilaa.</p>
+   <div class="row"><button class="primary">Varaa klo 10</button><button>Aloita alusta</button></div>
+   <output>Ei vielä varausta.</output>
+  </article>
+ </section>
+ <section hidden data-time="11" data-busy="11">
+  <small>Polku B · Simulaatio</small>
+  <h2>Toinen ehti ensin</h2>
+  <article>Huone Aava · Tiistai klo 11–12
+   <p>Toinen asiakas varasi vuoron, kun kalenteri oli jo auki.</p>
+   <div class="row"><button class="primary">Varaa klo 11</button><button>Aloita alusta</button></div>
+   <output>Ei vielä varausta.</output>
+  </article>
+ </section>
+ <section hidden>
+  <small>Pinnan alla</small>
+  <h2>Ratkaisu syntyy varaushetkellä</h2>
+  <svg viewBox="0 0 600 154" role="img" aria-label="Varauspyyntö johtaa tarkistukseen. Vapaa aika vahvistetaan, varatulle ehdotetaan vaihtoehtoa.">
+   <g fill="none" stroke="currentColor" stroke-width="2">
+    <rect x="2" y="49" width="130" height="56" rx="14"/>
+    <path d="M132 77H195l-9-7m9 7-9 7M337 77H370V32H410l-9-7m9 7-9 7M370 77V122H410l-9-7m9 7-9 7"/>
+    <rect x="200" y="49" width="137" height="56" rx="14"/>
+    <rect x="415" y="4" width="182" height="56" rx="14"/>
+    <rect x="415" y="94" width="182" height="56" rx="14"/>
+   </g>
+   <g fill="currentColor" font-size="22" text-anchor="middle">
+    <text x="67" y="84">Pyyntö</text><text x="268" y="84">Vapaa?</text>
+    <text x="506" y="39">Kyllä: vahvista</text><text x="506" y="129">Ei: ehdota</text>
+   </g>
+  </svg>
+  <p>Demo vertaa valittua aikaa selaimessa olevaan tietoon. Palvelinyhteyttä ei ole.</p>
+ </section>
+ <section hidden>
+  <small>Liiketoimintasäännöt</small>
+  <h2>Yksi huone, yksi varaaja</h2>
+  <table>
+   <thead><tr><th>Aika</th><th>Ehto</th><th>Tulos</th></tr></thead>
+   <tbody>
+    <tr><td>10–11</td><td>Vapaa</td><td>Vahvista varaus.</td></tr>
+    <tr><td>11–12</td><td>Varattu</td><td>Hylkää pyyntö. Ehdota klo 12.</td></tr>
+    <tr><td>12–13</td><td>Vapaa ja asiakas hyväksyy</td><td>Vahvista uusi aika.</td></tr>
+   </tbody>
+  </table>
+ </section>
+ <section hidden>
+  <small>Ennakoidut kysymykset · Näyttö ja rajat</small>
+  <h2>Mitä demo osoittaa?</h2>
+  <div class="grid">
+   <article><b>Tuki: Mistä näen onnistumisen?</b>Polku A näyttää vahvistetun ajan. Tieto katoaa sivun päivityksessä.</article>
+   <article><b>Omistaja: Estyykö tuplavaraus?</b>Polku B hylkää varatun ajan. Samanaikaiset pyynnöt pitää vielä testata palvelimella.</article>
+  </div>
+ </section>
+ <section hidden>
+  <small>Avoimet kysymykset sinulle</small>
+  <h2>Miten jatketaan, jos aika meni?</h2>
+  <p>Ehdotetaanko seuraavaa aikaa samassa huoneessa vai samaa aikaa toisessa huoneessa?</p>
+  <article><b>Valinta ohjaa hakua.</b>Kumpi joustaa asiakkaillasi useammin: aika vai paikka?</article>
+ </section>
+</main>
+<footer>
+ <span aria-live="polite" id="counter"></span><progress></progress>
+ <button id="prev">← Edellinen</button><button class="primary" id="next">Seuraava →</button>
+</footer>
+<script>
+const $ = selector => document.querySelector(selector);
+for (const slide of document.querySelectorAll('[data-time]')) {
+  const [book, reset] = slide.querySelectorAll('button');
+  const message = slide.querySelector('output');
+  let time;
+  function choose(hour) {
+    time = hour;
+    book.disabled = false;
+    book.textContent = `Varaa klo ${time}`;
+  }
+  book.onclick = function reserve() {
+    if (time === slide.dataset.busy) {
+      message.textContent = 'Klo 11 on varattu. Klo 12 on vapaa.';
+      choose('12');
+    } else {
+      message.textContent = `Varaus vahvistettu klo ${time}–${Number(time)+1}.`;
+      book.disabled = true;
+    }
+  };
+  reset.onclick = () => {
+    choose(slide.dataset.time);
+    message.textContent = 'Ei vielä varausta.';
+  };
+  reset.click();
+}
+const slides = [...document.querySelectorAll('section')];
+const last = slides.length - 1;
+let index = 0;
+function show(n) {
+  index = Math.max(0, Math.min(last, n));
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  $('#counter').textContent = `${index+1} / ${slides.length}`;
+  $('progress').max = slides.length;
+  $('progress').value = index+1;
+  $('#prev').disabled = index === 0;
+  $('#next').disabled = index === last;
+  window.scrollTo(0,0);
+}
+$('#prev').onclick = () => show(index-1);
+$('#next').onclick = () => show(index+1);
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const keys = {ArrowLeft:index-1, ArrowRight:index+1, Home:0, End:last};
+  if (Object.hasOwn(keys,event.key)) {
+    event.preventDefault();
+    show(keys[event.key]);
+  }
+});
+$('#theme').onclick = event => event.currentTarget.setAttribute('aria-pressed',
+  document.documentElement.classList.toggle('dark'));
+$('#full').hidden = !document.fullscreenEnabled;
+$('#full').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch { $('#full').textContent = 'Koko näyttö estetty'; }
+};
+document.onfullscreenchange = () => {
+  $('#full').textContent = document.fullscreenElement ? 'Poistu koko näytöstä' : 'Koko näyttö';
+};
+$('#printDeck').onclick = () => window.print();
+show(0);
+</script>
+</html>
