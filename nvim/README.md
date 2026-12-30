@@ -35,6 +35,14 @@ rajauksen.
 | `<Tab>` | Valitse seuraavaan vaiheeseen siirrettävät tiedostot |
 | `<C-x>` | Vaihda hakutilaa jättäen valitut tiedostot pois |
 
+## Python
+
+Pyright antaa tyyppitarkistuksen, hoverin ja navigoinnin. Ruff toimii
+lisäksi kielipalvelimena (lint ja quick fixit) sekä Conformin formatterina
+(`ruff_organize_imports` + `ruff_format`, `<leader>fm`). Pyright käyttää
+projektin juuren `.venv`- tai `venv`-tulkkia, jos sellainen löytyy; muuten
+`PATH`:n Pythonia. Asetukset luetaan `pyproject.toml`:sta normaalisti.
+
 ## Debuggaus
 
 

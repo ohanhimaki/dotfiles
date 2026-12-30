@@ -4,8 +4,34 @@ local servers = {
   "html",
   "jsonls",
   "markdown_oxide",
-  "pyright",
   "tailwindcss",
+  pyright = {
+    settings = {
+      -- Ruff hoitaa importtien järjestämisen.
+      pyright = { disableOrganizeImports = true },
+    },
+    before_init = function(_, config)
+      if not config.root_dir then
+        return
+      end
+      local bin = vim.fn.has("win32") == 1 and "Scripts/python.exe" or "bin/python"
+      for _, venv in ipairs({ ".venv", "venv" }) do
+        local python = vim.fs.joinpath(config.root_dir, venv, bin)
+        if vim.uv.fs_stat(python) then
+          config.settings.python = vim.tbl_deep_extend("force", config.settings.python or {}, {
+            pythonPath = python,
+          })
+          return
+        end
+      end
+    end,
+  },
+  ruff = {
+    on_attach = function(client)
+      -- Pyright antaa hover-tiedot.
+      client.server_capabilities.hoverProvider = false
+    end,
+  },
   lua_ls = {
     root_markers = { ".git", ".luarc.json", ".luarc.jsonc", "stylua.toml" },
     settings = {
@@ -53,6 +79,7 @@ local mason_servers = {
   "lua_ls",
   "markdown_oxide",
   "pyright",
+  "ruff",
   "tailwindcss",
   "ts_ls",
 }
@@ -122,7 +149,6 @@ return {
             "netcoredbg",
             "prettier",
             "roslyn",
-            "ruff",
             "stylua",
             "xmlformatter",
           },

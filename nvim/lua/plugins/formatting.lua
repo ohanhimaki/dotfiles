@@ -30,6 +30,7 @@ return {
         jsonc = { "prettier" },
         lua = { "stylua" },
         markdown = { "prettier" },
+        python = { "ruff_organize_imports", "ruff_format" },
         typescript = { "prettier" },
         typescriptreact = { "prettier" },
       },
