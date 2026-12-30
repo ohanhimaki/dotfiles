@@ -162,6 +162,29 @@ Create-SymlinkSafe "ai-hommat\shared-instructions.md" "{HOME}/.codex/AGENTS.md"
 Create-SymlinkSafe "ai-hommat\shared-instructions.md" "{HOME}/.copilot/copilot-instructions.md"
 Create-SymlinkSafe "ai-hommat\shared-instructions.md" "{HOME}/.claude/CLAUDE.md"
 
+# Claude Code ei lue ~/.agents/skills-polkua. Linkitetään jokainen skilli erikseen,
+# koska ~/.claude/skills sisältää myös Clauden omat synced- ja .trash-hakemistot.
+# Vanhat kopiot siirretään skillihakemiston ulkopuolelle, ettei Claude lataa niitä kahdesti.
+$claudeSkills = "$HOME/.claude/skills"
+$skillBackup = "$HOME/.claude/skills-backup-" + (Get-Date -Format "yyyyMMddHHmmss")
+foreach ($skill in Get-ChildItem -Directory "$dotfilesRoot/ai-hommat/.agents/skills") {
+    $target = Join-Path $claudeSkills $skill.Name
+    $item = Get-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+    if ($item -and $item.LinkType -ne 'SymbolicLink') {
+        New-Item -ItemType Directory -Force $skillBackup | Out-Null
+        Write-Host "  ➔ Moving existing $($skill.Name) to $skillBackup" -ForegroundColor Cyan
+        Move-Item -LiteralPath $target -Destination $skillBackup
+    }
+    Create-SymlinkSafe "ai-hommat/.agents/skills/$($skill.Name)" $target
+}
+# Reposta poistettujen skillien rikkinäiset linkit pois
+Get-ChildItem -Force $claudeSkills -ErrorAction SilentlyContinue | Where-Object {
+    $_.LinkType -eq 'SymbolicLink' -and $_.LinkTarget -like "$dotfilesRoot*" -and -not (Test-Path -LiteralPath $_.LinkTarget)
+} | ForEach-Object {
+    Write-Host "  ➔ Removing stale skill link: $($_.Name)" -ForegroundColor Gray
+    Remove-Item -LiteralPath $_.FullName
+}
+
 Create-SymlinkSafe "yazi" "{APPDATA}/yazi"
 
 # Projects-kansio: yazin "gp" (cd ~/projects) toimii samoin ku Linuxilla

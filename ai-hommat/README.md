@@ -79,6 +79,7 @@ Kirjaa erikseen, mitä osallistuja teki ja mitä hän haluaisi muuttaa.
 | Viimeistely | [finalize-ohan](.agents/skills/finalize-ohan/SKILL.md) | Hyväksytyn työn sulkeminen |
 | Parantaminen | [retro-ohan](.agents/skills/retro-ohan/SKILL.md) | Työn aikana havaittu kitka ja korjausehdotukset |
 | Delegointi | [orchestrate-ohan](.agents/skills/orchestrate-ohan/SKILL.md) | Vahvistetun työn koordinointi |
+| Tauon ajaksi | [coffee-break-ohan](.agents/skills/coffee-break-ohan/SKILL.md) | Itsenäinen jatko, kysymykset koottuna yhteen raporttiin |
 | Jatkaminen | [change-management-ohan](.agents/skills/change-management-ohan/SKILL.md) | Muutoksen tila, päätökset ja jatkokehote |
 | Luovutus | [handoff-ohan](.agents/skills/handoff-ohan/SKILL.md) | Keskustelun tiivistelmä seuraajalle |
 | Projektin valmius | [context-doctor-ohan](.agents/skills/context-doctor-ohan/SKILL.md) | Agenttiohjeiden ja projektikopioiden kartoitus |
@@ -109,9 +110,12 @@ Esimerkki: `@orchestrate-ohan Lue docs/muutokset/vienti.md ja toteuta vahvistett
 
 Dotfiles linkittää `~/.agents/skills/`-polun osana `.agents`-hakemistoa.
 Codex ja OpenCode löytävät myös projektin `.agents/skills/`-hakemiston.
-Claude Codea varten linkitä tai kopioi tarvittavat skillihakemistot riippuvuuksineen
-erikseen `~/.claude/skills/`- tai projektin `.claude/skills/`-hakemistoon.
-Säilytä olemassa olevat skillit. OpenCode lukee myös Claude-polkuja, joten
+Claude Code ei lue `~/.agents/skills/`-polkua, joten linkitys linkittää jokaisen
+skillin erikseen `~/.claude/skills/`-hakemistoon. Koko hakemistoa ei linkitetä, koska
+siellä ovat myös Clauden omat `synced/`- ja `.trash/`-hakemistot. Vanhat kopiot
+siirretään hakemistoon `~/.claude/skills-backup-<aika>/`. Uusi skilli näkyy
+Claude Codessa, kun linkitys ajetaan uudelleen. Projektikohtaiset skillit kuuluvat
+projektin `.claude/skills/`-hakemistoon. OpenCode lukee myös Claude-polkuja, joten
 varmista, etteivät saman tunnisteen eri kopiot poikkea toisistaan.
 
 OpenCodessa ja Claude Codessa agentti käyttää skill-työkalua.
@@ -119,7 +123,7 @@ OpenCodessa ja Claude Codessa agentti käyttää skill-työkalua.
 ohjaa lukemaan luettelon osoittaman `SKILL.md`:n kokonaan. Erota tarkistuksissa
 listautuminen, lataaminen ja ohjeen toteutuminen.
 
-Käynnistä orkestrointi, context doctor, tekninen kartoitus ja erillinen handoff itse.
+Käynnistä orkestrointi, kahvitauko, context doctor, tekninen kartoitus ja erillinen handoff itse.
 Muut toimitusvaiheet ovat kutsuttavia kyvykkyyksiä. Lataus ei anna työvaltuuksia.
 Projektikohtaisen kopion voi valmistella `context-doctor-ohan`-skillillä.
 

@@ -26,6 +26,7 @@ link_config "$DOTFILES_DIR/ai-hommat/.agents" "$HOME/.agents"
 link_config "$DOTFILES_DIR/ai-hommat/shared-instructions.md" "$HOME/.codex/AGENTS.md"
 link_config "$DOTFILES_DIR/ai-hommat/shared-instructions.md" "$HOME/.copilot/copilot-instructions.md"
 link_config "$DOTFILES_DIR/ai-hommat/shared-instructions.md" "$HOME/.claude/CLAUDE.md"
+link_claude_skills "$DOTFILES_DIR/ai-hommat/.agents/skills" "$HOME/.claude/skills"
 
 if [[ "$SYMLINKS_ONLY" == true ]]; then
     echo "Shared configs linked for $PROFILE. Tool installation skipped."
@@ -146,9 +147,7 @@ if [[ "$UPDATE" == true ]] || ! has_linux_tool likec4; then
 fi
 
 if [[ "$PROFILE" == home ]]; then
-    CODEX_ARGS=()
-    if [[ "$UPDATE" == true ]]; then CODEX_ARGS+=(--update); fi
-    bash "$DOTFILES_DIR/scripts/install-codex.sh" "${CODEX_ARGS[@]}"
+    install_codex
 else
     echo "Work profile: Codex installation skipped."
 fi

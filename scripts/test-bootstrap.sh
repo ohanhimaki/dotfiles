@@ -43,6 +43,9 @@ for target in "${AI_TARGETS[@]}"; do
     printf 'original %s\n' "$target" > "$HOME/$target"
 done
 printf 'keep settings\n' > "$HOME/.claude/settings.json"
+mkdir -p "$HOME/.claude/skills/implement-ohan" "$HOME/.claude/skills/synced"
+printf 'old copy\n' > "$HOME/.claude/skills/implement-ohan/SKILL.md"
+ln -s "$REPO/ai-hommat/.agents/skills/removed-ohan" "$HOME/.claude/skills/removed-ohan"
 mkdir -p "$HOME/.config/herdr"
 printf 'original herdr\n' > "$HOME/.config/herdr/config.toml"
 printf 'keep session\n' > "$HOME/.config/herdr/session.json"
@@ -63,6 +66,10 @@ for target in "${AI_TARGETS[@]}"; do
     [[ $(cat "${backups[0]}") == "original $target" ]]
 done
 [[ $(cat "$HOME/.claude/settings.json") == 'keep settings' ]]
+# Claude skills: per-skill links, copies moved out of the skills dir, Claude's own entries kept.
+[[ $(readlink "$HOME/.claude/skills/implement-ohan") == "$REPO/ai-hommat/.agents/skills/implement-ohan" ]]
+[[ $(cat "$HOME"/.claude/skills-backup-*/implement-ohan/SKILL.md) == 'old copy' ]]
+[[ -d "$HOME/.claude/skills/synced" && ! -L "$HOME/.claude/skills/removed-ohan" ]]
 [[ $(readlink "$HOME/.config/herdr/config.toml") == "$REPO/herdr/config.toml" ]]
 cmp "$HOME/.config/herdr/config.toml" "$REPO/herdr/config.toml"
 herdr_backups=("$HOME/.config/herdr/config.toml".backup.*)
@@ -203,22 +210,23 @@ bash "$REPO/bootstrap.sh" -work >/dev/null
 rg -q 'yazi-x86_64-unknown-linux-gnu.zip' "$TEST_LOG"
 unset -f command
 
-# Codex home update uses the standalone installer, work leaves it alone.
-mkdir -p "$HOME/.codex/packages/standalone/test/bin" "$HOME/.local/bin"
-printf '#!/bin/sh\necho mock-codex\n' > "$HOME/.codex/packages/standalone/test/bin/codex"
-chmod +x "$HOME/.codex/packages/standalone/test/bin/codex"
-ln -s "$HOME/.codex/packages/standalone/test/bin/codex" "$HOME/.local/bin/codex"
+# Home installs a missing Codex; an existing one updates itself, even with --update.
+: > "$TEST_LOG"
+bash "$REPO/bootstrap.sh" -home >/dev/null
+rg -q 'codex/install.sh' "$TEST_LOG"
+mkdir -p "$HOME/.local/bin"
+printf '#!/bin/sh\necho mock-codex\n' > "$HOME/.local/bin/codex"
+chmod +x "$HOME/.local/bin/codex"
 : > "$TEST_LOG"
 bash "$REPO/bootstrap.sh" -home --update >/dev/null
-rg -q 'codex/install.sh' "$TEST_LOG"
-ln -sfn /usr/bin/true "$HOME/.local/bin/codex"
-if bash "$REPO/scripts/install-codex.sh" --update >/dev/null 2>&1; then exit 1; fi
+! rg -q 'codex/install.sh' "$TEST_LOG"
 
 # Exercise Windows launcher rejection without writing under /mnt.
 command() { if [[ "$*" == '-v codex' ]]; then echo /mnt/c/npm/codex; else builtin command "$@"; fi; }
 if has_linux_tool codex; then exit 1; fi
 unset -f command
 for script in go-mint.sh go-fedora.sh; do
-    if WSL_DISTRO_NAME=Test bash "$REPO/linux/$script" -home --update >/dev/null 2>&1; then exit 1; fi
+    if WSL_DISTRO_NAME=Test bash "$REPO/linux/$script" -home --update >"$TEST_TMP/go.out" 2>&1; then exit 1; fi
+    rg -q 'Use bootstrap.sh inside WSL' "$TEST_TMP/go.out"
 done
 echo 'Bootstrap offline behavior checks passed.'

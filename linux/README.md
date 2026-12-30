@@ -47,7 +47,7 @@ Neovim, lazygit, Yazi, Starship, Node.js/npm, Python, Rust, tree-sitter CLI,
 Node.js uses the distro repository. A missing .NET 10 SDK is installed in `~/.dotnet`.
 Existing compatible standalone tools are skipped by default. `--update` refreshes
 standalone CLI tools, runs `rustup update`, refreshes tree-sitter CLI and the .NET
-10 SDK, and updates standalone Codex only with `-home`. Desktop scripts also
+10 SDK. Codex is installed only when missing and updates itself. Desktop scripts also
 update packaged WezTerm. No full distro/Flatpak upgrade is performed.
 Neovim must provide `vim.pack`; older versions are replaced even in normal setup.
 Existing `/opt/nvim-linux-<arch>` trees are backed up rather than merged.
@@ -124,11 +124,6 @@ Existing backup, update and desktop-specific scripts remain available separately
 
 Open a new terminal and run `gh auth login`. With the home profile, start `codex` to sign in.
 Keep authentication files and tokens outside Git.
-
-```bash
-# Explicit standalone Codex update
-bash scripts/install-codex.sh --update
-```
 
 ## Ubuntu pilot with mise
 

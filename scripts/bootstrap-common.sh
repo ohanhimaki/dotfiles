@@ -103,6 +103,39 @@ ensure_local_gitconfig() {
     fi
 }
 
+# Claude Code does not read ~/.agents/skills. Link each skill separately, since
+# ~/.claude/skills also holds Claude-managed entries (synced, .trash). Real copies
+# move outside the skills directory so Claude never loads a skill twice.
+link_claude_skills() {
+    local source=$1 target=$2 skill dest backup=
+    mkdir -p "$target"
+    for skill in "$source"/*/; do
+        skill=${skill%/}
+        dest="$target/${skill##*/}"
+        if [[ -e "$dest" && ! -L "$dest" ]]; then
+            backup=${backup:-$target-backup-$(date +%Y%m%d-%H%M%S)}
+            mkdir -p "$backup"
+            echo "Moving $dest to $backup"
+            mv -- "$dest" "$backup/"
+        fi
+        ln -sfnT -- "$skill" "$dest"
+    done
+    # Drop links to skills removed from the repository.
+    for dest in "$target"/*; do
+        if [[ -L "$dest" && ! -e "$dest" && $(readlink "$dest") == "$source"/* ]]; then
+            rm -- "$dest"
+        fi
+    done
+}
+
+# Codex updates itself, so only install it when no Linux copy is on PATH.
+# Needs INSTALL_TMP and ~/.local/bin on PATH, as set up by bootstrap.sh.
+install_codex() {
+    has_linux_tool codex && return
+    curl -fsSL https://chatgpt.com/codex/install.sh -o "$INSTALL_TMP/codex-install.sh"
+    CODEX_INSTALL_DIR="$HOME/.local/bin" CODEX_NON_INTERACTIVE=1 sh "$INSTALL_TMP/codex-install.sh"
+}
+
 is_wsl() {
     [[ -n "${WSL_DISTRO_NAME:-}" ]] || [[ $(uname -r) == *[Mm]icrosoft* ]]
 }
