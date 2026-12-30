@@ -76,7 +76,7 @@ Lisävalinnat ja asennusten sisältö: [Linux-ohje](linux/README.md).
 
 ### Git-asetukset
 
-Linkitys vie profiilin jaetun Git-configin polkuun `~/.config/git/config`
+Linkitys vie käyttöjärjestelmän jaetun Git-configin polkuun `~/.config/git/config`
 (tai `$XDG_CONFIG_HOME/git/config`). `~/.gitconfig` on koneen oma tavallinen
 tiedosto, joka ei ole Gitissä. Linkitys luo sen tarvittaessa ja korvaa vanhan
 symlinkin. `git config --global` kirjoittaa siihen, joten Git Credential Managerin
@@ -123,6 +123,11 @@ erikseen. PowerShellin valinnaiset moduulit saat komennolla
 
 Muokkaa asetuksia niiden omissa hakemistoissa. Linkitetyn asetuksen muutos
 sovelluksessa näkyy myös tässä repossa. Katso [Neovimin käyttöohje](nvim/README.md).
+
+Ennen koneenvaihtoa voit pyytää tässä repossa [dotfiles-audit-skilliltä](.agents/skills/dotfiles-audit/SKILL.md)
+koko koneen palautettavuuden tarkistusta tai rajattua vertailua.
+Esimerkiksi `$dotfiles-audit Tarkista, mitä Git-asetuksia jäisi vain tälle koneelle.`
+Skilli raportoi löydökset keskustelussa. Vain erikseen hyväksytyt asetukset siirretään.
 
 Yhteiset AI-ohjeet ja henkilökohtaiset skillit on kuvattu
 [ai-hommat/README.md](ai-hommat/README.md)-tiedostossa.
