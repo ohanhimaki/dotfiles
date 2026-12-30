@@ -1,5 +1,4 @@
 [user]
-	email = ohanhimaki@gmail.com
 	name = Olli Hanhimäki
 [alias]
 	co = checkout
@@ -7,7 +6,6 @@
 	editor = nvim
 	safecrlf = false
 	autocrlf = input
-
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential

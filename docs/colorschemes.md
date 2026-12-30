@@ -2,7 +2,7 @@
 
 ## Tavoite ja rajaus
 
-Terminaali määrittää Gruvboxin taustan (oletus `#000000`) ja ikkunan
+Terminaali määrittää Gruvboxin taustan (oletus `#151515`) ja ikkunan
 peittävyyden. Sovellukset perivät taustan. Valinnat, ponnahdusikkunat ja
 korostetut rivit käyttävät omia taustavärejään.
 Mangon Gruvbox Black -valinta on erillinen terminaalin asetuksista.

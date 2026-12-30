@@ -4,18 +4,6 @@
 
 $ErrorActionPreference = "Stop"
 
-function Confirm-Choice($question) {
-    do {
-        $answer = (Read-Host "$question (y/n)").Trim()
-    } until ($answer -in 'y', 'n')
-    return $answer -eq 'y'
-}
-
-$gitConfig = if (Confirm-Choice "Onko tämä työkone? (y = työ-Git, n = oma Git)") {
-    "git/.gitconfig"
-} else {
-    "git/.gitconfig_personal"
-}
 $dotfilesRoot = $PSScriptRoot
 
 function Create-SymlinkSafe {
@@ -102,7 +90,31 @@ function Create-JunctionSafe {
 
 Write-Host "--- MUODOSTETAAN SYMLINKIT ---" -ForegroundColor Yellow
 
-Create-SymlinkSafe $gitConfig "{HOME}/.gitconfig"
+# Jaettu Git-config XDG-polkuun; ~/.gitconfig jää koneelle, koska
+# `git config --global` (esim. Git Credential Manager) kirjoittaa siihen
+$gitConfigDir = if ($env:XDG_CONFIG_HOME) { "$env:XDG_CONFIG_HOME/git" } else { "{HOME}/.config/git" }
+Create-SymlinkSafe "git/.gitconfig" "$gitConfigDir/config"
+$localGitConfig = "$HOME/.gitconfig"
+$localGitHeader = "# Konekohtaiset Git-asetukset, ei dotfilesissa. Ohittaa jaetun ~/.config/git/config-tiedoston."
+$localItem = Get-Item -LiteralPath $localGitConfig -Force -ErrorAction SilentlyContinue
+if ($localItem -and $localItem.LinkType -eq 'SymbolicLink') {
+    Write-Host "  ➔ Removing old symlink: $localGitConfig" -ForegroundColor Gray
+    Remove-Item -LiteralPath $localGitConfig
+    $localItem = $null
+}
+if ($localItem) {
+    if ((Get-Content -LiteralPath $localGitConfig -TotalCount 1) -ne $localGitHeader) {
+        Write-Host "  = Säilytetään $localGitConfig; sen asetukset ohittavat jaetut" -ForegroundColor Gray
+    }
+} else {
+    Set-Content -LiteralPath $localGitConfig -Value $localGitHeader
+    Write-Host "  √ Luotu konekohtainen $localGitConfig" -ForegroundColor Green
+}
+# Sähköposti riippuu koneesta (työ vai koti), joten se kuuluu paikalliseen tiedostoon
+if ((Get-Command git -ErrorAction SilentlyContinue) -and -not (git config --global user.email)) {
+    $gitEmail = (Read-Host "Gitin sähköposti tälle koneelle (tyhjä = ohita)").Trim()
+    if ($gitEmail) { git config --global user.email $gitEmail }
+}
 
 # PowerShell Profile
 $profileDir = Split-Path $PROFILE.CurrentUserCurrentHost

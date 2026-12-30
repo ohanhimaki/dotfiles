@@ -54,7 +54,7 @@ cd ~/dotfiles
 ### Linux ja WSL
 
 Valitse täsmälleen yksi profiili: `-work` tai `-home`, myös pelkkään linkitykseen.
-Profiili valitsee Linuxin Git-asetukset. Molemmat asentavat kehitys-SDK:t;
+Molemmat profiilit asentavat kehitys-SDK:t;
 Codex asentuu automaattisesti vain home-profiilissa. Profiilin vaihto ei poista ohjelmia.
 
 ```bash
@@ -74,6 +74,20 @@ Olemassa olevat tavalliset asetustiedostot ja hakemistot varmuuskopioidaan ennen
 linkitystä. Symlinkit korvataan. WSL:n työpöytäsovellukset asennetaan Windowsiin.
 Lisävalinnat ja asennusten sisältö: [Linux-ohje](linux/README.md).
 
+### Git-asetukset
+
+Linkitys vie profiilin jaetun Git-configin polkuun `~/.config/git/config`
+(tai `$XDG_CONFIG_HOME/git/config`). `~/.gitconfig` on koneen oma tavallinen
+tiedosto, joka ei ole Gitissä. Linkitys luo sen tarvittaessa ja korvaa vanhan
+symlinkin. `git config --global` kirjoittaa siihen, joten Git Credential Managerin
+ja `gh auth setup-git`in rivit eivät päädy julkiseen repoon. Laita myös
+organisaatiokohtaiset palvelimet ja tunnukset sinne. `~/.gitconfig` luetaan
+jaetun tiedoston jälkeen, joten sen asetukset ohittavat jaetut.
+
+Git-asetukset eivät riipu profiilista. Sähköposti asetetaan koneelle:
+`git config --global user.email <osoite>`. Windowsin linkitys kysyy sitä,
+Linuxin bootstrap muistuttaa, jos se puuttuu.
+
 ### Windows
 
 Kloonaa repo hakemistoon `$HOME\dotfiles`. Avaa PowerShell ja valitse
@@ -86,7 +100,7 @@ cd ~\dotfiles
 ```
 
 Avaa sitten **PowerShell 7.2+ (`pwsh`) järjestelmänvalvojana tai Developer Mode
-päällä**. Valitse Git-asetukset (`y` = työ, `n` = oma).
+päällä**.
 GlazeWM:n ja Zebarin asetukset linkitetään automaattisesti.
 
 ```powershell

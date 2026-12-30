@@ -13,11 +13,8 @@ fi
 # Link shared CLI configuration on Fedora, Mint and WSL alike.
 link_config "$DOTFILES_DIR/bash/.bashrc" "$HOME/.bashrc"
 link_config "$DOTFILES_DIR/bash/.bash_aliases" "$HOME/.bash_aliases"
-if [[ "$PROFILE" == work ]]; then
-    link_config "$DOTFILES_DIR/git/.gitconfig_work_linux" "$HOME/.gitconfig"
-else
-    link_config "$DOTFILES_DIR/git/.gitconfig_personal_linux" "$HOME/.gitconfig"
-fi
+link_config "$DOTFILES_DIR/git/.gitconfig_linux" "${XDG_CONFIG_HOME:-$HOME/.config}/git/config"
+ensure_local_gitconfig
 link_config "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
 link_config "$DOTFILES_DIR/yazi/config" "$HOME/.config/yazi"
 link_config "$DOTFILES_DIR/lazygit/config.yml" "$HOME/.config/lazygit/config.yml"

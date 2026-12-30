@@ -35,8 +35,8 @@ return {
     opts = {
       transparent_mode = true,
       overrides = {
-        NormalFloat = { fg = "#ebdbb2", bg = "#282828" },
-        FloatBorder = { fg = "#a89984", bg = "#282828" },
+        NormalFloat = { fg = "#ebdbb2", bg = "#151515" },
+        FloatBorder = { fg = "#a89984", bg = "#151515" },
         MiniDiffOverChange = { link = "MiniDiffOverDelete" },
         MiniDiffOverChangeBuf = { link = "MiniDiffOverAdd" },
         MiniDiffOverContext = { link = "Normal" },

@@ -46,10 +46,13 @@ printf 'keep settings\n' > "$HOME/.claude/settings.json"
 mkdir -p "$HOME/.config/herdr"
 printf 'original herdr\n' > "$HOME/.config/herdr/config.toml"
 printf 'keep session\n' > "$HOME/.config/herdr/session.json"
+ln -s "$REPO/git/.gitconfig_linux" "$HOME/.gitconfig"
 bash "$REPO/bootstrap.sh" -work --symlinks-only >/dev/null
 bash "$REPO/bootstrap.sh" -work --symlinks-only >/dev/null
 bash "$REPO/bootstrap.sh" -home --symlinks-only >/dev/null
 [[ -L "$HOME/.bashrc" && -L "$HOME/.config/nvim" ]]
+# The old shared-config symlink becomes a machine-local file for `git config --global`.
+[[ -L "${XDG_CONFIG_HOME:-$HOME/.config}/git/config" && -f "$HOME/.gitconfig" && ! -L "$HOME/.gitconfig" ]]
 [[ $(cat "$HOME"/.bashrc.backup.*) == original ]]
 for target in "${AI_TARGETS[@]}"; do
     [[ -L "$HOME/$target" ]]

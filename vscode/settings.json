@@ -278,5 +278,9 @@
       "other": "off"
     }
   },
-  "git.autofetch": true
+  "git.autofetch": true,
+  "workbench.editorAssociations": {
+    "*.copilotmd": "vscode.markdown.preview.editor",
+    "*.md": "vscode.markdown.preview.editor"
+  }
 }

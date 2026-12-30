@@ -1,5 +1,15 @@
 # Myöhemmin tarkistettavat asiat
 
+## Konekohtainen ~/.gitconfig (30.12.2026)
+
+Simuloitu: WSL:n väliaikaisella HOMElla vanhan symlinkin korvaus, XDG-linkki,
+`XDG_CONFIG_HOME`, uusinta-ajo ja `git config --global`:n kirjoitus paikalliseen
+tiedostoon. Windowsissa testattu Git for Windowsin XDG-luku ja paikallisen tiedoston
+luonti; symlinkin poistohaaraa ei voitu ajaa ilman Developer Modea.
+
+- [ ] Windows-työkone: aja `makesymlinks.ps1`, anna sähköposti, palauta konekohtaiset rivit `~/.gitconfig`:iin ja tarkista `git config --show-origin --list` sekä Azure DevOps -kirjautuminen.
+- [ ] Linux-koneet: aja `bootstrap.sh <profiili> --symlinks-only`, aseta `user.email` ja tarkista sama. `gh auth setup-git` kirjoittaa nyt paikalliseen tiedostoon.
+
 ## Agenttityön evaluointi (19.12.2026)
 
 - [ ] Aja [käyttäytymiskokeet](ai-hommat/evals/README.md) eri kehittäjillä ja

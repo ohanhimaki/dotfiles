@@ -86,6 +86,23 @@ link_config() {
     ln -sfnT -- "$source" "$target"
 }
 
+# Keep ~/.gitconfig machine-local: `git config --global` (GCM, gh) writes there,
+# while the shared config is linked to the XDG path and read before it.
+ensure_local_gitconfig() {
+    local target=$HOME/.gitconfig
+    local header="# Machine-local Git settings, not in dotfiles. Overrides the shared ~/.config/git/config."
+    [[ ! -L "$target" ]] || rm -- "$target"
+    if [[ ! -e "$target" ]]; then
+        echo "$header" > "$target"
+    elif [[ $(head -n 1 -- "$target") != "$header" ]]; then
+        echo "Keeping $target; its settings override the shared Git config."
+    fi
+    # The email depends on the machine (work or home), not on the shared config.
+    if command -v git >/dev/null 2>&1 && ! git config --global user.email >/dev/null; then
+        echo "Set this machine's Git email: git config --global user.email <address>"
+    fi
+}
+
 is_wsl() {
     [[ -n "${WSL_DISTRO_NAME:-}" ]] || [[ $(uname -r) == *[Mm]icrosoft* ]]
 }
