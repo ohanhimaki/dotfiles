@@ -12,6 +12,13 @@ luonti; symlinkin poistohaaraa ei voitu ajaa ilman Developer Modea.
 
 ## Agenttityön evaluointi (19.12.2026)
 
+- [ ] Kokeile `prepare-demo-ohan`-skilliä seuraavassa oikeassa projektissa:
+  [sovelluskierros](ai-hommat/evals/prepare-demo.md#sovelluskierros-oikeassa-projektissa),
+  kokonaiskuva, tietomalli ja E2E-ajosta saadut varakuvat.
+- [ ] Tarkista `prepare-demo-ohan/scripts/check.py` Playwrightin Chromiumilla.
+  Selaimen sisältöturvakäytäntö esti koko näytön `wait_for_function`-tarkistuksen
+  yhdessä ajossa. Edge läpäisi esimerkkitestit. Kokeile `html:fullscreen`-valitsinta
+  säilyttäen esityksen suojaus.
 - [ ] Aja [käyttäytymiskokeet](ai-hommat/evals/README.md) eri kehittäjillä ja
   tuoreissa OpenCode-, Claude Code- ja Codex-sessioissa. Kirjaa versiot ja
   erot aktivoinnissa, projektikopioissa, kustannuksissa ja tuloksissa.

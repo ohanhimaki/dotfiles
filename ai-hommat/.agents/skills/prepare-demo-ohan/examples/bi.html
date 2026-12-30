@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="fi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Luoto · Kenen myynti näkyy?</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff;--ink:#17202e;--accent:#1659ac}
+body{margin:0;background:#111;color:var(--ink);font:32px/1.35 system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit;accent-color:var(--accent)}
+button,select,summary{cursor:pointer}
+button{background:transparent;border:1px solid currentColor;padding:.25em .6em}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:4px solid var(--accent);outline-offset:4px}
+main{width:1600px;height:900px;background:var(--paper);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale,1))}
+main>section{height:900px;padding:70px 96px 90px;position:relative}
+@media screen{main>section:not([data-active]){display:none}}
+[data-pending]{visibility:hidden}
+h1,h2,p,figure,pre{margin:0}
+h1,h2{line-height:1.04;font-size:80px;text-wrap:balance;letter-spacing:-.04em}
+nav{position:absolute;inset:auto 36px 12px;display:flex;align-items:center;justify-content:end;gap:12px;font-size:22px}
+nav button{border:0;padding:4px 14px}
+nav button:hover:enabled{background:var(--ink);color:var(--paper)}
+progress{min-width:0;height:5px;flex:1;accent-color:var(--accent)}
+dialog{color:var(--ink);background:var(--paper);padding:24px;max-width:min(94vw,800px);max-height:90vh;font-size:clamp(16px,2vw,24px);border:0}
+dialog::backdrop{background:#0009}
+dialog button{margin:4px}
+dialog ol button{border:0;text-align:left}
+dialog button:hover{color:var(--accent)}
+@media screen{body{overflow:hidden}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@page{size:1600px 900px;margin:0}
+@media print{
+ html,body,main{position:static;transform:none;height:auto;background:var(--paper);print-color-adjust:exact}
+ main>section{break-after:page}
+ main>section:last-of-type{break-after:auto}
+ [data-pending]{visibility:visible}
+ nav,dialog{display:none!important}
+}
+</style>
+<style id="design">
+:root{--paper:#f7f5eb;--ink:#10352e;--accent:#00705c;--rule:#9eb4a8;--gold:#ffbf59}
+body{font-family:"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+section{display:flex;flex-direction:column;gap:32px}
+section header{display:flex;justify-content:space-between;border-top:3px solid;padding-top:14px;font-size:23px;letter-spacing:.11em;text-transform:uppercase;font-weight:650}
+h1,h2,.serif{font-family:Georgia,serif;font-weight:400}
+h1{font-size:106px}
+h2{font-size:78px}
+.hero{background:var(--ink);color:var(--paper);height:838px;padding-bottom:40px}
+.hero h1{font-size:202px;margin:40px 0 0;letter-spacing:-.07em}
+.hero strong,.live strong{color:var(--gold)}
+.hero .serif{font-size:61px}
+.splitbar{display:flex;height:98px;margin-top:auto}
+.splitbar span{padding:24px 32px;color:#0c312b;background:#89dac1;flex:11}
+.splitbar span+span{background:var(--gold);flex:8}
+.lineage img{width:100%;height:429px;object-fit:contain;background:white}
+.caption{font-size:34px;padding-left:28px;border-left:8px solid var(--accent)}
+.calc{display:flex;align-items:center;justify-content:space-between;margin:82px 0 45px}
+.calc div{font-size:31px}
+.calc span{display:block;font:106px Georgia,serif;letter-spacing:-.045em}
+.calc strong{font:80px Georgia,serif}
+.calc div:last-child{background:var(--ink);color:var(--paper);padding:30px}
+.calc div:last-child span{color:var(--gold)}
+.model svg{width:100%;height:434px}
+.controls{display:flex;gap:28px;align-items:center;font-size:28px}
+.controls label{display:flex;align-items:center;gap:12px}
+.controls select,.controls button{padding:10px 20px;background:white;border:2px solid var(--accent)}
+.controls button{margin-left:auto}
+.ledger{display:grid;grid-template-columns:1.55fr 1fr;gap:70px;margin-top:24px}
+table{width:100%;border-collapse:collapse;font-size:31px;align-self:start}
+th,td{text-align:left;padding:13px 0;border-bottom:1px solid var(--rule)}
+th{font-size:24px;color:var(--accent)}
+td:last-child,th:last-child{text-align:right}
+.total{border-left:2px solid var(--rule);padding:12px 0 0 45px;height:340px}
+.total output{display:block;font:90px Georgia,serif;letter-spacing:-.06em;margin:28px 0}
+.meter{background:#dce1d7;height:30px;margin-bottom:20px}
+.meter div{background:var(--accent);height:100%}
+.live{background:#18483f;color:var(--paper);height:838px}
+.live h2{font-size:106px;margin-top:70px;max-width:22ch}
+.live p{margin-top:auto;border-top:1px solid;padding:25px 0 0;font-size:40px}
+.clock{margin:48px 0;display:grid;grid-template-columns:1fr 1fr 1fr;border-top:3px solid var(--ink)}
+.clock div{position:relative;padding-top:38px}
+.clock div:before{content:"";position:absolute;top:-14px;left:0;width:25px;height:25px;border-radius:100%;background:var(--accent)}
+.clock span{display:block;font:86px Georgia,serif;margin-bottom:16px}
+.clock div:nth-child(2) span{color:var(--accent)}
+</style>
+<body>
+<main>
+<section class="hero" data-title="Kenen myynti näkyy?">
+ <header>Luoto / Myynti <span>Kuvitteellinen BI-ratkaisu</span></header>
+ <h1>19 000 €</h1>
+ <p class="serif">Miksi pohjoisen raportilla näkyy <strong>11 000 €?</strong></p>
+ <div class="splitbar"><span>Pohjoinen &nbsp; 11 000 €</span><span>Etelä &nbsp; 8 000 €</span></div>
+ <template>30 s · Esimerkkikuukauden verkkokauppa. Anna ensin yleisön arvioida, puuttuuko myyntiä vai rajautuuko näkymä. Aineisto ja raportti ovat kuvitteellisia.</template>
+</section>
+<section class="lineage">
+ <header>Luoto / Tiedon alkuperä <span>01 — Lähteet</span></header>
+ <h2>Kolme lähdettä, yksi tilausrivi</h2>
+ <script type="text/plain" data-mermaid>
+flowchart LR
+  A["Verkkokauppa"] --> B["Tilausrivit"]
+  C["Maksupalvelu"] --> D["Hyvitykset per rivi"]
+  E["Tuoterekisteri"] --> F["Tuoteryhmät"]
+  B --> G["Nettomyynti"]
+  D --> G
+  G --> H["Semanttinen malli"]
+  F --> H
+  H --> I["Power BI"]
+  style I fill:#ffcf79,stroke:#10352e
+  style G fill:#a9e3ce,stroke:#10352e
+ </script>
+ <img alt="Verkkokaupan riveistä vähennetään maksupalvelun rivikohtaiset hyvitykset. Tuoterekisterin ryhmät ja nettomyynti yhdistyvät Power BI:n semanttisessa mallissa." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGFyaWEtcm9sZWRlc2NyaXB0aW9uPSJmbG93Y2hhcnQtdjIiIHJvbGU9ImdyYXBoaWNzLWRvY3VtZW50IGRvY3VtZW50IiB2aWV3Qm94PSItOCAtOCAxMDQ2LjQ0MTQwNjI1IDE5OCIgaWQ9ImRpYWdyYW0iPjxzdHlsZT4jZGlhZ3JhbXtmb250LWZhbWlseTpBcmlhbDtmb250LXNpemU6MjRweDtmaWxsOiMxMDI2M2M7fSNkaWFncmFtIC5lcnJvci1pY29ue2ZpbGw6aHNsKDI3LjY5MjMwNzY5MjMsIDU2LjUyMTczOTEzMDQlLCAxMDAlKTt9I2RpYWdyYW0gLmVycm9yLXRleHR7ZmlsbDojMDAwMDAwO3N0cm9rZTojMDAwMDAwO30jZGlhZ3JhbSAuZWRnZS10aGlja25lc3Mtbm9ybWFse3N0cm9rZS13aWR0aDoycHg7fSNkaWFncmFtIC5lZGdlLXRoaWNrbmVzcy10aGlja3tzdHJva2Utd2lkdGg6My41cHg7fSNkaWFncmFtIC5lZGdlLXBhdHRlcm4tc29saWR7c3Ryb2tlLWRhc2hhcnJheTowO30jZGlhZ3JhbSAuZWRnZS1wYXR0ZXJuLWRhc2hlZHtzdHJva2UtZGFzaGFycmF5OjM7fSNkaWFncmFtIC5lZGdlLXBhdHRlcm4tZG90dGVke3N0cm9rZS1kYXNoYXJyYXk6Mjt9I2RpYWdyYW0gLm1hcmtlcntmaWxsOiMxNzRkNzY7c3Ryb2tlOiMxNzRkNzY7fSNkaWFncmFtIC5tYXJrZXIuY3Jvc3N7c3Ryb2tlOiMxNzRkNzY7fSNkaWFncmFtIHN2Z3tmb250LWZhbWlseTpBcmlhbDtmb250LXNpemU6MjRweDt9I2RpYWdyYW0gLmxhYmVse2ZvbnQtZmFtaWx5OkFyaWFsO2NvbG9yOiMxMDI2M2M7fSNkaWFncmFtIC5jbHVzdGVyLWxhYmVsIHRleHR7ZmlsbDojMDAwMDAwO30jZGlhZ3JhbSAuY2x1c3Rlci1sYWJlbCBzcGFuLCNkaWFncmFtIHB7Y29sb3I6IzAwMDAwMDt9I2RpYWdyYW0gLmxhYmVsIHRleHQsI2RpYWdyYW0gc3BhbiwjZGlhZ3JhbSBwe2ZpbGw6IzEwMjYzYztjb2xvcjojMTAyNjNjO30jZGlhZ3JhbSAubm9kZSByZWN0LCNkaWFncmFtIC5ub2RlIGNpcmNsZSwjZGlhZ3JhbSAubm9kZSBlbGxpcHNlLCNkaWFncmFtIC5ub2RlIHBvbHlnb24sI2RpYWdyYW0gLm5vZGUgcGF0aHtmaWxsOiNlZGY0ZmE7c3Ryb2tlOiMxNzRkNzY7c3Ryb2tlLXdpZHRoOjFweDt9I2RpYWdyYW0gLmZsb3djaGFydC1sYWJlbCB0ZXh0e3RleHQtYW5jaG9yOm1pZGRsZTt9I2RpYWdyYW0gLm5vZGUgLmxhYmVse3RleHQtYWxpZ246Y2VudGVyO30jZGlhZ3JhbSAubm9kZS5jbGlja2FibGV7Y3Vyc29yOnBvaW50ZXI7fSNkaWFncmFtIC5hcnJvd2hlYWRQYXRoe2ZpbGw6IzBiMGIwYjt9I2RpYWdyYW0gLmVkZ2VQYXRoIC5wYXRoe3N0cm9rZTojMTc0ZDc2O3N0cm9rZS13aWR0aDoyLjBweDt9I2RpYWdyYW0gLmZsb3djaGFydC1saW5re3N0cm9rZTojMTc0ZDc2O2ZpbGw6bm9uZTt9I2RpYWdyYW0gLmVkZ2VMYWJlbHtiYWNrZ3JvdW5kLWNvbG9yOiNmZmYyZDY7dGV4dC1hbGlnbjpjZW50ZXI7fSNkaWFncmFtIC5lZGdlTGFiZWwgcmVjdHtvcGFjaXR5OjAuNTtiYWNrZ3JvdW5kLWNvbG9yOiNmZmYyZDY7ZmlsbDojZmZmMmQ2O30jZGlhZ3JhbSAubGFiZWxCa2d7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDI1NSwgMjQyLCAyMTQsIDAuNSk7fSNkaWFncmFtIC5jbHVzdGVyIHJlY3R7ZmlsbDpoc2woMjcuNjkyMzA3NjkyMywgNTYuNTIxNzM5MTMwNCUsIDEwMCUpO3N0cm9rZTpoc2woMjcuNjkyMzA3NjkyMywgMTYuNTIxNzM5MTMwNCUsIDkwJSk7c3Ryb2tlLXdpZHRoOjFweDt9I2RpYWdyYW0gLmNsdXN0ZXIgdGV4dHtmaWxsOiMwMDAwMDA7fSNkaWFncmFtIC5jbHVzdGVyIHNwYW4sI2RpYWdyYW0gcHtjb2xvcjojMDAwMDAwO30jZGlhZ3JhbSBkaXYubWVybWFpZFRvb2x0aXB7cG9zaXRpb246YWJzb2x1dGU7dGV4dC1hbGlnbjpjZW50ZXI7bWF4LXdpZHRoOjIwMHB4O3BhZGRpbmc6MnB4O2ZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxMnB4O2JhY2tncm91bmQ6aHNsKDI3LjY5MjMwNzY5MjMsIDU2LjUyMTczOTEzMDQlLCAxMDAlKTtib3JkZXI6MXB4IHNvbGlkIGhzbCgyNy42OTIzMDc2OTIzLCAxNi41MjE3MzkxMzA0JSwgOTAlKTtib3JkZXItcmFkaXVzOjJweDtwb2ludGVyLWV2ZW50czpub25lO3otaW5kZXg6MTAwO30jZGlhZ3JhbSAuZmxvd2NoYXJ0VGl0bGVUZXh0e3RleHQtYW5jaG9yOm1pZGRsZTtmb250LXNpemU6MThweDtmaWxsOiMxMDI2M2M7fSNkaWFncmFtIDpyb290ey0tbWVybWFpZC1mb250LWZhbWlseTpBcmlhbDt9PC9zdHlsZT48Zz48bWFya2VyIG9yaWVudD0iYXV0byIgbWFya2VySGVpZ2h0PSIxMiIgbWFya2VyV2lkdGg9IjEyIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIHJlZlk9IjUiIHJlZlg9IjEwIiB2aWV3Qm94PSIwIDAgMTAgMTAiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0IiBpZD0iZmxvd2NoYXJ0LXBvaW50RW5kIj48cGF0aCBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgZD0iTSAwIDAgTCAxMCA1IEwgMCAxMCB6Ii8+PC9tYXJrZXI+PG1hcmtlciBvcmllbnQ9ImF1dG8iIG1hcmtlckhlaWdodD0iMTIiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiByZWZZPSI1IiByZWZYPSIwIiB2aWV3Qm94PSIwIDAgMTAgMTAiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0IiBpZD0iZmxvd2NoYXJ0LXBvaW50U3RhcnQiPjxwYXRoIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBkPSJNIDAgNSBMIDEwIDEwIEwgMTAgMCB6Ii8+PC9tYXJrZXI+PG1hcmtlciBvcmllbnQ9ImF1dG8iIG1hcmtlckhlaWdodD0iMTEiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiByZWZZPSI1IiByZWZYPSIxMSIgdmlld0JveD0iMCAwIDEwIDEwIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydCIgaWQ9ImZsb3djaGFydC1jaXJjbGVFbmQiPjxjaXJjbGUgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHI9IjUiIGN5PSI1IiBjeD0iNSIvPjwvbWFya2VyPjxtYXJrZXIgb3JpZW50PSJhdXRvIiBtYXJrZXJIZWlnaHQ9IjExIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcmVmWT0iNSIgcmVmWD0iLTEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIGlkPSJmbG93Y2hhcnQtY2lyY2xlU3RhcnQiPjxjaXJjbGUgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHI9IjUiIGN5PSI1IiBjeD0iNSIvPjwvbWFya2VyPjxtYXJrZXIgb3JpZW50PSJhdXRvIiBtYXJrZXJIZWlnaHQ9IjExIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcmVmWT0iNS4yIiByZWZYPSIxMiIgdmlld0JveD0iMCAwIDExIDExIiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydCIgaWQ9ImZsb3djaGFydC1jcm9zc0VuZCI+PHBhdGggc3R5bGU9InN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIGQ9Ik0gMSwxIGwgOSw5IE0gMTAsMSBsIC05LDkiLz48L21hcmtlcj48bWFya2VyIG9yaWVudD0iYXV0byIgbWFya2VySGVpZ2h0PSIxMSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIHJlZlk9IjUuMiIgcmVmWD0iLTEiIHZpZXdCb3g9IjAgMCAxMSAxMSIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQiIGlkPSJmbG93Y2hhcnQtY3Jvc3NTdGFydCI+PHBhdGggc3R5bGU9InN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIGQ9Ik0gMSwxIGwgOSw5IE0gMTAsMSBsIC05LDkiLz48L21hcmtlcj48ZyBjbGFzcz0icm9vdCI+PGcgY2xhc3M9ImNsdXN0ZXJzIi8+PGcgY2xhc3M9ImVkZ2VQYXRocyI+PHBhdGggbWFya2VyLWVuZD0idXJsKCNmbG93Y2hhcnQtcG9pbnRFbmQpIiBzdHlsZT0iZmlsbDpub25lOyIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQSBMRS1CIiBpZD0iTC1BLUItMCIgZD0iTTE2OC4xMDkzNzUsMjFMMTkyLjEwOTM3NSwyMUwyNTkuNzMyNDIxODc1LDIxIi8+PHBhdGggbWFya2VyLWVuZD0idXJsKCNmbG93Y2hhcnQtcG9pbnRFbmQpIiBzdHlsZT0iZmlsbDpub25lOyIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQyBMRS1EIiBpZD0iTC1DLUQtMCIgZD0iTTE2NC45Mjk2ODc1LDkxTDE5Mi4xMDkzNzUsOTFMMjE2LjEwOTM3NSw5MSIvPjxwYXRoIG1hcmtlci1lbmQ9InVybCgjZmxvd2NoYXJ0LXBvaW50RW5kKSIgc3R5bGU9ImZpbGw6bm9uZTsiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUUgTEUtRiIgaWQ9IkwtRS1GLTAiIGQ9Ik0zOTcuMzc1LDE2MUw0NDMuMTQwNjI1LDE2MUw0NjcuMTQwNjI1LDE2MSIvPjxwYXRoIG1hcmtlci1lbmQ9InVybCgjZmxvd2NoYXJ0LXBvaW50RW5kKSIgc3R5bGU9ImZpbGw6bm9uZTsiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUIgTEUtRyIgaWQ9IkwtQi1HLTAiIGQ9Ik0zNzUuNTE3NTc4MTI1LDIxTDQ0My4xNDA2MjUsMjFMNDgyLjU3MjY1NjI1LDM1Ii8+PHBhdGggbWFya2VyLWVuZD0idXJsKCNmbG93Y2hhcnQtcG9pbnRFbmQpIiBzdHlsZT0iZmlsbDpub25lOyIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtRCBMRS1HIiBpZD0iTC1ELUctMCIgZD0iTTQxOS4xNDA2MjUsOTFMNDQzLjE0MDYyNSw5MUw0ODIuNTcyNjU2MjUsNzciLz48cGF0aCBtYXJrZXItZW5kPSJ1cmwoI2Zsb3djaGFydC1wb2ludEVuZCkiIHN0eWxlPSJmaWxsOm5vbmU7IiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1HIExFLUgiIGlkPSJMLUctSC0wIiBkPSJNNjEyLjU3MjI2NTYyNSw1Nkw2NDAuMzAwNzgxMjUsNTZMNjkxLjA1MzkwNjI1LDcwIi8+PHBhdGggbWFya2VyLWVuZD0idXJsKCNmbG93Y2hhcnQtcG9pbnRFbmQpIiBzdHlsZT0iZmlsbDpub25lOyIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtRiBMRS1IIiBpZD0iTC1GLUgtMCIgZD0iTTYxNi4zMDA3ODEyNSwxNjFMNjQwLjMwMDc4MTI1LDE2MUw3MjkuMTE4NzUsMTEyIi8+PHBhdGggbWFya2VyLWVuZD0idXJsKCNmbG93Y2hhcnQtcG9pbnRFbmQpIiBzdHlsZT0iZmlsbDpub25lOyIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtSCBMRS1JIiBpZD0iTC1ILUktMCIgZD0iTTg3MC4wNjY0MDYyNSw5MUw4OTQuMDY2NDA2MjUsOTFMOTE4LjA2NjQwNjI1LDkxIi8+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWxzIj48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSIgY2xhc3M9ImxhYmVsIj48cmVjdCBoZWlnaHQ9IjAiIHdpZHRoPSIwIiByeT0iMCIgcng9IjAiLz48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIvPjwvdGV4dD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMCIgd2lkdGg9IjAiIHJ5PSIwIiByeD0iMCIvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIi8+PC90ZXh0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiIGNsYXNzPSJsYWJlbCI+PHJlY3QgaGVpZ2h0PSIwIiB3aWR0aD0iMCIgcnk9IjAiIHJ4PSIwIi8+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiLz48L3RleHQ+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSIgY2xhc3M9ImxhYmVsIj48cmVjdCBoZWlnaHQ9IjAiIHdpZHRoPSIwIiByeT0iMCIgcng9IjAiLz48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIvPjwvdGV4dD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMCIgd2lkdGg9IjAiIHJ5PSIwIiByeD0iMCIvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIi8+PC90ZXh0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiIGNsYXNzPSJsYWJlbCI+PHJlY3QgaGVpZ2h0PSIwIiB3aWR0aD0iMCIgcnk9IjAiIHJ4PSIwIi8+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiLz48L3RleHQ+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSIgY2xhc3M9ImxhYmVsIj48cmVjdCBoZWlnaHQ9IjAiIHdpZHRoPSIwIiByeT0iMCIgcng9IjAiLz48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIvPjwvdGV4dD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMCIgd2lkdGg9IjAiIHJ5PSIwIiByeD0iMCIvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIi8+PC90ZXh0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJub2RlcyI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODQuMDU0Njg3NSwgMjEpIiBpZD0iZmxvd2NoYXJ0LUEtMzYiIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiPjxyZWN0IGhlaWdodD0iNDIiIHdpZHRoPSIxNjguMTA5Mzc1IiB5PSItMjEiIHg9Ii04NC4wNTQ2ODc1IiByeT0iMCIgcng9IjAiIHN0eWxlPSIiIGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAtMTMuNSkiIHN0eWxlPSIiIGNsYXNzPSJsYWJlbCI+PHJlY3QvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5WZXJra29rYXVwcGE8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMxNy42MjUsIDIxKSIgaWQ9ImZsb3djaGFydC1CLTM3IiBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIj48cmVjdCBoZWlnaHQ9IjQyIiB3aWR0aD0iMTE1Ljc4NTE1NjI1IiB5PSItMjEiIHg9Ii01Ny44OTI1NzgxMjUiIHJ5PSIwIiByeD0iMCIgc3R5bGU9IiIgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIC0xMy41KSIgc3R5bGU9IiIgY2xhc3M9ImxhYmVsIj48cmVjdC8+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPlRpbGF1c3Jpdml0PC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NC4wNTQ2ODc1LCA5MSkiIGlkPSJmbG93Y2hhcnQtQy0zOCIgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCI+PHJlY3QgaGVpZ2h0PSI0MiIgd2lkdGg9IjE2MS43NSIgeT0iLTIxIiB4PSItODAuODc1IiByeT0iMCIgcng9IjAiIHN0eWxlPSIiIGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAtMTMuNSkiIHN0eWxlPSIiIGNsYXNzPSJsYWJlbCI+PHJlY3QvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5NYWtzdXBhbHZlbHU8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMxNy42MjUsIDkxKSIgaWQ9ImZsb3djaGFydC1ELTM5IiBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIj48cmVjdCBoZWlnaHQ9IjQyIiB3aWR0aD0iMjAzLjAzMTI1IiB5PSItMjEiIHg9Ii0xMDEuNTE1NjI1IiByeT0iMCIgcng9IjAiIHN0eWxlPSIiIGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAtMTMuNSkiIHN0eWxlPSIiIGNsYXNzPSJsYWJlbCI+PHJlY3QvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5IeXZpdHlrc2V0IHBlciByaXZpPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTcuNjI1LCAxNjEpIiBpZD0iZmxvd2NoYXJ0LUUtNDAiIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiPjxyZWN0IGhlaWdodD0iNDIiIHdpZHRoPSIxNTkuNSIgeT0iLTIxIiB4PSItNzkuNzUiIHJ5PSIwIiByeD0iMCIgc3R5bGU9IiIgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIC0xMy41KSIgc3R5bGU9IiIgY2xhc3M9ImxhYmVsIj48cmVjdC8+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPlR1b3RlcmVraXN0ZXJpPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NDEuNzIwNzAzMTI1LCAxNjEpIiBpZD0iZmxvd2NoYXJ0LUYtNDEiIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiPjxyZWN0IGhlaWdodD0iNDIiIHdpZHRoPSIxNDkuMTYwMTU2MjUiIHk9Ii0yMSIgeD0iLTc0LjU4MDA3ODEyNSIgcnk9IjAiIHJ4PSIwIiBzdHlsZT0iIiBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgLTEzLjUpIiBzdHlsZT0iIiBjbGFzcz0ibGFiZWwiPjxyZWN0Lz48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+VHVvdGVyeWhtw6R0PC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NDEuNzIwNzAzMTI1LCA1NikiIGlkPSJmbG93Y2hhcnQtRy00MyIgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCI+PHJlY3QgaGVpZ2h0PSI0MiIgd2lkdGg9IjE0MS43MDMxMjUiIHk9Ii0yMSIgeD0iLTcwLjg1MTU2MjUiIHJ5PSIwIiByeD0iMCIgc3R5bGU9ImZpbGw6I2E5ZTNjZTtzdHJva2U6IzEwMzUyZTsiIGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAtMTMuNSkiIHN0eWxlPSIiIGNsYXNzPSJsYWJlbCI+PHJlY3QvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5OZXR0b215eW50aTwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzY3LjE4MzU5Mzc1LCA5MSkiIGlkPSJmbG93Y2hhcnQtSC00NyIgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCI+PHJlY3QgaGVpZ2h0PSI0MiIgd2lkdGg9IjIwNS43NjU2MjUiIHk9Ii0yMSIgeD0iLTEwMi44ODI4MTI1IiByeT0iMCIgcng9IjAiIHN0eWxlPSIiIGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAtMTMuNSkiIHN0eWxlPSIiIGNsYXNzPSJsYWJlbCI+PHJlY3QvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5TZW1hbnR0aW5lbiBtYWxsaTwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTc0LjI1MzkwNjI1LCA5MSkiIGlkPSJmbG93Y2hhcnQtSS01MSIgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCI+PHJlY3QgaGVpZ2h0PSI0MiIgd2lkdGg9IjExMi4zNzUiIHk9Ii0yMSIgeD0iLTU2LjE4NzUiIHJ5PSIwIiByeD0iMCIgc3R5bGU9ImZpbGw6I2ZmY2Y3OTtzdHJva2U6IzEwMzUyZTsiIGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAtMTMuNSkiIHN0eWxlPSIiIGNsYXNzPSJsYWJlbCI+PHJlY3QvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5Qb3dlciBCSTwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PC9nPjwvZz48L2c+PC9zdmc+">
+ <p class="caption">Tilausrivin tunnus yhdistää ostoksen ja sen hyvitykset.</p>
+ <template>50 s · Seuraa ensin kaupan ja maksupalvelun nuolia. Tuoteryhmä tulee eri järjestelmästä. Seuraavaksi avataan yksi rivi eikä koko latausketjua.</template>
+</section>
+<section>
+ <header>Luoto / Muunnos <span>Tilausrivi 101 · Pohjoinen · Erä</span></header>
+ <h2>Kaksi hyvitystä, yksi vähennys</h2>
+ <div class="calc">
+  <div>Myynti<span>7 400 €</span></div>
+  <strong>−</strong>
+  <div>150 € + 250 €<span>400 €</span></div>
+  <strong>=</strong>
+  <div data-step="1">Nettomyynti<span>7 000 €</span></div>
+ </div>
+ <p data-step="2" class="caption">Hyvitykset summataan ennen liitosta. Muuten myynti 7 400 € tulisi mukaan kahdesti.</p>
+ <template>50 s · Näytä kaksi maksutapahtumaa. Etene kerran tulokseen ja vielä kerran syyhyn. Rivi 101 säilyy yksilöllisenä, vaikka hyvityksiä olisi useita. Ilman hyvitystä vähennys on nolla.</template>
+</section>
+<section class="model">
+ <header>Luoto / Semanttinen malli <span>02 — Suodatus</span></header>
+ <h2>Kaksi rajaa samalle myynnille</h2>
+ <svg viewBox="0 0 1400 434" role="img" aria-label="Alueen käyttöoikeus ja tuoteryhmän valinta suodattavat myyntirivejä yhden suhde moneen -suhteilla. Nettomyynti summataan näkyvistä riveistä.">
+  <path d="M325 95H438V164H538M325 328H438V266H538M900 215H1010" fill="none" stroke="#00705c" stroke-width="5"/>
+  <path d="M525 152l16 12-16 12M525 254l16 12-16 12M997 203l16 12-16 12" fill="none" stroke="#00705c" stroke-width="5"/>
+  <g fill="#e1eadf"><rect y="18" width="325" height="152"/><rect y="252" width="325" height="152"/></g>
+  <rect x="548" y="63" width="352" height="299" fill="#10352e"/>
+  <g fill="#10352e" font-size="32">
+   <text x="24" y="78" font-weight="bold">Alue · RLS</text><text x="24" y="130">Pohjoinen</text>
+   <text x="24" y="312" font-weight="bold">Tuoteryhmä</text><text x="24" y="365">Erä</text>
+   <text x="345" y="80">1</text><text x="345" y="312">1</text><text x="483" y="158">*</text><text x="483" y="262">*</text>
+   <text x="1030" y="166">Nettomyynti</text><text x="1030" y="252" font-size="72" font-family="Georgia">7 000 €</text>
+  </g>
+  <g fill="#fff" font-size="32"><text x="585" y="134" font-weight="bold">Myyntirivit</text><text x="585" y="198">101 · Pohjoinen</text><text x="585" y="255">Erä</text><text x="585" y="310">Netto 7 000 €</text></g>
+ </svg>
+ <p class="caption">Rivitason suojaus (RLS) rajaa alueen. Tuotevalinta voi kaventaa tulosta lisää.</p>
+ <template>45 s · Tässä esimerkissä yksi alue ja yksi tuoteryhmä voivat kumpikin liittyä moneen myyntiriviin. Mittari summaa jäljelle jäävien rivien nettoarvot. Entä jos ryhmävalinta poistetaan?</template>
+</section>
+<section id="scope">
+ <header>Luoto / Kokeile <span>Simulaatio · 4 esimerkkiriviä</span></header>
+ <h2>Kuka näkee rivin 101?</h2>
+ <div class="controls">
+  <label>Näkymä<select id="role"><option value="">Johto</option><option>Pohjoinen</option><option>Etelä</option></select></label>
+  <label>Tuoteryhmä<select id="group"><option value="">Kaikki</option><option>Erä</option><option>Retki</option></select></label>
+  <button type="button" id="restore">Palauta</button>
+ </div>
+ <div class="ledger">
+  <table><thead><tr><th>Rivi</th><th>Alue</th><th>Ryhmä</th><th>Netto</th></tr></thead><tbody></tbody></table>
+  <div class="total">Nettomyynti<output aria-live="polite"></output><div class="meter"><div></div></div><p id="count"></p></div>
+ </div>
+ <template>1 min 15 s · Valitse Pohjoinen, sitten Erä. 11 000 → 7 000 €. Vaihda Etelään: rivi 101 katoaa, summa on 6 000 €. Poista tuotevalinta: vain Etelä palautuu. Palauta lopuksi.
+Kyse on selaimen laskusta. Se ei testaa oikeuksia eikä suojaa HTML:ään sisältyviä rivejä.</template>
+</section>
+<section class="live" data-title="Live · Power BI">
+ <header>Luoto / Live <span>Power BI · Testiraportti</span></header>
+ <h2>Voiko suodattimet poistamalla nähdä <strong>toisen alueen?</strong></h2>
+ <p>Seuraa aluetietoa ja nettomyyntiä, kun tuotevalinta poistuu.</p>
+ <template>2 min · Suunniteltu liveosuus. Edellytys: erillinen testiraportti vastaavalla mallilla ja aineistolla. Varmista etukäteen aluekohtainen testirooli ja näytönjaon rajaus.
+Vaihda Power BI Desktopiin → Mallinnus → Näytä roolina → Pohjoinen. Valitse Erä ja tyhjennä tuotevalinta. Odotus: 7 000 → 11 000 €, ei Etelää. Lopeta roolina katselu. Jos odotus ei täyty, keskeytä ja selvitä mallin oikeudet.
+Ilman raporttia käytä edellisen dian simulaatiota ja kerro rajaus. Palaa kysymällä, miltä hetkeltä luku on.</template>
+</section>
+<section>
+ <header>Luoto / Päivitys <span>Esimerkkiaikajana</span></header>
+ <h2>Oikea rajaus, vanha luku?</h2>
+ <div class="clock">
+  <div><span>08.00</span>Malli päivittyy.<br>Pohjoinen 11 000 €</div>
+  <div><span>08.07</span>Uusi hyvitys 100 €<br>maksupalvelussa</div>
+  <div><span>09.00</span>Seuraava onnistunut lataus<br>Pohjoinen 10 900 €</div>
+ </div>
+ <p class="caption">Tarkista ensin kenen rivejä katsot, sitten milloin ne on ladattu.</p>
+ <template>40 s · Oletus: tuontimalli, tunnin välein onnistuva päivitys ja vain yksi uusi hyvitys. Jos lataus viivästyy, myös luku päivittyy myöhemmin. Todellisen raportin aikataulu on tarkistettava erikseen.</template>
+</section>
+</main>
+<dialog id="overview">
+ <button id="close">×</button>
+ <div id="actions"></div>
+ <p id="keys"></p>
+ <ol></ol>
+</dialog>
+<script>
+(() => {
+ const $ = sel => document.querySelector(sel);
+ const main = $('main'), slides = [...main.querySelectorAll(':scope > section')];
+ if (!slides.length) return;
+ const fi = document.documentElement.lang.startsWith('fi');
+ const words = (a,b) => fi ? a : b;
+ const menu = $('#overview');
+ const labels = slides.map(s => s.dataset.title || s.querySelector('h1,h2')?.textContent || '');
+ const steps = slides.map(s => [...s.querySelectorAll('[data-step]')]);
+ const max = steps.map((list,j) => Math.max(0,Number(slides[j].dataset.stages || 1)-1,...list.map(el => Number(el.dataset.step))));
+ let i = 0, step = 0, presenter;
+ const nav = document.createElement('nav');
+ nav.innerHTML = '<progress></progress><button id="jump"></button><span aria-live="polite"></span><button id="prev">←</button><button id="next">→</button>';
+ main.append(nav);
+ const back = words('Edellinen','Previous'), forward = words('Seuraava','Next');
+ $('#prev').ariaLabel = back;
+ $('#next').ariaLabel = forward;
+ $('#jump').textContent = words('Diat ja ohje','Slides & help');
+ $('#close').ariaLabel = words('Sulje','Close');
+ menu.ariaLabel = $('#jump').textContent;
+ function resize() {
+   main.style.setProperty('--scale', Math.min(innerWidth/1600,innerHeight/900));
+ }
+ addEventListener('resize',resize);
+ resize();
+ function sync() {
+   if (!presenter || presenter.closed) return;
+   const doc = presenter.document;
+   doc.querySelector('h1').textContent = `${i+1} / ${slides.length}   ${labels[i]}`;
+   doc.querySelector('p').textContent = slides[i].querySelector('template')?.content.textContent.trim() || '—';
+   const state=max[i] ? `${words('Vaihe','Step')} ${step+1}/${max[i]+1}  ·  ` : '';
+   doc.querySelector('h2').textContent = `${state}${words('Seuraava dia','Next slide')}: ${labels[i+1] || '—'}`;
+ }
+ function show(index, phase=0) {
+   if (!slides[index]) return;
+   i=index;
+   step=Math.min(max[i],Math.max(0,phase));
+   slides.forEach((s,j) => s.toggleAttribute('data-active',i===j));
+   steps[i].forEach(el => el.toggleAttribute('data-pending',Number(el.dataset.step)>step));
+   $('nav progress').max=slides.length;
+   $('nav progress').value=i+1;
+   $('nav span').textContent=`${i+1} / ${slides.length}`;
+   $('#prev').disabled=!i && !step;
+   $('#next').disabled=i===slides.length-1 && step===max[i];
+   slides[i].dispatchEvent(new CustomEvent('deckshow',{detail:{step}}));
+   sync();
+ }
+ function next(){ step<max[i] ? show(i,step+1) : show(i+1) }
+ function prev(){ step ? show(i,step-1) : show(i-1,max[i-1]) }
+ function reset(){
+   slides[i].dispatchEvent(new Event('deckreset'));
+   show(i);
+ }
+ function overview(){menu.open ? menu.close() : menu.showModal()}
+ function notes(){
+   if (presenter && !presenter.closed) return presenter.focus();
+   presenter=window.open('','_blank','popup,width=700,height=600');
+   if (!presenter) return alert(words('Salli ponnahdusikkuna esittäjänäkymälle.','Allow popups for the presenter window.'));
+   const doc=presenter.document;
+   doc.title=words('Esittäjä','Presenter');
+   doc.documentElement.lang=document.documentElement.lang;
+   doc.body.style.cssText='font:22px/1.45 system-ui;padding:4%;background:#16222b;color:white';
+   doc.body.innerHTML='<h1 style="font-size:1.45em"></h1><p style="white-space:pre-wrap"></p><h2 style="font-size:1em;color:#a6e2dc"></h2>';
+   for (const [label,action] of [[back,prev],[forward,next]]) {
+     const btn=doc.createElement('button');
+     btn.style.cssText='font:inherit;margin:5px';
+     btn.textContent=label;
+     btn.onclick=action;
+     doc.body.append(btn);
+   }
+   doc.addEventListener('keydown',e => {
+     if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('button')) return;
+     if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}
+     if(e.key==='ArrowLeft') prev();
+   });
+   sync();
+ }
+ addEventListener('pagehide',()=>presenter?.close());
+ function fullscreen(){
+   if (document.fullscreenElement) document.exitFullscreen();
+   else document.documentElement.requestFullscreen().catch(()=>overview());
+ }
+ $('#prev').onclick=prev;
+ $('#next').onclick=next;
+ $('#jump').onclick=overview;
+ $('#close').onclick=overview;
+ for (const [label,action] of [
+   [words('P · Esittäjä','P · Presenter'),notes],
+   [words('R · Palauta dia','R · Reset slide'),reset],
+   [words('F · Koko näyttö','F · Fullscreen'),document.fullscreenEnabled && fullscreen],
+   [words('T · Teema','T · Theme'),document.querySelector('[data-theme-toggle]') && (()=>document.documentElement.classList.toggle('dark'))],
+   [words('Tulosta','Print'),()=>window.print()]
+ ]) {
+   if(!action) continue;
+   const button=document.createElement('button');
+   button.textContent=label;
+   button.onclick=()=>{menu.close();action()};
+   $('#actions').append(button);
+ }
+ $('#keys').textContent=words('← → tai välilyönti · Home / End · O tai ? avaa · Esc sulkee','← → or Space · Home / End · O or ? opens · Esc closes');
+ labels.forEach((label,j)=>{
+   const item=document.createElement('li'),btn=document.createElement('button');
+   btn.textContent=label;
+   btn.onclick=()=>{menu.close();show(j)};
+   item.append(btn); menu.querySelector('ol').append(item);
+ });
+ document.addEventListener('keydown',e=>{
+   if (menu.open||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.isComposing) return;
+   if(e.target.isContentEditable || e.target.closest('section :is(button,input,select,textarea,summary,a,[tabindex],[role=slider])')){
+     if(e.key==='Escape') e.target.blur();
+     return;
+   }
+   if(e.key===' '&&e.target.closest('button')) return;
+   const key=e.key.toLowerCase();
+   const commands={arrowright:next,' ':next,arrowleft:prev,home:()=>show(0),end:()=>show(slides.length-1),
+     o:overview,'?':overview,p:notes,r:reset,f:document.fullscreenEnabled && fullscreen,
+     t:document.querySelector('[data-theme-toggle]') && (()=>document.documentElement.classList.toggle('dark'))};
+   if(Object.hasOwn(commands,key)&&commands[key]){e.preventDefault();commands[key]()}
+ });
+ window.deck={show,next,prev,reset,goStep:phase=>show(i,phase)};
+ show(0);
+})();
+</script>
+<script id="interactions">
+const rows=[
+  [101,'Pohjoinen','Erä',7400,[150,250]],
+  [102,'Pohjoinen','Retki',5000,[1000]],
+  [103,'Etelä','Erä',6500,[500]],
+  [104,'Etelä','Retki',2000,[]]
+];
+const role=document.querySelector('#role'), group=document.querySelector('#group');
+const net=row=>row[3]-row[4].reduce((a,b)=>a+b,0);
+const sum=list=>list.reduce((total,row)=>total+net(row),0);
+const euros=n=>n.toLocaleString('fi-FI')+' €';
+function update(){
+  const visible=rows.filter(r=>(!role.value||r[1]===role.value)&&(!group.value||r[2]===group.value));
+  const body=document.querySelector('tbody');
+  body.replaceChildren();
+  for(const row of visible){
+    const line=body.insertRow();
+    for(const text of [...row.slice(0,3),euros(net(row))]) line.insertCell().textContent=text;
+  }
+  document.querySelector('output').textContent=euros(sum(visible));
+  document.querySelector('.meter div').style.width=`${sum(visible)/sum(rows)*100}%`;
+  document.querySelector('#count').textContent=`Näkyvissä ${visible.length} / ${rows.length} riviä`;
+}
+role.onchange=group.onchange=update;
+document.querySelector('#restore').onclick=window.deck.reset;
+document.querySelector('#scope').addEventListener('deckreset',()=>{
+  role.value=group.value='';
+  update();
+});
+update();
+</script>
+</body>
+</html>

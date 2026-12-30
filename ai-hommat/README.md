@@ -13,11 +13,25 @@ Valitse skilli sen mukaan, mitä tarvitset seuraavaksi. Nuolet näyttävät,
 mihin aiemman vaiheen tulosta voi käyttää. Voit aloittaa suoraan demosta.
 Kartassa `-ohan` on jätetty nimistä pois.
 
-**Kokeile heti:** avaa [huonevarausdemo](.agents/skills/prepare-demo-ohan/template.html)
-paikallisesti selaimessa ja etene nuolinäppäimillä. Kokeile, mitä tapahtuu, kun
-toinen varaaja ehtii ensin. [Esittäjän muistiinpanot](.agents/skills/prepare-demo-ohan/presenter-notes.md)
-ovat erillään jaettavasta esityksestä. [Tuntikirjausharjoituksessa](evals/tuntikirjaukset.md)
-voit kokeilla kaikkia neljää skilliä samalla aineistolla.
+**Kokeile demoa:** avaa paikallisesti [BI-ratkaisu](.agents/skills/prepare-demo-ohan/examples/bi.html)
+tai [AI-avusteinen kehitystyö](.agents/skills/prepare-demo-ohan/examples/workflow.html)
+selaimessa. Vertaa alueiden myyntiä tai seuraa yhden säännön matkaa testiksi.
+Nuolilla vaihdat vaihetta, `O` avaa sisällön ja ohjeet, `P` avaa esittäjän
+ikkunan. Jaa vain yleisöikkuna. Tiedoston vastaanottaja voi lukea myös muistiinpanot.
+
+`prepare-demo-ohan` ehdottaa ensin esityksen rakennetta. Sovelluskierros alkaa
+kokonaiskuvasta. Kehittäjälle skilli voi näyttää saman esimerkin arkkitehtuuri-,
+tietomalli- ja sekvenssikaavioissa. Se hyödyntää olemassa olevaa eristettyä
+E2E-ympäristöä harjoitteluun ja varakuvien ottamiseen. Pyydä erikseen uuden
+demokannan tai käynnistimen rakentamista.
+
+Pyydä suoraan valmis esitys, jos haluat sen etenevän itsenäisesti.
+Esitykset toimivat ilman verkkoa
+yhdestä HTML-tiedostosta. [Rungon ohjeessa](.agents/skills/prepare-demo-ohan/references/engine.md)
+on paikallisen Mermaid-renderöinnin ja selaintestien vaatimukset.
+[Tuntikirjausharjoituksessa](evals/tuntikirjaukset.md) voit kokeilla kaikkia
+neljää skilliä samalla aineistolla. [Demokokeet](evals/prepare-demo.md)
+vertaavat eri aiheita ja yleisöjä.
 
 ```mermaid
 flowchart TD

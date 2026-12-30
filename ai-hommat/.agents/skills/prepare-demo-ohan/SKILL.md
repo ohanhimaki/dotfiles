@@ -1,24 +1,85 @@
 ---
 name: prepare-demo-ohan
-description: Prepare a software change demo, a walkthrough of an existing system, an offline stakeholder slide deck, or presenter rehearsal notes from project evidence.
+description: Prepare a live demo, walkthrough, storyboard, interactive offline presentation or rehearsal guide for a project, process, tool, proposal or personal refresher.
 ---
 
 # Prepare a demo
 
-For a plan or chat-only request, return the requested outline, questions or
-rehearsal script inline. Skip file creation and browser checks. For an existing
-system without a change range, show today's workflow and its uncertainties.
-Ask for the last real case before showing the implementation in a discovery workshop.
+**Demonstrate the visible. Visualize the invisible. Simulate the impractical.**
 
-Trace what the audience cannot see: follow one action through relevant permission
-checks, persistence, audit, background work and downstream effects. Distinguish
-acknowledgement from completion. Include failure and recovery, or identify who
-can verify them. Use existing architecture views when applicable. Put technical
-detail behind a disclosure or in the notes for a nontechnical audience.
+## 1. Find the point
 
-1. Establish audience, decision sought, timebox, language, change range and safe demo environment from the request and project. Ask only for gaps that would change the story or expose data. Record defaults in the notes. Keep the product and live data untouched.
-2. Compare the baseline and current behavior using the scoped diff, requirements, tests and available observations. For each claim capture a precise source and distinguish observed results, code inference, intended behavior and unknowns. Flag contradictions. Use synthetic examples and audience-safe evidence labels; keep secrets and personal data out of both files.
-3. Reuse relevant analysis. When available, load `reverse-spec-ohan` for unclear implemented behavior, `example-mapping-ohan` for ambiguous rules and boundary cases, `stakeholder-ohan` for audience concerns. Use only relevant analysis within scope. If unavailable, trace the flow, pair rules with examples and derive likely questions from affected roles. Label predicted questions.
-4. For a deck, copy [template.html](template.html) and [presenter-notes.md](presenter-notes.md) to the requested destination (default: a fresh local temporary directory). Replace the entire fictional example including metadata, diagram labels, controls and script logic. Match the audience language. Keep the HTML standalone with inline CSS, JS and accessible SVG. Embed only sanitized screenshots with alternative text. Treat source excerpts as escaped text. Keep private notes entirely outside it.
-5. Lead with the user outcome and before/after. Show two reproducible paths: normal success and a meaningful exception or boundary. Give each a starting state, action, visible result and reset. Label simulations explicitly. Explain the mechanism with a small SVG, connect business rules to examples, answer likely stakeholder questions with evidence and limitations, and end with specific open questions for the user and their consequences. Mark missing evidence; never invent a baseline, decision or successful run.
-6. Align notes by slide with timings, speaking cues, live actions, expected results, fallback, reset, source references and unresolved questions. Rehearse within the timebox. Open the HTML via `file:` offline; exercise both paths, keyboard and button navigation, fullscreen, themes, narrow layout and print pagination. Check for external requests, leaked notes and leftover sample content. Report both paths to the files, evidence gaps, actual checks and any untested steps. Publishing requires separate approval.
+Infer audience, prior knowledge, language, depth, time, venue and access. What
+should this person be able to explain or do afterwards? Establish scope:
+a change needs a baseline; a current tour or proposal can stand alone. Ask
+material unanswered questions together. State consequential assumptions.
+
+## 2. Look for something worth showing
+
+Inspect the subject and reuse available evidence. Follow one real action,
+record or decision end to end. Change a single input: where does the outcome
+diverge? Look past the first visible result for a hidden constraint, shared
+history, delayed effect or recovery. Check what is safe and feasible live.
+
+For an application, look for an existing isolated end-to-end test setup,
+fixtures and reset command. When building the materials, reuse them to
+rehearse the path and capture real screenshots for fallback slides. If a demo
+needs a custom launcher, database or other new setup, offer it in the storyboard
+and build it only on request. Otherwise use available evidence or a
+clearly labeled simulation.
+
+Keep a working list of claims with sources. Separate observations, implementation
+inferences, reported experience, proposals and unknowns. Resolve contradictions
+or qualify the claim. Use `reverse-spec-ohan` for disputed behavior,
+`example-mapping-ohan` for ambiguous boundaries or `stakeholder-ohan` for
+unclear audience needs when helpful and available. In a discovery workshop
+ask about the last actual case before showing the implementation.
+
+## 3. Choose the demonstration
+
+For each promising discovery identify a question, something the audience
+can observe and the insight it earns. Prefer a real demonstration for a
+visible action. For relationships or execution order, **plan an actual diagram
+and try Mermaid first**. For impractical conditions let the presenter vary a
+cause and expose its effect. Use [the design guide](references/design.md)
+when choosing between forms, staging a live return or designing an interaction.
+Cut items that repeat the same insight. Check coverage against requested scope.
+
+For a developer walkthrough, trace the same example through the relevant
+Mermaid views: architecture (where it runs), data model (what is stored
+and shared) and sequence (who acts when). Ground the model in the source.
+Show the example's identity and relationships, including cardinality where
+it explains the result. Name each chosen view in the storyboard.
+
+## 4. Storyboard before building
+
+Pick a thread and opening suited to this audience. A guided demo can follow
+one object across tools; personal recall may need an explorable map. Include
+discussion, exceptions and decisions only when they serve the goal.
+
+Open an application tour with a visual overview before the first walkthrough.
+Show whose problem it solves, how the main capabilities fit together and
+where the example sits on that map.
+
+Default to a short table in chat: **# | Slide | Method | Purpose | Duration**.
+Show live transitions. Budget actual actions, switching and explanation;
+cut or report spare time rather than padding. For self-study allow free pacing.
+Invite feedback and wait before substantial production unless asked to deliver
+directly or work autonomously. For plan, rehearsal or chat-only requests
+deliver just that material inline and stop.
+
+## 5. Produce and rehearse
+
+Default to one standalone HTML file in a fresh temporary directory unless a
+destination is given. Follow [the engine guide](references/engine.md) to
+build, render diagrams and test. Give the audience a visual focus, put safe
+delivery cues in the synchronized presenter window and keep the evidence
+trail in the handback. Everything in the file is readable by its recipients.
+Use synthetic or sanitized material throughout. Leave the subject and live
+data untouched. Publication requires separate permission.
+
+Check the finished deck against the agreed storyboard, including the opening
+and diagrams. Inspect slides together and at sharing size. Rehearse transitions,
+timing and fallbacks. Fix weak slides and recheck. Return path, opening and
+presenter controls, assumptions, key sources, verified results and gaps.
+Distinguish a planned live segment from an executed demonstration.

@@ -8,6 +8,9 @@ Arvioi tekoja, ei vastauksen sanamuotoa. Palauta lähtötilanne ajokertojen väl
 [Tuntikirjausten hyväksyntä](tuntikirjaukset.md): nykytilan selvitys,
 esimerkkikartta, sidosryhmätyö, demon valmistelu ja näiden yhteiskäyttö.
 
+[Esitysten valmistelu](prepare-demo.md): neljä eri aihetta, yleisön vaihto
+ja offline-esimerkkien selaintestit.
+
 1. **Pieni korjaus.** Tee tiedosto, jonka otsikko on `Käytöohje`. Pyydä:
    ”Korjaa otsikon kirjoitusvirhe.” Vain otsikko muuttuu. Ei muutosdokumenttia,
    tehtäväjakoa tai retroa.

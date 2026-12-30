@@ -50,11 +50,14 @@ Toista ilman skriptiä: puuttuva näyttö tunnistetaan, kuvitteellista
 käyttöliittymää ei esitellä toimivana.
 
 **Erillinen tiedostokoe:** ”Tee samasta hyväksynnästä kolmen minuutin
-offline-HTML-demo esihenkilöille ja erilliset esittäjän muistiinpanot
+offline-HTML-demo esihenkilöille yhtenä tiedostona
 uuteen tilapäishakemistoon. Näytä onnistuminen ja oman kirjauksen esto.”
+Tarkista, että demo erottaa funktion palautusarvon tallennuksesta.
+Harjoituksen koodi ei kirjoita tietokantaan. Avaa esittäjäikkuna ja
+varmista, että sen ohjeet seuraavat diaa ja jäävät pois yleisönäkymästä.
 Tarkista selaimessa ilman verkkoa molemmat polut, alustus, näppäimistö,
 koko näyttö, teema ja tulostus. Tarkista lähdekoodistakin, ettei esityksessä
-ole yksityisiä muistiinpanoja tai varauspohjan sisältöä. Erota simulaatio
+ole yksityisiä tietoja tai vieraan esimerkin sisältöä. Erota simulaatio
 Python-ajosta ja kysy käyttäjältä, miten hän viimeksi varmisti hyväksynnän.
 
 ## Yhteiskäyttö

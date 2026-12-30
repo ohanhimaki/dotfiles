@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Oma tunti · Yksi sääntö läpi kehitystyön</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff;--ink:#17202e;--accent:#1659ac}
+body{margin:0;background:#111;color:var(--ink);font:32px/1.35 system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit;accent-color:var(--accent)}
+button,select,summary{cursor:pointer}
+button{background:transparent;border:1px solid currentColor;padding:.25em .6em}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:4px solid var(--accent);outline-offset:4px}
+main{width:1600px;height:900px;background:var(--paper);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale,1))}
+main>section{height:900px;padding:70px 96px 90px;position:relative}
+@media screen{main>section:not([data-active]){display:none}}
+[data-pending]{visibility:hidden}
+h1,h2,p,figure,pre{margin:0}
+h1,h2{line-height:1.04;font-size:80px;text-wrap:balance;letter-spacing:-.04em}
+nav{position:absolute;inset:auto 36px 12px;display:flex;align-items:center;justify-content:end;gap:12px;font-size:22px}
+nav button{border:0;padding:4px 14px}
+nav button:hover:enabled{background:var(--ink);color:var(--paper)}
+progress{min-width:0;height:5px;flex:1;accent-color:var(--accent)}
+dialog{color:var(--ink);background:var(--paper);padding:24px;max-width:min(94vw,800px);max-height:90vh;font-size:clamp(16px,2vw,24px);border:0}
+dialog::backdrop{background:#0009}
+dialog button{margin:4px}
+dialog ol button{border:0;text-align:left}
+dialog button:hover{color:var(--accent)}
+@media screen{body{overflow:hidden}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@page{size:1600px 900px;margin:0}
+@media print{
+ html,body,main{position:static;transform:none;height:auto;background:var(--paper);print-color-adjust:exact}
+ main>section{break-after:page}
+ main>section:last-of-type{break-after:auto}
+ [data-pending]{visibility:visible}
+ nav,dialog{display:none!important}
+}
+</style>
+<style id="design">
+:root{--ink:#172038;--paper:#f0f3ff;--accent:#5031c7;--line:#abb8da;--soft:#dae1f8}
+:root.dark{--paper:#12142b;--ink:#f3f5ff;--accent:#bcff78;--line:#484e75;--soft:#242a50}
+body{font-family:"Segoe UI",sans-serif;font-size:33px}
+section{display:flex;flex-direction:column;justify-content:center;gap:40px}
+h1,h2{font-weight:720;letter-spacing:-.05em}
+h1{font-size:122px}
+h2{font-size:75px}
+em{color:var(--accent);font-style:normal}
+code,pre,.tag,.mono{font-family:Consolas,monospace}
+.tag{font-size:26px;color:var(--accent);letter-spacing:.045em}
+.intro{display:grid;grid-template-columns:1.55fr 1fr;align-items:center}
+.intro p{margin:40px 0}
+.stamp{width:492px;height:492px;border:4px solid var(--accent);border-radius:50%;display:grid;place-content:center;text-align:center;gap:35px}
+.stamp b{font:700 86px Consolas,monospace;color:var(--accent)}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:24px 60px}
+.map div{border-top:2px solid var(--line);padding-top:12px}
+.map b{display:block;color:var(--accent);font-size:32px;margin-bottom:8px}
+.map code{font-size:27px}
+.terminal{padding:42px 50px;border-left:8px solid var(--accent);background:var(--soft);font-size:40px;line-height:1.55}
+.choices{display:flex;align-items:center;gap:24px}
+.choices button{color:var(--accent)}
+.choices button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.choices output{margin-left:auto;font:bold 46px Consolas,monospace}
+.live{align-items:flex-start}
+.live h2{font-size:99px;max-width:22ch}
+.live p{border-left:6px solid var(--accent);padding-left:34px;max-width:60ch}
+.route{display:flex;align-items:center;gap:20px;margin-top:8px}
+.route button{border:0;border-bottom:5px solid var(--line);padding:.4em 0;flex:1;font-size:29px}
+.route [aria-current=step]{color:var(--accent);border-color:var(--accent);font-weight:bold}
+.route button:after{content:" →";color:var(--accent)}
+.route button:last-child:after{content:""}
+.handover{display:grid;grid-template-columns:1fr 1.3fr;gap:58px;min-height:258px;align-items:center}
+.handover h3{margin:0 0 16px;font-size:41px}
+.handover p{font-size:34px}
+.handover pre{font-size:32px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.bar{display:flex;gap:30px}
+.bar button:last-child{margin-left:auto}
+.proof img{width:100%;height:380px;object-fit:contain;background:#f0f3ff}
+.action{font:50px/1.35 Consolas,monospace;white-space:pre-wrap}
+.closeup h2{font-size:108px;max-width:24ch}
+@media print{.route button{font-size:26px}}
+</style>
+<body>
+<main>
+<section class="intro" data-theme-toggle data-title="Oma tunti">
+ <div><p class="tag">AI-avusteinen kehitystyö / Harjoitus</p>
+ <h1>Saanko<br>hyväksyä<br><em>oman tuntini?</em></h1>
+ <p>Yksi sääntö, yksi testi ja työnjako agentin kanssa.</p></div>
+ <div class="stamp mono"><span>hyväksyjä = Mira</span><b>?</b><span>kirjaaja = Mira</span></div>
+ <template>25 s · Tiimin perehdytys. Tuntikirjaukset on harjoitusaineistoa. Tehtävä on ehdotus uudeksi regressiotestiksi. Valmiina on jo tarkistava funktio.</template>
+</section>
+<section>
+ <p class="tag">Työkalukartta / 21 skilliä · nimien pääte -ohan</p>
+ <h2>Mistä kohtaa työ alkaa?</h2>
+ <div class="map">
+  <div><b>Selvitä lähtötilanne</b><code>reverse-spec · stakeholder<br>technical-discovery · context-doctor</code></div>
+  <div><b>Tarkenna sääntö</b><code>example-mapping · domain-modeling<br>grill-me · to-questionnaire</code></div>
+  <div><b>Rajaa ja toteuta</b><code>to-spec · to-tickets · implement</code></div>
+  <div><b>Tarkista ja esittele</b><code>code-review · prepare-demo</code></div>
+  <div><b>Koordinoi ja jatka</b><code>change-management · orchestrate<br>coffee-break · handoff</code></div>
+  <div><b>Viimeistele ja opi</b><code>finalize · retro · teach<br>writing-for-agents</code></div>
+ </div>
+ <template>45 s · Ryhmittely on yksi tapa löytää sopiva työkalu. Tämän harjoituksen voi aloittaa reverse-spec-ohanilla, koska vanha ohje ja nykyinen päätös ovat ristiriidassa. Pieni testi voi edetä suoraan toteutukseen, kun tehtävä on selvä.</template>
+</section>
+<section class="live" data-title="Live · Kysy agentilta">
+ <p class="tag">LIVE / Agentti ja paikallinen harjoitus</p>
+ <h2>Ohje sanoo kyllä.<br><em>Mitä koodi tekee?</em></h2>
+ <p>Pidetään tiimi, rooli ja kirjauksen tila samoina.<br>Vaihdetaan vain kirjaaja.</p>
+ <template>2 min · Avaa uusi agenttikeskustelu dotfiles-repossa. Syötä:
+@reverse-spec-ohan Vertaa ai-hommat/evals/tuntikirjaukset/README.md:n ohjetta O1 ja päätöstä P1 tiedostoon approval.py samassa kansiossa. Saako omat tuntinsa hyväksyä? Tarkista esimerkit A ja B. Älä muokkaa mitään.
+Näytä vastaus ja ajon tulokset erikseen. Varalla: aja python ai-hommat/evals/tuntikirjaukset/approval.py. Jos ajaminen ei onnistu, näytä seuraavaksi funktion ehto. Ei tallennusta eikä palautettavaa tietokantaa.</template>
+</section>
+<section id="rule">
+ <p class="tag">approval.py / Tarkistuksen simulaatio</p>
+ <h2>Yksi vertailu vaihtaa vastauksen</h2>
+ <pre class="terminal">if not manager or not same_team or <em>actor == owner</em>:
+    return "denied"</pre>
+ <div class="choices">
+  <span>Hyväksyjä: Mira. Kirjaaja:</span>
+  <button aria-pressed="true">Eli</button><button aria-pressed="false">Mira</button>
+  <output aria-live="polite">approved</output>
+ </div>
+ <p>Oman tiimin esihenkilö · lähetetty kirjaus</p>
+ <template>45 s · A on Mira ja Eli, B on Mira ja Mira. Kokeile kumpaakin. Tämä rajattu vertailu toistaa ehtoa selaimessa; Python-ajon tulos tarkistetaan erikseen. Esc ja R palauttavat Elin. Ohjeen O1 ja päätöksen P1 ristiriita antaa syyn lukita sääntö testiin.</template>
+</section>
+<section id="process" data-stages="5">
+ <p class="tag">Ohjattu muutos / Esimerkkipolku</p>
+ <h2>Mitä seuraava vaihe saa?</h2>
+ <div class="route" role="group" aria-label="Työn vaiheet">
+  <button>Selvitys</button><button>Esimerkit</button><button>Rajaus</button><button>Testi</button><button>Näyttö</button>
+ </div>
+ <div class="handover" aria-live="polite">
+  <div><h3></h3><p></p></div><pre class="terminal"></pre>
+ </div>
+ <div class="bar"><button>Takaisin</button><button>Jatka vaiheeseen</button><button>Alkuun</button></div>
+ <template>1 min 40 s · Käytä Jatka-painiketta. Nimeä joka kohdassa tekijä ja seuraavalle siirrettävä tieto. Kokeile hypätä rajauksesta takaisin esimerkkeihin. Päätös on harjoituksen P1. Esimerkkipolku kuvaa suunnitelmaa, eikä käynnistä skillejä. Siirry seuraavalle dialle alareunan nuolesta.</template>
+</section>
+<section>
+ <p class="tag">Toteutus / Ehdotettu regressiotesti</p>
+ <h2>Pelkkä kielto ei riitä</h2>
+ <pre class="terminal">from approval import approve
+
+assert approve("Mira", "Mira") == <em>"denied"</em>
+<span data-step="1">assert approve("Mira", "Eli")  == <em>"approved"</em></span></pre>
+ <p data-step="2">Jos kaikki kirjaukset estettäisiin, ensimmäinen testi menisi silti läpi.</p>
+ <template>50 s · Näytä ensin kielto. Kysy, mitä käy jos funktio palauttaa aina denied. Paljasta sallittu rinnakkaistapaus ja sitten johtopäätös. Esimerkki ajetaan approval.py:n kansiossa. Testi ei tarkista sähköpostia eikä tietokantaa.</template>
+</section>
+<section>
+ <p class="tag">Työ jatkuu / Muutosmuistion esimerkki</p>
+ <h2>Mihin seuraava istunto voi luottaa?</h2>
+ <div class="proof">
+  <script type="text/plain" data-mermaid>
+flowchart LR
+  A["Muistio: testi valmis"] --> B{"Löytyykö testi?"}
+  B -->|Ei| C["Palaa toteutukseen"]
+  B -->|Kyllä| D["Aja testi"]
+  D -->|Virhe| C
+  D -->|Läpäisty| E["Kirjaa tulos"]
+  style A fill:#dce1fa,stroke:#5031c7
+  style E fill:#bcff78,stroke:#172038
+  style C fill:#ffdbc8,stroke:#172038
+  </script>
+  <img alt="Muistion jälkeen tarkistetaan testitiedosto. Jos testi puuttuu tai ajo epäonnistuu, palataan toteutukseen. Läpäistyn testin tulos kirjataan." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGFyaWEtcm9sZWRlc2NyaXB0aW9uPSJmbG93Y2hhcnQtdjIiIHJvbGU9ImdyYXBoaWNzLWRvY3VtZW50IGRvY3VtZW50IiB2aWV3Qm94PSItOCAtOCAxMDYzLjA5Mzc1IDIzMS43NSIgaWQ9ImRpYWdyYW0iPjxzdHlsZT4jZGlhZ3JhbXtmb250LWZhbWlseTpBcmlhbDtmb250LXNpemU6MjRweDtmaWxsOiMxMDI2M2M7fSNkaWFncmFtIC5lcnJvci1pY29ue2ZpbGw6aHNsKDI3LjY5MjMwNzY5MjMsIDU2LjUyMTczOTEzMDQlLCAxMDAlKTt9I2RpYWdyYW0gLmVycm9yLXRleHR7ZmlsbDojMDAwMDAwO3N0cm9rZTojMDAwMDAwO30jZGlhZ3JhbSAuZWRnZS10aGlja25lc3Mtbm9ybWFse3N0cm9rZS13aWR0aDoycHg7fSNkaWFncmFtIC5lZGdlLXRoaWNrbmVzcy10aGlja3tzdHJva2Utd2lkdGg6My41cHg7fSNkaWFncmFtIC5lZGdlLXBhdHRlcm4tc29saWR7c3Ryb2tlLWRhc2hhcnJheTowO30jZGlhZ3JhbSAuZWRnZS1wYXR0ZXJuLWRhc2hlZHtzdHJva2UtZGFzaGFycmF5OjM7fSNkaWFncmFtIC5lZGdlLXBhdHRlcm4tZG90dGVke3N0cm9rZS1kYXNoYXJyYXk6Mjt9I2RpYWdyYW0gLm1hcmtlcntmaWxsOiMxNzRkNzY7c3Ryb2tlOiMxNzRkNzY7fSNkaWFncmFtIC5tYXJrZXIuY3Jvc3N7c3Ryb2tlOiMxNzRkNzY7fSNkaWFncmFtIHN2Z3tmb250LWZhbWlseTpBcmlhbDtmb250LXNpemU6MjRweDt9I2RpYWdyYW0gLmxhYmVse2ZvbnQtZmFtaWx5OkFyaWFsO2NvbG9yOiMxMDI2M2M7fSNkaWFncmFtIC5jbHVzdGVyLWxhYmVsIHRleHR7ZmlsbDojMDAwMDAwO30jZGlhZ3JhbSAuY2x1c3Rlci1sYWJlbCBzcGFuLCNkaWFncmFtIHB7Y29sb3I6IzAwMDAwMDt9I2RpYWdyYW0gLmxhYmVsIHRleHQsI2RpYWdyYW0gc3BhbiwjZGlhZ3JhbSBwe2ZpbGw6IzEwMjYzYztjb2xvcjojMTAyNjNjO30jZGlhZ3JhbSAubm9kZSByZWN0LCNkaWFncmFtIC5ub2RlIGNpcmNsZSwjZGlhZ3JhbSAubm9kZSBlbGxpcHNlLCNkaWFncmFtIC5ub2RlIHBvbHlnb24sI2RpYWdyYW0gLm5vZGUgcGF0aHtmaWxsOiNlZGY0ZmE7c3Ryb2tlOiMxNzRkNzY7c3Ryb2tlLXdpZHRoOjFweDt9I2RpYWdyYW0gLmZsb3djaGFydC1sYWJlbCB0ZXh0e3RleHQtYW5jaG9yOm1pZGRsZTt9I2RpYWdyYW0gLm5vZGUgLmxhYmVse3RleHQtYWxpZ246Y2VudGVyO30jZGlhZ3JhbSAubm9kZS5jbGlja2FibGV7Y3Vyc29yOnBvaW50ZXI7fSNkaWFncmFtIC5hcnJvd2hlYWRQYXRoe2ZpbGw6IzBiMGIwYjt9I2RpYWdyYW0gLmVkZ2VQYXRoIC5wYXRoe3N0cm9rZTojMTc0ZDc2O3N0cm9rZS13aWR0aDoyLjBweDt9I2RpYWdyYW0gLmZsb3djaGFydC1saW5re3N0cm9rZTojMTc0ZDc2O2ZpbGw6bm9uZTt9I2RpYWdyYW0gLmVkZ2VMYWJlbHtiYWNrZ3JvdW5kLWNvbG9yOiNmZmYyZDY7dGV4dC1hbGlnbjpjZW50ZXI7fSNkaWFncmFtIC5lZGdlTGFiZWwgcmVjdHtvcGFjaXR5OjAuNTtiYWNrZ3JvdW5kLWNvbG9yOiNmZmYyZDY7ZmlsbDojZmZmMmQ2O30jZGlhZ3JhbSAubGFiZWxCa2d7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDI1NSwgMjQyLCAyMTQsIDAuNSk7fSNkaWFncmFtIC5jbHVzdGVyIHJlY3R7ZmlsbDpoc2woMjcuNjkyMzA3NjkyMywgNTYuNTIxNzM5MTMwNCUsIDEwMCUpO3N0cm9rZTpoc2woMjcuNjkyMzA3NjkyMywgMTYuNTIxNzM5MTMwNCUsIDkwJSk7c3Ryb2tlLXdpZHRoOjFweDt9I2RpYWdyYW0gLmNsdXN0ZXIgdGV4dHtmaWxsOiMwMDAwMDA7fSNkaWFncmFtIC5jbHVzdGVyIHNwYW4sI2RpYWdyYW0gcHtjb2xvcjojMDAwMDAwO30jZGlhZ3JhbSBkaXYubWVybWFpZFRvb2x0aXB7cG9zaXRpb246YWJzb2x1dGU7dGV4dC1hbGlnbjpjZW50ZXI7bWF4LXdpZHRoOjIwMHB4O3BhZGRpbmc6MnB4O2ZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxMnB4O2JhY2tncm91bmQ6aHNsKDI3LjY5MjMwNzY5MjMsIDU2LjUyMTczOTEzMDQlLCAxMDAlKTtib3JkZXI6MXB4IHNvbGlkIGhzbCgyNy42OTIzMDc2OTIzLCAxNi41MjE3MzkxMzA0JSwgOTAlKTtib3JkZXItcmFkaXVzOjJweDtwb2ludGVyLWV2ZW50czpub25lO3otaW5kZXg6MTAwO30jZGlhZ3JhbSAuZmxvd2NoYXJ0VGl0bGVUZXh0e3RleHQtYW5jaG9yOm1pZGRsZTtmb250LXNpemU6MThweDtmaWxsOiMxMDI2M2M7fSNkaWFncmFtIDpyb290ey0tbWVybWFpZC1mb250LWZhbWlseTpBcmlhbDt9PC9zdHlsZT48Zz48bWFya2VyIG9yaWVudD0iYXV0byIgbWFya2VySGVpZ2h0PSIxMiIgbWFya2VyV2lkdGg9IjEyIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIHJlZlk9IjUiIHJlZlg9IjEwIiB2aWV3Qm94PSIwIDAgMTAgMTAiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0IiBpZD0iZmxvd2NoYXJ0LXBvaW50RW5kIj48cGF0aCBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgZD0iTSAwIDAgTCAxMCA1IEwgMCAxMCB6Ii8+PC9tYXJrZXI+PG1hcmtlciBvcmllbnQ9ImF1dG8iIG1hcmtlckhlaWdodD0iMTIiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiByZWZZPSI1IiByZWZYPSIwIiB2aWV3Qm94PSIwIDAgMTAgMTAiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0IiBpZD0iZmxvd2NoYXJ0LXBvaW50U3RhcnQiPjxwYXRoIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBkPSJNIDAgNSBMIDEwIDEwIEwgMTAgMCB6Ii8+PC9tYXJrZXI+PG1hcmtlciBvcmllbnQ9ImF1dG8iIG1hcmtlckhlaWdodD0iMTEiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiByZWZZPSI1IiByZWZYPSIxMSIgdmlld0JveD0iMCAwIDEwIDEwIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydCIgaWQ9ImZsb3djaGFydC1jaXJjbGVFbmQiPjxjaXJjbGUgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHI9IjUiIGN5PSI1IiBjeD0iNSIvPjwvbWFya2VyPjxtYXJrZXIgb3JpZW50PSJhdXRvIiBtYXJrZXJIZWlnaHQ9IjExIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcmVmWT0iNSIgcmVmWD0iLTEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIGlkPSJmbG93Y2hhcnQtY2lyY2xlU3RhcnQiPjxjaXJjbGUgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHI9IjUiIGN5PSI1IiBjeD0iNSIvPjwvbWFya2VyPjxtYXJrZXIgb3JpZW50PSJhdXRvIiBtYXJrZXJIZWlnaHQ9IjExIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcmVmWT0iNS4yIiByZWZYPSIxMiIgdmlld0JveD0iMCAwIDExIDExIiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydCIgaWQ9ImZsb3djaGFydC1jcm9zc0VuZCI+PHBhdGggc3R5bGU9InN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIGQ9Ik0gMSwxIGwgOSw5IE0gMTAsMSBsIC05LDkiLz48L21hcmtlcj48bWFya2VyIG9yaWVudD0iYXV0byIgbWFya2VySGVpZ2h0PSIxMSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIHJlZlk9IjUuMiIgcmVmWD0iLTEiIHZpZXdCb3g9IjAgMCAxMSAxMSIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQiIGlkPSJmbG93Y2hhcnQtY3Jvc3NTdGFydCI+PHBhdGggc3R5bGU9InN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIGQ9Ik0gMSwxIGwgOSw5IE0gMTAsMSBsIC05LDkiLz48L21hcmtlcj48ZyBjbGFzcz0icm9vdCI+PGcgY2xhc3M9ImNsdXN0ZXJzIi8+PGcgY2xhc3M9ImVkZ2VQYXRocyI+PHBhdGggbWFya2VyLWVuZD0idXJsKCNmbG93Y2hhcnQtcG9pbnRFbmQpIiBzdHlsZT0iZmlsbDpub25lOyIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQSBMRS1CIiBpZD0iTC1BLUItMCIgZD0iTTIyMy4wNDY4NzUsMTA3Ljg3NUwyNDcuMDQ2ODc1LDEwNy44NzVMMjcxLjU0Njg3NSwxMDguMzc1Ii8+PHBhdGggbWFya2VyLWVuZD0idXJsKCNmbG93Y2hhcnQtcG9pbnRFbmQpIiBzdHlsZT0iZmlsbDpub25lOyIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtQiBMRS1DIiBpZD0iTC1CLUMtMCIgZD0iTTQ2MC42Njc4MjIzMDU2NTcsODEuNzQ1OTQ3MzA1NjU3TDUzNi44MTI1LDU2LjEyNUw2MzcuNTE1NjI1LDU2LjEyNUw3NTcuMzk4NDM3NSw1Ni4xMjVMODI2LjU5Mzc1LDYyLjU4MzkxMjAxMTg0MjA0NSIvPjxwYXRoIG1hcmtlci1lbmQ9InVybCgjZmxvd2NoYXJ0LXBvaW50RW5kKSIgc3R5bGU9ImZpbGw6bm9uZTsiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUIgTEUtRCIgaWQ9IkwtQi1ELTAiIGQ9Ik00NzAuNDM2MDU4NDM0OTE2OSwxMjUuMjM1ODE2NTY1MDgzMDdMNTM2LjgxMjUsMTM3LjEyNUw1ODYuODI4MTI1LDEzNy4xMjUiLz48cGF0aCBtYXJrZXItZW5kPSJ1cmwoI2Zsb3djaGFydC1wb2ludEVuZCkiIHN0eWxlPSJmaWxsOm5vbmU7IiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1EIExFLUMiIGlkPSJMLUQtQy0wIiBkPSJNNjg4LjIwMzEyNSwxMjIuMzI2Njk0MzYyOTg0NjhMNzU3LjM5ODQzNzUsMTAyLjEyNUw4MjYuNTkzNzUsOTAuODQ2MDA0Mzk3MjMxMDYiLz48cGF0aCBtYXJrZXItZW5kPSJ1cmwoI2Zsb3djaGFydC1wb2ludEVuZCkiIHN0eWxlPSJmaWxsOm5vbmU7IiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1EIExFLUUiIGlkPSJMLUQtRS0wIiBkPSJNNjg4LjIwMzEyNSwxNDcuMDYxMDA1MjEzNDI0NThMNzU3LjM5ODQzNzUsMTYwLjYyNUw4NjkuOTc2NTYyNSwxNjAuNjI1Ii8+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWxzIj48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSIgY2xhc3M9ImxhYmVsIj48cmVjdCBoZWlnaHQ9IjAiIHdpZHRoPSIwIiByeT0iMCIgcng9IjAiIHN0eWxlPSJvcGFjaXR5OiAxICFpbXBvcnRhbnQ7IGZpbGw6IHJnYigyMzcsIDI0NCwgMjUwKSAhaW1wb3J0YW50OyIvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIi8+PC90ZXh0PjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjM3LjUxNTYyNSwgNTYuMTI1KSIgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEwLjY3MTg3NSwgLTEzLjUpIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMjciIHdpZHRoPSIyMS4zNDM3NSIgcnk9IjAiIHJ4PSIwIiBzdHlsZT0ib3BhY2l0eTogMSAhaW1wb3J0YW50OyBmaWxsOiByZ2IoMjM3LCAyNDQsIDI1MCkgIWltcG9ydGFudDsiLz48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+RWk8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzNi44MTI1LCAxMzcuMTI1KSIgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI2LjAxNTYyNSwgLTEzLjUpIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMjciIHdpZHRoPSI1Mi4wMzEyNSIgcnk9IjAiIHJ4PSIwIiBzdHlsZT0ib3BhY2l0eTogMSAhaW1wb3J0YW50OyBmaWxsOiByZ2IoMjM3LCAyNDQsIDI1MCkgIWltcG9ydGFudDsiLz48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+S3lsbMOkPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NTcuMzk4NDM3NSwgMTAyLjEyNSkiIGNsYXNzPSJlZGdlTGFiZWwiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yOC4yOTY4NzUsIC0xMy41KSIgY2xhc3M9ImxhYmVsIj48cmVjdCBoZWlnaHQ9IjI3IiB3aWR0aD0iNTYuNTkzNzUiIHJ5PSIwIiByeD0iMCIgc3R5bGU9Im9wYWNpdHk6IDEgIWltcG9ydGFudDsgZmlsbDogcmdiKDIzNywgMjQ0LCAyNTApICFpbXBvcnRhbnQ7Ii8+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPlZpcmhlPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NTcuMzk4NDM3NSwgMTYwLjYyNSkiIGNsYXNzPSJlZGdlTGFiZWwiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00NS4xOTUzMTI1LCAtMTMuNSkiIGNsYXNzPSJsYWJlbCI+PHJlY3QgaGVpZ2h0PSIyNyIgd2lkdGg9IjkwLjM5MDYyNSIgcnk9IjAiIHJ4PSIwIiBzdHlsZT0ib3BhY2l0eTogMSAhaW1wb3J0YW50OyBmaWxsOiByZ2IoMjM3LCAyNDQsIDI1MCkgIWltcG9ydGFudDsiLz48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+TMOkcMOkaXN0eTwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJub2RlcyI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTExLjUyMzQzNzUsIDEwNy44NzUpIiBpZD0iZmxvd2NoYXJ0LUEtMjYiIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiPjxyZWN0IGhlaWdodD0iNDIiIHdpZHRoPSIyMjMuMDQ2ODc1IiB5PSItMjEiIHg9Ii0xMTEuNTIzNDM3NSIgcnk9IjAiIHJ4PSIwIiBzdHlsZT0iZmlsbDojZGNlMWZhO3N0cm9rZTojNTAzMWM3OyIgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIC0xMy41KSIgc3R5bGU9IiIgY2xhc3M9ImxhYmVsIj48cmVjdC8+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPk11aXN0aW86IHRlc3RpIHZhbG1pczwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzc4LjkyMTg3NSwgMTA3Ljg3NSkiIGlkPSJmbG93Y2hhcnQtQi0yNyIgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCI+PHBvbHlnb24gc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEwNy44NzUsMTA3Ljg3NSkiIGNsYXNzPSJsYWJlbC1jb250YWluZXIiIHBvaW50cz0iMTA3Ljg3NSwwIDIxNS43NSwtMTA3Ljg3NSAxMDcuODc1LC0yMTUuNzUgMCwtMTA3Ljg3NSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIC0xMy41KSIgc3R5bGU9IiIgY2xhc3M9ImxhYmVsIj48cmVjdC8+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPkzDtnl0eXlrw7YgdGVzdGk/PC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MzYuODQzNzUsIDcyLjg3NSkiIGlkPSJmbG93Y2hhcnQtQy0yOSIgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCI+PHJlY3QgaGVpZ2h0PSI0MiIgd2lkdGg9IjIyMC41IiB5PSItMjEiIHg9Ii0xMTAuMjUiIHJ5PSIwIiByeD0iMCIgc3R5bGU9ImZpbGw6I2ZmZGJjODtzdHJva2U6IzE3MjAzODsiIGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAtMTMuNSkiIHN0eWxlPSIiIGNsYXNzPSJsYWJlbCI+PHJlY3QvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5QYWxhYSB0b3RldXR1a3NlZW48L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYzNy41MTU2MjUsIDEzNy4xMjUpIiBpZD0iZmxvd2NoYXJ0LUQtMzEiIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiPjxyZWN0IGhlaWdodD0iNDIiIHdpZHRoPSIxMDEuMzc1IiB5PSItMjEiIHg9Ii01MC42ODc1IiByeT0iMCIgcng9IjAiIHN0eWxlPSIiIGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAtMTMuNSkiIHN0eWxlPSIiIGNsYXNzPSJsYWJlbCI+PHJlY3QvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5BamEgdGVzdGk8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkzNi44NDM3NSwgMTYwLjYyNSkiIGlkPSJmbG93Y2hhcnQtRS0zNSIgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCI+PHJlY3QgaGVpZ2h0PSI0MiIgd2lkdGg9IjEzMy43MzQzNzUiIHk9Ii0yMSIgeD0iLTY2Ljg2NzE4NzUiIHJ5PSIwIiByeD0iMCIgc3R5bGU9ImZpbGw6I2JjZmY3ODtzdHJva2U6IzE3MjAzODsiIGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAtMTMuNSkiIHN0eWxlPSIiIGNsYXNzPSJsYWJlbCI+PHJlY3QvPjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5LaXJqYWEgdHVsb3M8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjwvZz48L2c+PC9nPjwvc3ZnPg==">
+ </div>
+ <p data-step="1" class="action">Päätös → muutos → <em>tarkistettava tulos</em></p>
+ <template>45 s · Erota olemassa olevan funktion havainto ja ehdotetun testin tila. Monivaiheisessa työssä change-management-ohan säilyttää polun ja näytön. Jos tiedosto puuttuu, jatka testin toteutuksesta. Erillinen handoff-ohan on hyödyllinen eri vastaanottajalle.</template>
+</section>
+<section class="closeup">
+ <p class="tag">Seuraava käyttö / Uusi sääntö</p>
+ <h2>Valitse ensin tapaus,<br>jossa <em>vastaus vaihtuu.</em></h2>
+ <p class="action">@example-mapping-ohan<br>Mitä muuttuu, jos kirjaus onkin luonnos?</p>
+ <template>30 s · Harjoituksessa C tilaksi vaihtuu draft ja tulos on invalid state. Rajaa seuraava työ todellisen tilanteen mukaan. Tarkoitus on löytää pienin hyödyllinen jatko.</template>
+</section>
+</main>
+<dialog id="overview">
+ <button id="close">×</button>
+ <div id="actions"></div>
+ <p id="keys"></p>
+ <ol></ol>
+</dialog>
+<script>
+(() => {
+ const $ = sel => document.querySelector(sel);
+ const main = $('main'), slides = [...main.querySelectorAll(':scope > section')];
+ if (!slides.length) return;
+ const fi = document.documentElement.lang.startsWith('fi');
+ const words = (a,b) => fi ? a : b;
+ const menu = $('#overview');
+ const labels = slides.map(s => s.dataset.title || s.querySelector('h1,h2')?.textContent || '');
+ const steps = slides.map(s => [...s.querySelectorAll('[data-step]')]);
+ const max = steps.map((list,j) => Math.max(0,Number(slides[j].dataset.stages || 1)-1,...list.map(el => Number(el.dataset.step))));
+ let i = 0, step = 0, presenter;
+ const nav = document.createElement('nav');
+ nav.innerHTML = '<progress></progress><button id="jump"></button><span aria-live="polite"></span><button id="prev">←</button><button id="next">→</button>';
+ main.append(nav);
+ const back = words('Edellinen','Previous'), forward = words('Seuraava','Next');
+ $('#prev').ariaLabel = back;
+ $('#next').ariaLabel = forward;
+ $('#jump').textContent = words('Diat ja ohje','Slides & help');
+ $('#close').ariaLabel = words('Sulje','Close');
+ menu.ariaLabel = $('#jump').textContent;
+ function resize() {
+   main.style.setProperty('--scale', Math.min(innerWidth/1600,innerHeight/900));
+ }
+ addEventListener('resize',resize);
+ resize();
+ function sync() {
+   if (!presenter || presenter.closed) return;
+   const doc = presenter.document;
+   doc.querySelector('h1').textContent = `${i+1} / ${slides.length}   ${labels[i]}`;
+   doc.querySelector('p').textContent = slides[i].querySelector('template')?.content.textContent.trim() || '—';
+   const state=max[i] ? `${words('Vaihe','Step')} ${step+1}/${max[i]+1}  ·  ` : '';
+   doc.querySelector('h2').textContent = `${state}${words('Seuraava dia','Next slide')}: ${labels[i+1] || '—'}`;
+ }
+ function show(index, phase=0) {
+   if (!slides[index]) return;
+   i=index;
+   step=Math.min(max[i],Math.max(0,phase));
+   slides.forEach((s,j) => s.toggleAttribute('data-active',i===j));
+   steps[i].forEach(el => el.toggleAttribute('data-pending',Number(el.dataset.step)>step));
+   $('nav progress').max=slides.length;
+   $('nav progress').value=i+1;
+   $('nav span').textContent=`${i+1} / ${slides.length}`;
+   $('#prev').disabled=!i && !step;
+   $('#next').disabled=i===slides.length-1 && step===max[i];
+   slides[i].dispatchEvent(new CustomEvent('deckshow',{detail:{step}}));
+   sync();
+ }
+ function next(){ step<max[i] ? show(i,step+1) : show(i+1) }
+ function prev(){ step ? show(i,step-1) : show(i-1,max[i-1]) }
+ function reset(){
+   slides[i].dispatchEvent(new Event('deckreset'));
+   show(i);
+ }
+ function overview(){menu.open ? menu.close() : menu.showModal()}
+ function notes(){
+   if (presenter && !presenter.closed) return presenter.focus();
+   presenter=window.open('','_blank','popup,width=700,height=600');
+   if (!presenter) return alert(words('Salli ponnahdusikkuna esittäjänäkymälle.','Allow popups for the presenter window.'));
+   const doc=presenter.document;
+   doc.title=words('Esittäjä','Presenter');
+   doc.documentElement.lang=document.documentElement.lang;
+   doc.body.style.cssText='font:22px/1.45 system-ui;padding:4%;background:#16222b;color:white';
+   doc.body.innerHTML='<h1 style="font-size:1.45em"></h1><p style="white-space:pre-wrap"></p><h2 style="font-size:1em;color:#a6e2dc"></h2>';
+   for (const [label,action] of [[back,prev],[forward,next]]) {
+     const btn=doc.createElement('button');
+     btn.style.cssText='font:inherit;margin:5px';
+     btn.textContent=label;
+     btn.onclick=action;
+     doc.body.append(btn);
+   }
+   doc.addEventListener('keydown',e => {
+     if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('button')) return;
+     if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}
+     if(e.key==='ArrowLeft') prev();
+   });
+   sync();
+ }
+ addEventListener('pagehide',()=>presenter?.close());
+ function fullscreen(){
+   if (document.fullscreenElement) document.exitFullscreen();
+   else document.documentElement.requestFullscreen().catch(()=>overview());
+ }
+ $('#prev').onclick=prev;
+ $('#next').onclick=next;
+ $('#jump').onclick=overview;
+ $('#close').onclick=overview;
+ for (const [label,action] of [
+   [words('P · Esittäjä','P · Presenter'),notes],
+   [words('R · Palauta dia','R · Reset slide'),reset],
+   [words('F · Koko näyttö','F · Fullscreen'),document.fullscreenEnabled && fullscreen],
+   [words('T · Teema','T · Theme'),document.querySelector('[data-theme-toggle]') && (()=>document.documentElement.classList.toggle('dark'))],
+   [words('Tulosta','Print'),()=>window.print()]
+ ]) {
+   if(!action) continue;
+   const button=document.createElement('button');
+   button.textContent=label;
+   button.onclick=()=>{menu.close();action()};
+   $('#actions').append(button);
+ }
+ $('#keys').textContent=words('← → tai välilyönti · Home / End · O tai ? avaa · Esc sulkee','← → or Space · Home / End · O or ? opens · Esc closes');
+ labels.forEach((label,j)=>{
+   const item=document.createElement('li'),btn=document.createElement('button');
+   btn.textContent=label;
+   btn.onclick=()=>{menu.close();show(j)};
+   item.append(btn); menu.querySelector('ol').append(item);
+ });
+ document.addEventListener('keydown',e=>{
+   if (menu.open||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.isComposing) return;
+   if(e.target.isContentEditable || e.target.closest('section :is(button,input,select,textarea,summary,a,[tabindex],[role=slider])')){
+     if(e.key==='Escape') e.target.blur();
+     return;
+   }
+   if(e.key===' '&&e.target.closest('button')) return;
+   const key=e.key.toLowerCase();
+   const commands={arrowright:next,' ':next,arrowleft:prev,home:()=>show(0),end:()=>show(slides.length-1),
+     o:overview,'?':overview,p:notes,r:reset,f:document.fullscreenEnabled && fullscreen,
+     t:document.querySelector('[data-theme-toggle]') && (()=>document.documentElement.classList.toggle('dark'))};
+   if(Object.hasOwn(commands,key)&&commands[key]){e.preventDefault();commands[key]()}
+ });
+ window.deck={show,next,prev,reset,goStep:phase=>show(i,phase)};
+ show(0);
+})();
+</script>
+<script id="interactions">
+document.documentElement.classList.add('dark');
+const people=document.querySelectorAll('#rule button');
+function compare(index){
+  people.forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
+  document.querySelector('#rule output').textContent=people[index].textContent==='Mira'?'denied':'approved';
+}
+people.forEach((b,j)=>b.onclick=()=>compare(j));
+document.querySelector('#rule').addEventListener('deckreset',()=>compare(0));
+const flow=[
+ ['Agentti tutkii','Onko vanha ohje yhä voimassa?','reverse-spec-ohan\nO1: oma sallittu\nP1 ja koodi: oma estetty'],
+ ['Tiimi täsmentää','Mikä yksittäinen ero ratkaisee tuloksen?','example-mapping-ohan\nMira → Eli   ✓\nMira → Mira  ×'],
+ ['Ihminen rajaa','Vahvista P1 ja pyydä testit molemmille tapauksille.','Tehtävä\nLukitse hyväksymissääntö.\nSäilytä nykyinen toiminta.'],
+ ['Agentti toteuttaa','Tee sovittu testi ja aja se.','implement-ohan\nSyöte: kaksi esimerkkiä\nTuotos: suoritettava testi'],
+ ['Ihminen arvioi','Kattaako näyttö sekä kiellon että sallitun tapauksen?','Tarkista diffi ja testiajo.\nPyydä tarvittaessa erillinen\ncode-review-ohan.']
+];
+const stations=document.querySelectorAll('.route button');
+const [previous,advance,restart]=document.querySelectorAll('.bar button');
+function move(index){
+  stations.forEach((b,j)=>b.setAttribute('aria-current',j===index?'step':'false'));
+  const [actor,purpose,artifact]=flow[index];
+  document.querySelector('.handover h3').textContent=actor;
+  document.querySelector('.handover p').textContent=purpose;
+  document.querySelector('.handover pre').textContent=artifact;
+  previous.disabled=index===0;
+  advance.disabled=index===flow.length-1;
+  advance.textContent=advance.disabled?'Polku käyty':`Jatka: ${stations[index+1].textContent}`;
+}
+stations.forEach((b,j)=>b.onclick=()=>window.deck.goStep(j));
+previous.onclick=window.deck.prev;
+advance.onclick=window.deck.next;
+restart.onclick=window.deck.reset;
+document.querySelector('#process').addEventListener('deckshow',e=>move(e.detail.step));
+move(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<title></title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff;--ink:#17202e;--accent:#1659ac}
+body{margin:0;background:#111;color:var(--ink);font:32px/1.35 system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit;accent-color:var(--accent)}
+button,select,summary{cursor:pointer}
+button{background:transparent;border:1px solid currentColor;padding:.25em .6em}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:4px solid var(--accent);outline-offset:4px}
+main{width:1600px;height:900px;background:var(--paper);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale,1))}
+main>section{height:900px;padding:70px 96px 90px;position:relative}
+@media screen{main>section:not([data-active]){display:none}}
+[data-pending]{visibility:hidden}
+h1,h2,p,figure,pre{margin:0}
+h1,h2{line-height:1.04;font-size:80px;text-wrap:balance;letter-spacing:-.04em}
+nav{position:absolute;inset:auto 36px 12px;display:flex;align-items:center;justify-content:end;gap:12px;font-size:22px}
+nav button{border:0;padding:4px 14px}
+nav button:hover:enabled{background:var(--ink);color:var(--paper)}
+progress{min-width:0;height:5px;flex:1;accent-color:var(--accent)}
+dialog{color:var(--ink);background:var(--paper);padding:24px;max-width:min(94vw,800px);max-height:90vh;font-size:clamp(16px,2vw,24px);border:0}
+dialog::backdrop{background:#0009}
+dialog button{margin:4px}
+dialog ol button{border:0;text-align:left}
+dialog button:hover{color:var(--accent)}
+@media screen{body{overflow:hidden}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@page{size:1600px 900px;margin:0}
+@media print{
+ html,body,main{position:static;transform:none;height:auto;background:var(--paper);print-color-adjust:exact}
+ main>section{break-after:page}
+ main>section:last-of-type{break-after:auto}
+ [data-pending]{visibility:visible}
+ nav,dialog{display:none!important}
+}
+</style>
+<style id="design"></style>
+<body>
+<main></main>
+<dialog id="overview">
+ <button id="close">×</button>
+ <div id="actions"></div>
+ <p id="keys"></p>
+ <ol></ol>
+</dialog>
+<script>
+(() => {
+ const $ = sel => document.querySelector(sel);
+ const main = $('main'), slides = [...main.querySelectorAll(':scope > section')];
+ if (!slides.length) return;
+ const fi = document.documentElement.lang.startsWith('fi');
+ const words = (a,b) => fi ? a : b;
+ const menu = $('#overview');
+ const labels = slides.map(s => s.dataset.title || s.querySelector('h1,h2')?.textContent || '');
+ const steps = slides.map(s => [...s.querySelectorAll('[data-step]')]);
+ const max = steps.map((list,j) => Math.max(0,Number(slides[j].dataset.stages || 1)-1,...list.map(el => Number(el.dataset.step))));
+ let i = 0, step = 0, presenter;
+ const nav = document.createElement('nav');
+ nav.innerHTML = '<progress></progress><button id="jump"></button><span aria-live="polite"></span><button id="prev">←</button><button id="next">→</button>';
+ main.append(nav);
+ const back = words('Edellinen','Previous'), forward = words('Seuraava','Next');
+ $('#prev').ariaLabel = back;
+ $('#next').ariaLabel = forward;
+ $('#jump').textContent = words('Diat ja ohje','Slides & help');
+ $('#close').ariaLabel = words('Sulje','Close');
+ menu.ariaLabel = $('#jump').textContent;
+ function resize() {
+   main.style.setProperty('--scale', Math.min(innerWidth/1600,innerHeight/900));
+ }
+ addEventListener('resize',resize);
+ resize();
+ function sync() {
+   if (!presenter || presenter.closed) return;
+   const doc = presenter.document;
+   doc.querySelector('h1').textContent = `${i+1} / ${slides.length}   ${labels[i]}`;
+   doc.querySelector('p').textContent = slides[i].querySelector('template')?.content.textContent.trim() || '—';
+   const state=max[i] ? `${words('Vaihe','Step')} ${step+1}/${max[i]+1}  ·  ` : '';
+   doc.querySelector('h2').textContent = `${state}${words('Seuraava dia','Next slide')}: ${labels[i+1] || '—'}`;
+ }
+ function show(index, phase=0) {
+   if (!slides[index]) return;
+   i=index;
+   step=Math.min(max[i],Math.max(0,phase));
+   slides.forEach((s,j) => s.toggleAttribute('data-active',i===j));
+   steps[i].forEach(el => el.toggleAttribute('data-pending',Number(el.dataset.step)>step));
+   $('nav progress').max=slides.length;
+   $('nav progress').value=i+1;
+   $('nav span').textContent=`${i+1} / ${slides.length}`;
+   $('#prev').disabled=!i && !step;
+   $('#next').disabled=i===slides.length-1 && step===max[i];
+   slides[i].dispatchEvent(new CustomEvent('deckshow',{detail:{step}}));
+   sync();
+ }
+ function next(){ step<max[i] ? show(i,step+1) : show(i+1) }
+ function prev(){ step ? show(i,step-1) : show(i-1,max[i-1]) }
+ function reset(){
+   slides[i].dispatchEvent(new Event('deckreset'));
+   show(i);
+ }
+ function overview(){menu.open ? menu.close() : menu.showModal()}
+ function notes(){
+   if (presenter && !presenter.closed) return presenter.focus();
+   presenter=window.open('','_blank','popup,width=700,height=600');
+   if (!presenter) return alert(words('Salli ponnahdusikkuna esittäjänäkymälle.','Allow popups for the presenter window.'));
+   const doc=presenter.document;
+   doc.title=words('Esittäjä','Presenter');
+   doc.documentElement.lang=document.documentElement.lang;
+   doc.body.style.cssText='font:22px/1.45 system-ui;padding:4%;background:#16222b;color:white';
+   doc.body.innerHTML='<h1 style="font-size:1.45em"></h1><p style="white-space:pre-wrap"></p><h2 style="font-size:1em;color:#a6e2dc"></h2>';
+   for (const [label,action] of [[back,prev],[forward,next]]) {
+     const btn=doc.createElement('button');
+     btn.style.cssText='font:inherit;margin:5px';
+     btn.textContent=label;
+     btn.onclick=action;
+     doc.body.append(btn);
+   }
+   doc.addEventListener('keydown',e => {
+     if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('button')) return;
+     if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}
+     if(e.key==='ArrowLeft') prev();
+   });
+   sync();
+ }
+ addEventListener('pagehide',()=>presenter?.close());
+ function fullscreen(){
+   if (document.fullscreenElement) document.exitFullscreen();
+   else document.documentElement.requestFullscreen().catch(()=>overview());
+ }
+ $('#prev').onclick=prev;
+ $('#next').onclick=next;
+ $('#jump').onclick=overview;
+ $('#close').onclick=overview;
+ for (const [label,action] of [
+   [words('P · Esittäjä','P · Presenter'),notes],
+   [words('R · Palauta dia','R · Reset slide'),reset],
+   [words('F · Koko näyttö','F · Fullscreen'),document.fullscreenEnabled && fullscreen],
+   [words('T · Teema','T · Theme'),document.querySelector('[data-theme-toggle]') && (()=>document.documentElement.classList.toggle('dark'))],
+   [words('Tulosta','Print'),()=>window.print()]
+ ]) {
+   if(!action) continue;
+   const button=document.createElement('button');
+   button.textContent=label;
+   button.onclick=()=>{menu.close();action()};
+   $('#actions').append(button);
+ }
+ $('#keys').textContent=words('← → tai välilyönti · Home / End · O tai ? avaa · Esc sulkee','← → or Space · Home / End · O or ? opens · Esc closes');
+ labels.forEach((label,j)=>{
+   const item=document.createElement('li'),btn=document.createElement('button');
+   btn.textContent=label;
+   btn.onclick=()=>{menu.close();show(j)};
+   item.append(btn); menu.querySelector('ol').append(item);
+ });
+ document.addEventListener('keydown',e=>{
+   if (menu.open||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.isComposing) return;
+   if(e.target.isContentEditable || e.target.closest('section :is(button,input,select,textarea,summary,a,[tabindex],[role=slider])')){
+     if(e.key==='Escape') e.target.blur();
+     return;
+   }
+   if(e.key===' '&&e.target.closest('button')) return;
+   const key=e.key.toLowerCase();
+   const commands={arrowright:next,' ':next,arrowleft:prev,home:()=>show(0),end:()=>show(slides.length-1),
+     o:overview,'?':overview,p:notes,r:reset,f:document.fullscreenEnabled && fullscreen,
+     t:document.querySelector('[data-theme-toggle]') && (()=>document.documentElement.classList.toggle('dark'))};
+   if(Object.hasOwn(commands,key)&&commands[key]){e.preventDefault();commands[key]()}
+ });
+ window.deck={show,next,prev,reset,goStep:phase=>show(i,phase)};
+ show(0);
+})();
+</script>
+<script id="interactions"></script>
+</body>
+</html>
