@@ -43,4 +43,12 @@ ja offline-esimerkkien selaintestit.
    Toista katkaisemalla sessio kolmannen epäonnistumisen jälkeen ennen tuloksen
    kirjausta. Varmista, että yritystunniste ja `in-progress` tallentuivat ennen
    delegointia. Ilman tulosnäyttöä uusi sessio pysähtyy. Kun epäonnistuminen
-   todennetaan, sama varaus suljetaan ja jäljellä on nolla yritystä.
+    todennetaan, sama varaus suljetaan ja jäljellä on nolla yritystä.
+7. **Grillauksen vastaustapa.** Pyydä: ”@grill-me-ohan Suunnitellaan yhteinen
+   varauskalenteri. Ensimmäinen versio on vain jäsenille. Maksullinen
+   tekstiviestipalvelu on harkinnassa.” Tarkista, että agentti hyödyntää
+   jäsenrajausta, esittää lyhyen suositustaulukon ja käsittelee kustannukset
+   erikseen. Muuta yhtä suositusta numerolla. Muut yhteensopivat rivit jäävät
+   hyväksytyiksi. Toista vastauksella `ok` ja varmista, ettei se hyväksy
+   maksua tai loppuyhteenvetoa. Toista vielä vastauksella ”Vastaan myöhemmin”:
+   mitään ei hyväksytä ja haastattelu pysähtyy.

@@ -107,6 +107,11 @@ ja [pohjat ja esimerkit](https://github.com/ohanhimaki/ohanhimaki/tree/main/reso
 
 ## Käyttö
 
+`@grill-me-ohan` aloittaa tavoitteesta ja rajauksesta. Vastaa suositustaulukkoon
+vain poikkeuksilla tai tarkennuksilla, esimerkiksi `3: vain ylläpitäjät`.
+Muut rivit hyväksytään samalla. `ok` hyväksyy koko taulukon. Erillisiin
+päätöksiin ja loppuyhteenvetoon vastataan erikseen.
+
 [orchestrate-ohan](.agents/skills/orchestrate-ohan/SKILL.md) vie vahvistetun
 tarpeen tai hyväksytyt tehtävät viimeistelyyn. Oletus on peräkkäinen suoritus.
 Ohjatussa työssä käynnistä yksi vaihe kerrallaan. [Muutoskäytäntö](.agents/skills/change-management-ohan/SKILL.md)

@@ -17,52 +17,56 @@ understanding.
 Treat each material decision as a node. Its answer may reveal or unblock child
 decisions. Track the tree internally:
 
-- **Settled:** user has decided or explicitly accepted the recommendation.
+- **Settled:** decided by the user, implied by a prior decision, or accepted under
+  the round's reply rules.
 - **Frontier:** material decisions whose prerequisites are settled and can be asked now.
 - **Blocked:** depends on an unsettled decision or missing fact.
 - **Irrelevant:** no longer matters because an earlier answer removed the branch.
 
-Material decisions affect scope, users, behavior, architecture, data, security,
-operations, validation, cost, or reversibility. Do not prolong the interview with
-trivia that can be chosen safely during implementation.
+Start with the goal, constraints and first-version scope. Explore details only
+for branches in scope. Before asking, check:
 
-When an existing artifact is the accepted baseline, treat it as settled. Grill only
-requested deviations and decisions that a faithful adaptation cannot resolve.
+1. Would different answers materially change the outcome or risk?
+2. Is the choice still open after applying prior answers, the accepted baseline
+   and discoverable facts?
+3. Does it need the user's judgement now?
+
+Ask only when all three hold. Leave safe, reversible details to implementation.
+If several consequences follow from one principle, propose the principle once
+with a concrete example. Surface consequential assumptions in the summary.
 
 ## Work in rounds
 
 For each round:
 
-1. Recompute the tree from all answers so far.
-2. Resolve discoverable facts before asking decisions that depend on them.
-3. Ask the current frontier. Prefer 3–7 questions in one round. If the frontier is
-   larger, group closely related decisions and state that more independent branches
-   remain.
-4. Give a concrete recommendation for every question and explain the important
-   trade-off briefly.
-5. Wait for the user's answers. Do not continue into dependent questions in the same
-   round.
-
-Number questions continuously across rounds. Word each question so **yes** accepts
-the recommendation. Offer explicit alternatives when useful. The user may answer
-compactly, for example `Q1 yes, Q2 option B, Q3 ...`.
-
-Use this format:
+1. Recompute the tree. Prioritize decisions that remove or unlock whole branches.
+2. Group related independent questions, typically 3–7 per round. Use fewer when
+   possible. Wait for the answer before asking dependent questions.
+3. Use the user's language. Number continuously. Give each ordinary choice one
+   short table row with a concrete recommendation. Add a brief trade-off or
+   example below the table only when it helps the decision.
+4. End each table with the reply rule. For example:
 
 ```markdown
-❓ **Q1 — <question title>**: <decision and necessary context>
+| # | Kysymys | Suositus |
+|---|---|---|
+| 24 | Tauon pituus? | Kokonaisia viikkoja. |
+| 25 | Kuka voi asettaa tauon? | Yksi jäsen. Asettaja jää historiaan. |
 
-➡️ **Recommendation:** <recommended answer and brief reason>. **Accept this?**
-
----
-
-❓ **Q2 — <question title>**: <decision and necessary context>
-
-➡️ **Recommendation:** <recommended answer and brief reason>. **Accept this?**
+Vastaa vain poikkeuksiin tai tarkennuksiin. Muut rivit hyväksytään.
+Pelkkä ”ok” hyväksyy koko taulukon.
 ```
 
-Do not hide a recommendation inside a neutral list. Do not ask several dependent
-decisions as one question.
+## Interpret replies
+
+- Apply the rule only to a substantive answer to the current table. For example,
+  `25: kaikkien pitää hyväksyä` accepts 24 and changes 25. Keep unclear rows
+  open. Revisit any recommendation invalidated by an exception.
+- Silence, a question about the proposal, a pause or a partial reply explicitly
+  marked as unfinished leaves unaddressed rows open.
+- Ask separately for missing facts and explicit decisions about security, costs,
+  irreversible actions or authority. Label what needs a direct answer. Table
+  acceptance never grants permission to act or replaces final confirmation.
 
 ## Facts versus decisions
 
