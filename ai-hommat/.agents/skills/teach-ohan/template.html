@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>{{title}}</title>
+<style>
+body{margin:0 auto;padding:5vh 5vw;max-width:44rem;color:#152f39;background:#faf9f5;font:1.18rem/1.65 Georgia,serif;overflow-wrap:anywhere}
+h1,h2,h3,summary,small,figcaption,button{font-family:system-ui,sans-serif;line-height:1.25}
+h1{font-size:clamp(2rem,6vw,3.8rem);letter-spacing:-.045em;margin:.4em 0}
+h2{margin-top:2em}a,summary,small{color:#006457}summary,button{cursor:pointer}
+aside,details,pre{padding:1rem;background:#e4f2ee;border-left:4px solid #007968}
+pre{background:#152f39;color:white;overflow:auto;font-size:.95rem}
+figure{margin:2rem 0}figcaption{font-size:.92rem;margin-top:.7rem}
+figure button{cursor:zoom-in;background:white;border:1px solid #ccc;width:100%;padding:1rem}
+figure svg{display:block;width:100%!important;height:auto!important;max-width:none!important}
+figure.expanded{position:fixed;inset:0;z-index:1;overflow:auto;background:white;margin:0}
+.expanded button{width:max(100%,80rem);cursor:zoom-out}
+@media print{body{padding:0;font-size:11pt}figure,aside{break-inside:avoid}pre{white-space:pre-wrap}}
+</style>
+<body><main>
+{{body}}
+</main>
+<script>
+for(const button of document.querySelectorAll('figure button')){
+  const figure=button.closest('figure')
+  button.onclick=()=>{
+    const expanded=figure.classList.toggle('expanded')
+    button.setAttribute('aria-label',expanded?'Pienennä kaavio':'Suurenna kaavio')
+    if(!expanded) button.focus()
+  }
+  button.onkeydown=e=>{if(e.key==='Escape'&&figure.classList.contains('expanded'))button.click()}
+}
+</script>
+</body></html>

@@ -154,7 +154,10 @@ Useat niistä ovat saaneet vahvaa inspiraatiota
 ole Matt Pocockin virallisia skillejä.
 
 `writing-for-agents-ohan` on lähes suora adaptaatio Matt Pocockin
-`writing-for-agents`-skillistä. `teach-ohan` on lähes suora kopio ja
+`writing-for-agents`-skillistä. `teach-ohan` sovittaa opetusidean Brainiin:
+taustalla syntyy itsenäinen `~/brain/learn-lessons/YYYY-MM-DD-aihe/index.html`.
+Kaavioiden teko vaatii [paikalliset työkalut](.agents/skills/teach-ohan/BUILD.md).
+Lukemiseen riittää selain.
 `handoff-ohan`, `retro-ohan` sekä `to-questionnaire-ohan` ovat omia kopioita
 vastaavista Matt Pocockin skilleistä pienillä paikallisilla sovituksilla.
 `domain-modeling-ohan` säilyttää upstreamin menetelmän, mutta sovittaa artifactien

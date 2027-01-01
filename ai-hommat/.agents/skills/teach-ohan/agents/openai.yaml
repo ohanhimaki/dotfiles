@@ -1,5 +1,5 @@
 interface:
   display_name: "Teach Ohan"
-  short_description: "Learn a concept in a guided workspace"
+  short_description: "Create an offline illustrated lesson in Brain"
 policy:
   allow_implicit_invocation: false

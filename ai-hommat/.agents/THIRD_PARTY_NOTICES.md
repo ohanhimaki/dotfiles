@@ -20,10 +20,6 @@ names, internal references, and local workflow details adapted:
 - `skills/domain-modeling-ohan/ADR-FORMAT.md`
 - `skills/domain-modeling-ohan/agents/openai.yaml`
 - `skills/teach-ohan/SKILL.md`
-- `skills/teach-ohan/GLOSSARY-FORMAT.md`
-- `skills/teach-ohan/LEARNING-RECORD-FORMAT.md`
-- `skills/teach-ohan/MISSION-FORMAT.md`
-- `skills/teach-ohan/RESOURCES-FORMAT.md`
 - `skills/teach-ohan/agents/openai.yaml`
 
 The adaptations were based on upstream commit
