@@ -5,6 +5,13 @@ asetuksia; ne eivät tarkoita, että kaikki työkalut olisi asennettu joka konee
 Asennukset: [Linux](../linux/README.md) ja [Windows](../README.md#windows).
 Laajemmat esimerkit ja oppaat: [ohanhimaki/ohanhimaki](https://github.com/ohanhimaki/ohanhimaki).
 
+## Omat Windows-binäärit
+
+Pidän omat käännökset hakemistossa `$HOME\projects\bin` Gitin ulkopuolella.
+Kun `$HOME\projects` on liitospiste hakemistoon `C:\projects`, PATHiin riittää
+`C:\projects\bin`. Tarkista käytössä oleva versio komennolla
+`Get-Command diffbandit -All`. Päivitän ja poistan binäärit käsin.
+
 ## Työkalujen roolit
 
 | Työkalu | Käyttö ja asetukset |
@@ -14,6 +21,7 @@ Laajemmat esimerkit ja oppaat: [ohanhimaki/ohanhimaki](https://github.com/ohanhi
 | Starship | Molempien shellien prompt: [asetukset](../starship/starship.toml) |
 | Neovim | Pääeditori: [käynnistys ja ylläpito](../nvim/README.md) |
 | LazyGit | Gitin terminaalikäyttöliittymä: [asetukset](../lazygit/config.yml) |
+| DiffBandit | Rinnakkainen diff [Neovimissä](../nvim/README.md#usean-repon-käyttö) ja erillinen [Windows-kokeilu](../experiments/diffbandit/README.md) |
 | Yazi | Tiedostonhallinta: [ohje ja teemat](../yazi/README.md) |
 | ripgrep / fd | Sisältö- ja tiedostohaku: `rg`, `fd` (Mintissä myös `fdfind`) |
 | fzf / zoxide | Interaktiiviset haut ja käytettyihin hakemistoihin siirtyminen |
@@ -50,6 +58,7 @@ Lähde: [.bash_aliases](../bash/.bash_aliases). PowerShellillä on
 | `fcd` | Valitse hakemisto fzf:llä ja siirry siihen |
 | `zz` | Valitse zoxiden muistama hakemisto |
 | `lg`, `fgl` | LazyGit / Git-lokin fzf-selain |
+| `lgd` | PowerShell: LazyGit [DiffBanditin diff-näkymällä](../experiments/diffbandit/README.md) |
 | `y` | Avaa Yazi ja siirry poistuttaessa sen viimeiseen hakemistoon |
 | `v`, `vim` | Avaa pää-Neovim |
 

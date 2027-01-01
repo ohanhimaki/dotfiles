@@ -1,0 +1,7 @@
+[ui]
+renderer = "cells"
+cell_wedges = true
+
+[theme]
+name = "gruvbox-dark"
+transparent = true

@@ -1,0 +1,9 @@
+git:
+  diffRenderers:
+    - type: stdinFilter
+      name: diffbandit
+      colorArg: never
+      command: diffbandit pager --cells --width={{width}}
+    - type: extDiff
+      name: diffbandit ext-diff
+      command: diffbandit ext-diff --cells --width={{width}} --context={{diffContext}}

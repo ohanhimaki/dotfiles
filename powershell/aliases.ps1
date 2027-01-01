@@ -9,6 +9,15 @@ ${function:......} = { Set-Location ..\..\..\..\.. }
 
 
 ${function:lg} = { lazygit }
+function lgd {
+    $overlay = "$HOME/dotfiles/experiments/diffbandit/lazygit.yml"
+    if ((Test-Path -LiteralPath $overlay -PathType Leaf) -and
+        (Get-Command diffbandit -CommandType Application -ErrorAction SilentlyContinue)) {
+        lazygit --override-config-file $overlay @args
+    } else {
+        lazygit @args
+    }
+}
 ${function:ocm} = { opencode mini @args }
 
 function dots {
