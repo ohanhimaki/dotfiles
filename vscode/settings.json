@@ -151,40 +151,6 @@
         "d",
         "w"
       ]
-    },
-    {
-      "before": [
-        "ä"
-      ],
-      "after": [
-        "$"
-      ]
-    },
-    {
-      "before": [
-        "ö"
-      ],
-      "after": [
-        "^"
-      ]
-    }
-  ],
-  "vim.visualModeKeyBindings": [
-    {
-      "before": [
-        "ä"
-      ],
-      "after": [
-        "$"
-      ]
-    },
-    {
-      "before": [
-        "ö"
-      ],
-      "after": [
-        "^"
-      ]
     }
   ],
   "vim.easymotionMarkerBackgroundColor": "#53beb2ff",
