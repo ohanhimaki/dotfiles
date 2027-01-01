@@ -76,11 +76,15 @@ Snacks-pickeriin ja näyttää niiden branchin, työpuun tilan sekä upstream-er
 | --- | --- |
 | `<leader>gr` | Avaa repository-dashboardin |
 | `<leader>gg` | Avaa Lazygitin nykyiselle repositorylle |
+| `<leader>gb` | Katselmoi muutokset rinnakkain DiffBanditissa |
 | `<leader>gG` | Valitse repository ja avaa Lazygit |
 | `<leader>fgg` | Näytä nykyisen repositoryn muuttuneet tiedostot |
 | `<leader>fgG` | Valitse repository ja näytä muuttuneet tiedostot |
 
-Dashboardissa `g`, `f`, `o` ja `p` avaavat Lazygitin, muuttuneet tiedostot,
+Dashboardissa `d` avaa valitun repon DiffBanditissa. Lisäosa latautuu
+myös komennolla `:DiffBandit git`. Erillistä CLI-asennusta ei tarvita.
+
+`g`, `f`, `o` ja `p` avaavat Lazygitin, muuttuneet tiedostot,
 tiedostohaun ja turvallisen fast-forward-pullin. `P` tekee pull-suunnitelman
 valituille repositoryille tai kaikille, ja `r` pakottaa fetchin.
 

@@ -38,6 +38,17 @@ M.pull = {
   end,
 }
 
-M.defaults = { M.lazygit, M.changes, M.files, M.pull }
+M.diffbandit = {
+  label = "DiffBandit",
+  key = "d",
+  run = function(repo)
+    local _, err = require("diffbandit").git({ root = repo.root })
+    if err then
+      vim.notify(tostring(err), vim.log.levels.WARN)
+    end
+  end,
+}
+
+M.defaults = { M.lazygit, M.diffbandit, M.changes, M.files, M.pull }
 
 return M
