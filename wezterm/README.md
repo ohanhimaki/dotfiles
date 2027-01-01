@@ -81,6 +81,10 @@ Edit `wezterm/wezterm.lua` and `wezterm/modules/mappings.lua` to customize:
 
 After making changes, restart WezTerm.
 
+On a Finnish keyboard, Alt+Ö and Alt+Ä send `[` and `]`. Add Shift for
+`{` and `}`. On Windows, WezTerm identifies Finnish Ö as `phys:Grave`
+and Ä as `phys:Quote`. These names depend on the active Windows layout.
+
 ## Theme selection
 
 Set `M.theme` in `config.lua` to `"gruvbox"` (default) or `"tokyonight_night"`.

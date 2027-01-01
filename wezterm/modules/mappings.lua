@@ -2,7 +2,14 @@ local wezterm = require("wezterm")
 local act = wezterm.action
 local user_config = require("config")
 
+-- Windows maps Finnish Ö to VK_OEM_3, which WezTerm calls Grave.
+local finnish_o = wezterm.target_triple:find("windows") and "phys:Grave" or "phys:Semicolon"
+
 local keys = {
+	{ key = finnish_o, mods = "ALT", action = act.SendString("[") },
+	{ key = "phys:Quote", mods = "ALT", action = act.SendString("]") },
+	{ key = finnish_o, mods = "ALT|SHIFT", action = act.SendString("{") },
+	{ key = "phys:Quote", mods = "ALT|SHIFT", action = act.SendString("}") },
 	-- Let terminal apps receive Ctrl+L instead of opening the debug overlay.
 	{
 		key = "L",
